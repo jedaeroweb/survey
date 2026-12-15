@@ -1,0 +1,10 @@
+<% if user.errors.any? %>
+  <div id="error_explanation" class="alert alert-danger" role="alert">
+    <p class="fw-bold mb-2"><%= t('errors.messages.not_saved', count: user.errors.count, resource: User.model_name.human) %></p>
+    <ul class="mb-0">
+      <% user.errors.full_messages.each do |message| %>
+        <li><%= message %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

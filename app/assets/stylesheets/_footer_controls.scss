@@ -1,0 +1,32 @@
+// 메인/관리자 푸터 공용: 둥근 테마 버튼 + 알약 모양 언어 선택기 + 국기 아이콘
+// (front.scss에서 @use)
+
+.footer-theme-toggle, .footer-lang-toggle {
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--bs-border-color);background-color:var(--bs-body-bg);color:var(--bs-emphasis-color);
+  box-shadow:0 1px 2px rgba(0,0,0,.06);transition:background-color .15s, border-color .15s;
+  &:hover {background-color:var(--bs-tertiary-bg)}
+  &:focus-visible {outline:2px solid var(--bs-link-color);outline-offset:2px}
+}
+.footer-theme-toggle {width:44px;height:44px;padding:0;border-radius:50%}
+.footer-lang-toggle {gap:.5rem;height:44px;padding:0 1rem;border-radius:999px;font-size:15px}
+.footer-lang-caret {opacity:.6;transition:transform .15s}
+.footer-lang-toggle[aria-expanded="true"] .footer-lang-caret {transform:rotate(180deg)}
+
+.theme-icon-sun {display:none;color:#facc15}
+.theme-icon-moon {color:#334155}
+[data-bs-theme="dark"] .theme-icon-sun {display:block}
+[data-bs-theme="dark"] .theme-icon-moon {display:none}
+
+.footer-lang-menu {min-width:12rem;padding:.25rem 0;border-radius:.75rem;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+.footer-lang-menu .dropdown-item {display:flex;align-items:center;justify-content:space-between;padding:.65rem 1rem}
+.footer-lang-menu .dropdown-item:hover {text-decoration:none}
+.footer-lang-menu .dropdown-item.active {background-color:var(--bs-tertiary-bg);color:var(--bs-emphasis-color);font-weight:bold}
+
+// public/images/flag.png: 50x30 국기 3장(한국/미국/중국)이 세로로 붙은 스프라이트
+.flag-icon {display:inline-block;flex:0 0 auto;width:20px;height:12px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);
+  background:url('/images/flag.png') no-repeat 0 0;background-size:20px 36px}
+.flag-en {background:url('/images/flag_gb.svg') no-repeat center / cover}  // 영어는 영국 국기 (스프라이트에는 미국 국기뿐)
+.flag-zh-CN {background-position:0 -24px}
+.flag-ja {background:url('/images/flag_jp.svg') no-repeat center / cover}
+.flag-es {background:url('/images/flag_es.svg') no-repeat center / cover}  // 국장 없는 단순 스페인 국기

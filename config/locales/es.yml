@@ -1,0 +1,556 @@
+# survey 고유 문구 + Rails 기본 번역(company 프로젝트에서 가져옴)
+es:
+  service_name: SL Encuestas
+  meta_description: ''
+  meta_description_intro: ''
+  meta_description_supports: ''
+  meta_description_orders: ''
+  meta_keywords: ''
+  meta_image: https://www.sleepinglion.pe.kr
+  meta_url: https://www.sleepinglion.pe.kr
+  title_separator: "-"
+  korean: Coreano
+  chineses: Chino
+  english: Inglés
+  sitemap: Mapa del sitio
+  theme: Tema
+  light: Claro
+  dark: Oscuro
+  auto: Automático
+  footer:
+    theme_toggle: Cambiar entre tema claro y oscuro
+    language_select: Seleccionar idioma
+    copyright: Copyleft © 2020 Jedaeroweb. All wrongs reserved.
+  site_address: León Dormido
+  site_url: https://www.sleepinglion.pe.kr/
+  jedearoweb: Jedaeroweb
+  hello: Hola
+  welcome: ", bienvenido/a"
+  admin_profile: Editar mi perfil
+  amount: Cantidad
+  active: Activo
+  end: Fin
+  complete: Completado
+  cancel: Cancelar
+  home: Inicio
+  home_en: Home
+  back_to_home: Volver al inicio
+  search: Buscar
+  update: Modificar
+  image: Imagen
+  default: Básico
+  description: Descripción
+  male: Hombre
+  female: Mujer
+  available_email: Este correo está disponible
+  check_email_available: Comprobar disponibilidad del correo
+  user_data_default_insert: Información básica
+  user_data_optional_insert: Información adicional
+  agree_agreement: Aceptar los términos
+  order_form_submit: Realizar pedido
+  related_gene_description: Descripción detallada de los genes relacionados
+  user_error: " problema(s) impiden"
+  sorry_but_error: continuar.
+  gene: Gen
+  italic: Cursiva
+  none: Ninguno
+  click: click
+  show_detail: Ver detalles ▶
+  insert_info: Introducir información
+  more: más
+  close_popup: Cerrar
+  times: veces
+  choose_file: Elegir archivo
+  browse: Examinar
+  submit: Enviar
+  submit_survey: Siguiente pregunta &#9654
+  edit_survey: Modificar
+  remember_me: Recordar número de participante
+  check_survey: Revisar mis respuestas
+  enable: Disponible
+  disable: No disponible
+  user_id: ID de usuario
+  count_thing: ''
+  count_peple: " personas"
+  count_address: ''
+  summary: Resumen
+  for: para
+  id: ID
+  login: Comenzar encuesta
+  logout: Terminar encuesta
+  flag_true: En uso
+  flag_false: Detenido
+  quantity: ''
+  start: Comenzar encuesta
+  answerd: Respondidas
+  edit: Modificar
+  new: Responder
+  all: Total
+  resume_survey: Continuar encuesta
+  export_excel: Exportar selección a Excel
+  delete_all: Eliminar selección
+  sleepinglion: León Dormido
+  login_page: Página de inicio de sesión
+  login_title: Inicio de sesión de administrador
+  login_p_id: Introduce tu ID
+  login_p_email: Introduce tu correo electrónico
+  login_p_password: Introduce tu contraseña
+  login_remember: Recordarme
+  not_submit_answer_id: No se ha enviado ninguna respuesta.
+  no_answer: Todavía no has respondido.
+  no_data: No hay datos.
+  no_exist_user: El usuario no existe
+  no_exist_image: No hay imágenes registradas.
+  no_insert_data: Sin datos
+  period_today: Hoy
+  period_week: 1 semana
+  period_month: 1 mes
+  period_month3: 3 meses
+  period_month6: 6 meses
+  period_all: Todo
+  current_month: Este mes
+  success_title: "¡¡Felicidades!!"
+  error_title: Lo sentimos
+  message_success_insert: " se ha registrado correctamente."
+  message_success_update: " se ha modificado correctamente."
+  message_success_delete: " se ha eliminado correctamente."
+  delete_confirm: "¿Seguro que quieres eliminarlo?"
+  delete_cascade_confirm: |-
+    ¡¡Advertencia importante!!
+    Si eliminas este elemento, también se eliminarán todos los datos que contienen su información.
+    ¿Quieres continuar de todos modos?
+  delete_sponsor_cascade_confirm: |-
+    Si eliminas el anunciante, también se eliminarán sus anuncios.
+    ¿Quieres continuar de todos modos?
+  delete_user_cascade_confirm: |-
+    Si eliminas el usuario, también se eliminará toda la información relacionada.
+    ¿Quieres continuar de todos modos?
+  alert_no_auth_title: No tienes permiso para realizar esta acción.
+  alert_no_auth_description: Si ves este mensaje aunque tengas permiso, ponte en contacto con el administrador.
+  login_first: Inicia sesión para continuar
+  like: "Me gusta"
+  all_select: Seleccionar todo
+  all_deselect: Deseleccionar todo
+  user_id_find: Buscar ID de usuario
+  download_report: Descargar informe
+  make_and_download_report: Generar y descargar informe
+  download_reports: Descargar selección
+  insert_search_word: Introduce un término de búsqueda
+  menu_user: Usuarios
+  menu_question: Encuestas
+  menu_users_question: Respuestas de usuarios
+  submenu_admin: Administradores
+  submenu_operator: Operadores
+  submenu_group: Grupos de usuarios
+  submenu_user: Usuarios
+  submenu_question_category: Categorías de preguntas
+  submenu_question: Preguntas
+  submenu_answer: Respuestas
+  submenu_sub_question: Subpreguntas
+  submenu_sub_answer: Subrespuestas
+  submenu_users_question: Preguntas de usuarios
+  submenu_users_questions_answer: Respuestas de usuarios
+  submenu_users_sub_answer: Subrespuestas de usuarios
+  submenu_family_category: Categorías familiares
+  submenu_family: Familia
+  submenu_education: Educación
+  submenu_live_type: Convivencia
+  action_index: Lista
+  action_show: Detalle
+  action_edit: Modificar
+  action_new: Crear
+  link_delete_admin: Eliminar cuenta
+  link_list: Volver a la lista
+  link_new: Nuevo
+  link_show: Ver detalle
+  link_edit: Modificar
+  link_delete: Eliminar
+  label_login_id: ID
+  label_name: Nombre
+  label_password_name: Nombre
+  label_title: Título
+  label_number: Número
+  label_birthday: Fecha de nacimiento
+  label_phone: Teléfono
+  label_category: Categoría
+  label_manage: Gestionar
+  label_user_id: ID de usuario
+  label_count: Cantidad
+  label_user: Usuario
+  label_group: Grupo de usuarios
+  label_status: Por estado
+  label_image: Imagen
+  label_photo: Foto
+  label_period_search: Buscar por periodo
+  label_nation_num: Prefijo del país
+  label_email: Correo electrónico
+  label_password: Contraseña
+  label_password_confirm: Confirmar contraseña
+  label_lastlogin: Último acceso
+  label_login_count: Número de accesos
+  label_current_password: Contraseña actual
+  label_flag: En uso
+  label_created_at: Fecha de registro
+  label_updated_at: Fecha de modificación
+  label_sex: Sexo
+  label_privilege: Permisos
+  label_frequency: Frecuencia
+  label_range: Rango de puntuación
+  label_admin: Administrador
+  label_answer: Respuesta
+  label_question: Pregunta
+  label_questions_count: Preguntas
+  label_answers_count: Respuestas
+  label_sub_questions_count: Subpreguntas
+  label_sub_answers_count: Subrespuestas
+  label_job: Ocupación
+  label_education: Educación
+  label_live_type: Convivencia
+  label_family: Relación familiar
+  label_answer_count: Número de respuestas
+  label_users_question_count: Preguntas respondidas
+  label_member: Miembros de la familia
+  label_family_category: Categoría familiar
+  label_multi_answer: Permite varias respuestas
+  status: Estado
+  status_use: En uso
+  status_stop: Detenido
+  status_wait: En espera
+  status_live: En curso
+  status_end: Finalizado
+  status_all: Todo
+  stats_user: Estadísticas de usuarios
+  not_allow_insert_same_user_id_and_related_action_id: No se puede registrar el mismo usuario con la misma acción relacionada (ya existe)
+  ckeditor:
+    page_title: CKEditor Files Manager
+    confirm_delete: "¿Eliminar el archivo?"
+    buttons:
+      cancel: Cancelar
+      upload: Subir
+      delete: Eliminar
+  activerecord:
+    models:
+      admin: Administrador
+      user: Usuario
+      group: Grupo de usuarios
+      operator: Operador
+      question_category: Categoría de preguntas
+      question: Pregunta
+      answer: Respuesta
+      sub_question: Subpregunta
+      sub_answer: Subrespuesta
+      report: Informe
+      users_question: Pregunta de usuario
+      users_sub_answer: Subrespuesta de usuario
+      users_questions_answer: Respuesta de usuario
+      live_type: Convivencia
+      family_category: Categoría familiar
+      family: Familia
+      education: Educación
+    attributes:
+      company:
+        title: Nombre de la empresa (organización)
+      branch:
+        title: Nombre de la sucursal
+      admin:
+        name: Nombre
+        email: Correo electrónico
+        password: Contraseña
+        password_confirmation: Confirmar contraseña
+        current_password: Contraseña actual
+      admin_picture:
+        picture: Foto
+      operator:
+        name: Nombre
+        email: Correo electrónico
+        password: Contraseña
+        password_confirmation: Confirmar contraseña
+        sign_in_count: Número de accesos
+        enable: En uso
+        updated_at: Fecha de modificación
+        created_at: Fecha de creación
+      question_category:
+        title: Título
+        enable: En uso
+      question:
+        question_category_id: Categoría de preguntas
+        title: Título
+        multi_answer: Respuesta múltiple
+        enable: En uso
+      answer:
+        question_id: Pregunta
+        title: Título
+        enable: En uso
+      sub_question:
+        answer_id: Respuesta
+        title: Título
+        enable: En uso
+      sub_answer:
+        sub_question_id: Subpregunta
+        title: Título
+        enable: En uso
+      users_question:
+        user_id: Usuario
+        question_id: Respuesta
+        enable: En uso
+      users_questions_answer:
+        users_question_id: Respuesta de usuario
+        answer_id: Respuesta
+        enable: En uso
+      users_sub_answer:
+        user_id: Usuario
+        sub_answer_id: Subrespuesta
+        enable: En uso
+      user:
+        sample_id: Número de historial
+        login_id: ID
+        name: Nombre
+        email: Correo electrónico
+        password: Contraseña
+        password_confirmation: Confirmar contraseña
+        job: Ocupación
+        education_id: Educación
+        live_type_id: Convivencia
+        birthday: Cumpleaños
+        sex: Sexo
+        photo: Foto
+        current_password: Contraseña actual
+        enable: En uso
+      user_picture:
+        picture: Foto de perfil
+      family_category:
+        title: Título
+        enable: En uso
+      family:
+        family_category_id: Categoría familiar
+        member: Miembros de la familia
+        enable: En uso
+      education:
+        title: Título
+        enable: En uso
+      live_type:
+        title: Título
+        enable: En uso
+    errors: &1
+      format: "%{attribute} %{message}"
+      messages:
+        accepted: debe ser aceptado
+        blank: no puede estar en blanco
+        confirmation: no coincide con la confirmación
+        empty: no puede estar vacío
+        equal_to: debe ser igual a %{count}
+        even: debe ser par
+        exclusion: está reservado
+        greater_than: debe ser mayor que %{count}
+        greater_than_or_equal_to: debe ser mayor o igual que %{count}
+        inclusion: no está incluido en la lista
+        invalid: no es válido
+        less_than: debe ser menor que %{count}
+        less_than_or_equal_to: debe ser menor o igual que %{count}
+        not_a_number: no es un número
+        not_an_integer: debe ser un número entero
+        odd: debe ser impar
+        record_invalid: 'La validación falló: %{errors}'
+        taken: ya está en uso
+        too_long:
+          one: es demasiado largo (1 carácter como máximo)
+          other: es demasiado largo (%{count} caracteres como máximo)
+        too_short:
+          one: es demasiado corto (1 carácter como mínimo)
+          other: es demasiado corto (%{count} caracteres como mínimo)
+        wrong_length:
+          one: no tiene la longitud correcta (debe tener 1 carácter)
+          other: no tiene la longitud correcta (debe tener %{count} caracteres)
+        expired: ha caducado, solicita uno nuevo
+        not_found: no se encontró
+        already_confirmed: ya fue confirmado, intenta iniciar sesión
+        not_locked: no estaba bloqueado
+        not_saved:
+          one: '1 error impidió guardar este %{resource}:'
+          other: "%{count} errores impidieron guardar este %{resource}:"
+      template:
+        body: 'Hubo problemas con los siguientes campos:'
+        header:
+          one: 1 error impidió guardar este %{model}
+          other: "%{count} errores impidieron guardar este %{model}"
+  views:
+    pagination:
+      truncate: "&nbsp;...&nbsp;"
+      previous: ant.
+      last: última
+      next: sig.
+      first: primera
+  date:
+    abbr_day_names:
+    - dom
+    - lun
+    - mar
+    - mié
+    - jue
+    - vie
+    - sáb
+    abbr_month_names:
+    -
+    - ene
+    - feb
+    - mar
+    - abr
+    - may
+    - jun
+    - jul
+    - ago
+    - sept
+    - oct
+    - nov
+    - dic
+    day_names:
+    - domingo
+    - lunes
+    - martes
+    - miércoles
+    - jueves
+    - viernes
+    - sábado
+    formats:
+      default: "%d/%m/%Y"
+      long: "%d de %B de %Y"
+      short: "%d %b"
+    month_names:
+    -
+    - enero
+    - febrero
+    - marzo
+    - abril
+    - mayo
+    - junio
+    - julio
+    - agosto
+    - septiembre
+    - octubre
+    - noviembre
+    - diciembre
+    order:
+    - :day
+    - :month
+    - :year
+  datetime:
+    distance_in_words:
+      about_x_hours:
+        one: alrededor de 1 hora
+        other: alrededor de %{count} horas
+      about_x_months:
+        one: alrededor de 1 mes
+        other: alrededor de %{count} meses
+      about_x_years:
+        one: alrededor de 1 año
+        other: alrededor de %{count} años
+      almost_x_years:
+        one: casi 1 año
+        other: casi %{count} años
+      half_a_minute: medio minuto
+      less_than_x_minutes:
+        one: menos de 1 minuto
+        other: menos de %{count} minutos
+      less_than_x_seconds:
+        one: menos de 1 segundo
+        other: menos de %{count} segundos
+      over_x_years:
+        one: más de 1 año
+        other: más de %{count} años
+      x_days:
+        one: 1 día
+        other: "%{count} días"
+      x_minutes:
+        one: 1 minuto
+        other: "%{count} minutos"
+      x_months:
+        one: 1 mes
+        other: "%{count} meses"
+      x_seconds:
+        one: 1 segundo
+        other: "%{count} segundos"
+    prompts:
+      day: Día
+      hour: Hora
+      minute: Minutos
+      month: Mes
+      second: Segundos
+      year: Año
+  errors: *1
+  helpers:
+    select:
+      prompt: Selecciona una opción
+    submit:
+      create: Crear %{model}
+      submit: Guardar %{model}
+      update: Actualizar %{model}
+  number:
+    currency:
+      format:
+        delimiter: "."
+        format: "%u%n"
+        precision: 0
+        separator: ","
+        significant: false
+        strip_insignificant_zeros: false
+        unit: "₩"
+    format:
+      delimiter: "."
+      precision: 3
+      separator: ","
+      significant: false
+      strip_insignificant_zeros: false
+    human:
+      decimal_units:
+        format: "%n %u"
+        units:
+          billion: mil millones
+          million: millones
+          quadrillion: mil billones
+          thousand: mil
+          trillion: billones
+          unit: ''
+      format:
+        delimiter: ''
+        precision: 3
+        significant: true
+        strip_insignificant_zeros: true
+      storage_units:
+        format: "%n %u"
+        units:
+          byte:
+            one: Byte
+            other: Bytes
+          gb: GB
+          kb: KB
+          mb: MB
+          tb: TB
+    percentage:
+      format:
+        delimiter: ''
+    precision:
+      format:
+        delimiter: ''
+  support:
+    array:
+      last_word_connector: " y "
+      two_words_connector: " y "
+      words_connector: ", "
+  time:
+    am: am
+    formats:
+      default: "%A, %d de %B de %Y %H:%M:%S %z"
+      long: "%d de %B de %Y %H:%M"
+      short: "%d %b %H:%M"
+    pm: pm
+  activemodel:
+    errors: *1
+  answered_badge: Respondida
+  answered_progress: "%{answered} / %{total} preguntas respondidas"
+  no_questions: No hay preguntas registradas.
+  photo_help: JPG, PNG, GIF · máx. 10MB
+  remove_photo: Eliminar foto
+  change_password: Cambiar contraseña
+  password_change_help: Rellénalo solo si quieres cambiar la contraseña. (mínimo 6 caracteres)
+  current_password_help: Introduce tu contraseña actual para guardar los cambios.
+  save: Guardar

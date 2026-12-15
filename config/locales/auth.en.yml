@@ -1,0 +1,56 @@
+en:
+  auth:
+    sessions:
+      invalid: "Invalid email or password."
+      sign_in: "Sign in"
+      rate_limited: "Too many attempts. Please try again later."
+      signed_out: "Signed out successfully."
+    passwords:
+      forgot: "Forgot your password?"
+      send: "Email me a reset link"
+      sent: "If your email address exists in our database, you will receive a password reset link in a few minutes."
+      invalid_token: "The password reset link is invalid or has expired."
+      change: "Change password"
+      updated: "Your password has been changed. Please sign in again."
+    registrations:
+      sign_up: "Sign up"
+      over_age: "I am 18 or older."
+      service_terms: "I agree to the terms of service."
+      privacy: "I agree to the collection and use of my personal information."
+      signed_up: "You have signed up successfully."
+      updated: "Your account has been updated successfully."
+      destroyed: "Your account has been successfully cancelled."
+    oauth:
+      sign_in: "Sign in with %{provider}"
+      link: "Link %{provider} account"
+      failure: "Social sign-in failed. Please try again."
+      email_taken: "This email is already registered. Sign in with your password, then link the account from your profile."
+      complete_profile: "Please fill in the remaining details to finish signing up."
+      linked: "The account has been linked."
+      linked_to_other: "This account is already linked to another user."
+      providers:
+        kakao: "Kakao"
+        naver: "Naver"
+        google_oauth2: "Google"
+        facebook: "Facebook"
+        github: "GitHub"
+        twitter: "Twitter"
+        apple: "Apple"
+    operators:
+      email_help: "Enter the email address of an existing member."
+      cannot_delete_self: "You cannot delete yourself."
+    mailer:
+      subject: "Reset your password"
+      instruction: "You can change your password through the link below. The link is valid for 15 minutes."
+      ignore: "If you didn't request this, please ignore this email. Your password won't change."
+  activerecord:
+    attributes:
+      operator:
+        role_id: "Role"
+  errors:
+    messages:
+      already_operator: "is already an operator"
+      user_not_found: "does not belong to any member"
+      not_saved:
+        one: "1 error prohibited this %{resource} from being saved:"
+        other: "%{count} errors prohibited this %{resource} from being saved:"

@@ -1,0 +1,553 @@
+# survey 고유 문구 + Rails 기본 번역(company 프로젝트에서 가져옴)
+ja:
+  service_name: SL アンケート
+  meta_description: ''
+  meta_description_intro: ''
+  meta_description_supports: ''
+  meta_description_orders: ''
+  meta_keywords: ''
+  meta_image: https://www.sleepinglion.pe.kr
+  meta_url: https://www.sleepinglion.pe.kr
+  title_separator: "-"
+  korean: 韓国語
+  chineses: 中国語
+  english: 英語
+  sitemap: サイトマップ
+  theme: テーマ
+  light: ライト
+  dark: ダーク
+  auto: 自動
+  footer:
+    theme_toggle: ライト/ダークテーマ切り替え
+    language_select: 言語を選択
+    copyright: Copyleft © 2020 Jedaeroweb. All wrongs reserved.
+  site_address: スリーピング・ライオン
+  site_url: https://www.sleepinglion.pe.kr/
+  jedearoweb: Jedaeroweb
+  hello: こんにちは
+  welcome: さん、ようこそ
+  admin_profile: プロフィール編集
+  amount: 数量
+  active: 有効
+  end: 終了
+  complete: 完了
+  cancel: キャンセル
+  home: ホーム
+  home_en: Home
+  back_to_home: ホームに戻る
+  search: 検索
+  update: 更新
+  image: 画像
+  default: 基本
+  description: 説明
+  male: 男性
+  female: 女性
+  available_email: このメールアドレスは使用できます
+  check_email_available: メールアドレスの使用可否を確認
+  user_data_default_insert: 基本情報の入力
+  user_data_optional_insert: その他の情報の入力
+  agree_agreement: 利用規約に同意する
+  order_form_submit: 注文する
+  related_gene_description: 関連遺伝子の詳細説明
+  user_error: 件の問題により
+  sorry_but_error: これ以上進めることができません。
+  gene: 遺伝子
+  italic: 斜体
+  none: なし
+  click: click
+  show_detail: 詳細を見る ▶
+  insert_info: 情報入力
+  more: more
+  close_popup: 閉じる
+  times: 回
+  choose_file: ファイルを選択
+  browse: 参照
+  submit: 送信
+  submit_survey: 次の質問へ &#9654
+  edit_survey: 修正する
+  remember_me: 参加者番号を保存
+  check_survey: 自分の回答を確認
+  enable: 可能
+  disable: 不可
+  user_id: ユーザーID
+  count_thing: 件
+  count_peple: 名
+  count_address: 件
+  summary: 概要
+  for: を
+  id: ID
+  login: アンケートを始める
+  logout: アンケートを終える
+  flag_true: 使用
+  flag_false: 停止
+  quantity: 件
+  start: アンケート開始
+  answerd: 回答
+  edit: 修正
+  new: 回答する
+  all: 全体
+  resume_survey: アンケートを続ける
+  export_excel: 選択項目をExcel出力
+  delete_all: 選択項目を削除
+  sleepinglion: スリーピングライオン
+  login_page: ログインページ
+  login_title: 管理者ログイン
+  login_p_id: IDを入力してください
+  login_p_email: メールアドレスを入力してください
+  login_p_password: パスワードを入力してください
+  login_remember: ログイン状態を保持
+  not_submit_answer_id: 回答が送信されていません。
+  no_answer: まだ回答していません。
+  no_data: 該当するデータがありません。
+  no_exist_user: 存在しない会員
+  no_exist_image: 登録された画像がありません。
+  no_insert_data: 未入力
+  period_today: 今日
+  period_week: 1週間
+  period_month: 1か月
+  period_month3: 3か月
+  period_month6: 6か月
+  period_all: 全期間
+  current_month: 今月
+  success_title: おめでとうございます!!
+  error_title: 申し訳ありません
+  message_success_insert: が正常に登録されました。
+  message_success_update: が正常に更新されました。
+  message_success_delete: が正常に削除されました。
+  delete_confirm: 本当に削除しますか？
+  delete_cascade_confirm: |-
+    重大な警告!!
+    この項目を削除すると、この項目だけでなく、この項目の情報を含むすべてのデータが削除されます。
+    それでも続行しますか？
+  delete_sponsor_cascade_confirm: |-
+    広告主を削除すると、広告主が所有する広告も削除されます。
+    それでも続行しますか？
+  delete_user_cascade_confirm: |-
+    会員を削除すると、この会員に関連するすべての情報も削除されます。
+    それでも続行しますか？
+  alert_no_auth_title: この操作を行う権限がありません。
+  alert_no_auth_description: 権限があるにもかかわらずこのメッセージが表示される場合は、管理者にお問い合わせください。
+  login_first: ログインしてから進めてください
+  like: "いいね"
+  all_select: すべて選択
+  all_deselect: すべて解除
+  user_id_find: ユーザーID検索
+  download_report: レポートをダウンロード
+  make_and_download_report: レポートを作成・ダウンロード
+  download_reports: 選択項目をダウンロード
+  insert_search_word: 検索語を入力してください
+  menu_user: 会員管理
+  menu_question: アンケート管理
+  menu_users_question: ユーザー回答管理
+  submenu_admin: 管理者管理
+  submenu_operator: 運営者管理
+  submenu_group: 会員区分
+  submenu_user: 会員管理
+  submenu_question_category: 質問分類管理
+  submenu_question: 質問管理
+  submenu_answer: 回答管理
+  submenu_sub_question: サブ質問管理
+  submenu_sub_answer: サブ回答管理
+  submenu_users_question: ユーザー質問管理
+  submenu_users_questions_answer: ユーザー回答管理
+  submenu_users_sub_answer: ユーザーサブ回答管理
+  submenu_family_category: 家族分類
+  submenu_family: 家族
+  submenu_education: 学歴
+  submenu_live_type: 同居状況
+  action_index: 一覧
+  action_show: 詳細
+  action_edit: 修正
+  action_new: 作成
+  link_delete_admin: アカウント削除
+  link_list: 一覧へ
+  link_new: 新規作成
+  link_show: 詳細を見る
+  link_edit: 修正
+  link_delete: 削除
+  label_login_id: ID
+  label_name: 名前
+  label_password_name: 氏名
+  label_title: タイトル
+  label_number: 番号
+  label_birthday: 生年月日
+  label_phone: 電話番号
+  label_category: 分類
+  label_manage: 管理
+  label_user_id: 会員ID
+  label_count: 個数
+  label_user: 会員
+  label_group: 会員区分
+  label_status: 状態別
+  label_image: 画像
+  label_photo: 写真
+  label_period_search: 期間検索
+  label_nation_num: 国番号
+  label_email: メールアドレス
+  label_password: パスワード
+  label_password_confirm: パスワード確認
+  label_lastlogin: 最終ログイン
+  label_login_count: ログイン回数
+  label_current_password: 現在のパスワード
+  label_flag: 使用有無
+  label_created_at: 登録日時
+  label_updated_at: 更新日時
+  label_sex: 性別
+  label_privilege: 権限
+  label_frequency: 頻度
+  label_range: スコア範囲
+  label_admin: 管理者
+  label_answer: 回答
+  label_question: 質問
+  label_questions_count: 質問数
+  label_answers_count: 回答数
+  label_sub_questions_count: サブ質問数
+  label_sub_answers_count: サブ回答数
+  label_job: 職業
+  label_education: 学歴
+  label_live_type: 同居状況
+  label_family: 家族関係
+  label_answer_count: 回答数
+  label_users_question_count: 回答済み質問数
+  label_member: 家族数
+  label_family_category: 家族分類
+  label_multi_answer: 複数回答可
+  status: 状態
+  status_use: 使用中
+  status_stop: 停止
+  status_wait: 待機
+  status_live: 進行中
+  status_end: 終了
+  status_all: 全体
+  stats_user: 会員統計
+  not_allow_insert_same_user_id_and_related_action_id: 同じユーザーと同じ関連作用（既に存在）は登録できません
+  ckeditor:
+    page_title: CKEditor Files Manager
+    confirm_delete: ファイルを削除しますか？
+    buttons:
+      cancel: キャンセル
+      upload: アップロード
+      delete: 削除
+  activerecord:
+    models:
+      admin: 管理者
+      user: ユーザー
+      group: 会員区分
+      operator: 運営者
+      question_category: 質問分類
+      question: 質問
+      answer: 回答
+      sub_question: サブ質問
+      sub_answer: サブ回答
+      report: レポート
+      users_question: ユーザー質問
+      users_sub_answer: ユーザーサブ回答
+      users_questions_answer: ユーザー回答
+      live_type: 同居状況
+      family_category: 家族分類
+      family: 家族
+      education: 学歴
+    attributes:
+      company:
+        title: 会社（団体）名
+      branch:
+        title: 支店名
+      admin:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード確認
+        current_password: 現在のパスワード
+      admin_picture:
+        picture: 写真
+      operator:
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード確認
+        sign_in_count: ログイン回数
+        enable: 使用有無
+        updated_at: 更新日時
+        created_at: 作成日時
+      question_category:
+        title: タイトル
+        enable: 使用有無
+      question:
+        question_category_id: 質問分類
+        title: タイトル
+        multi_answer: 複数回答
+        enable: 使用有無
+      answer:
+        question_id: 質問
+        title: タイトル
+        enable: 使用有無
+      sub_question:
+        answer_id: 回答
+        title: タイトル
+        enable: 使用有無
+      sub_answer:
+        sub_question_id: サブ質問
+        title: タイトル
+        enable: 使用有無
+      users_question:
+        user_id: ユーザー
+        question_id: 回答
+        enable: 使用有無
+      users_questions_answer:
+        users_question_id: ユーザー回答
+        answer_id: 回答
+        enable: 使用有無
+      users_sub_answer:
+        user_id: ユーザー
+        sub_answer_id: サブ回答
+        enable: 使用有無
+      user:
+        sample_id: カルテ番号
+        login_id: ID
+        name: 名前
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード確認
+        job: 職業
+        education_id: 学歴
+        live_type_id: 同居状況
+        birthday: 誕生日
+        sex: 性別
+        photo: 写真
+        current_password: 現在のパスワード
+        enable: 使用有無
+      user_picture:
+        picture: プロフィール写真
+      family_category:
+        title: タイトル
+        enable: 使用有無
+      family:
+        family_category_id: 家族分類
+        member: 家族数
+        enable: 使用有無
+      education:
+        title: タイトル
+        enable: 使用有無
+      live_type:
+        title: タイトル
+        enable: 使用有無
+    errors: &1
+      format: "%{attribute}%{message}"
+      messages:
+        required: を選択してください
+        record_invalid: 'バリデーションに失敗しました: %{errors}'
+        accepted: を受諾してください
+        blank: を入力してください
+        confirmation: と一致しません
+        empty: を入力してください
+        equal_to: は%{count}にしてください
+        even: は偶数にしてください
+        exclusion: は予約されています
+        greater_than: は%{count}より大きい値にしてください
+        greater_than_or_equal_to: は%{count}以上の値にしてください
+        inclusion: は一覧にありません
+        invalid: は不正な値です
+        less_than: は%{count}より小さい値にしてください
+        less_than_or_equal_to: は%{count}以下の値にしてください
+        not_a_number: は数値で入力してください
+        not_an_integer: は整数で入力してください
+        odd: は奇数にしてください
+        taken: はすでに存在します
+        too_long: は%{count}文字以内で入力してください
+        too_short: は%{count}文字以上で入力してください
+        wrong_length: は%{count}文字で入力してください
+        carrierwave_processing_error: の処理に失敗しました
+        carrierwave_integrity_error: は許可されていないファイル形式です
+        carrierwave_download_error: をダウンロードできませんでした
+        extension_whitelist_error: "%{extension} ファイルはアップロードできません。許可されている形式: %{allowed_types}"
+        extension_blacklist_error: "%{extension} ファイルはアップロードできません。禁止されている形式: %{prohibited_types}"
+        content_type_whitelist_error: "%{content_type} ファイルはアップロードできません"
+        content_type_blacklist_error: "%{content_type} ファイルはアップロードできません"
+        rmagick_processing_error: rmagick での処理に失敗しました。画像ではない可能性があります。
+        mini_magick_processing_error: 'MiniMagick での処理に失敗しました。画像ではない可能性があります。エラー: %{e}'
+        min_size_error: ファイルサイズは%{min_size}より大きくしてください
+        max_size_error: アップロードするファイルは%{max_size}より小さくしてください。
+      template:
+        body: '次の項目を確認してください:'
+        header:
+          one: "%{model}にエラーが1件あるため保存できません"
+          other: "%{model}にエラーが%{count}件あるため保存できません"
+  views:
+    pagination:
+      truncate: "&nbsp;...&nbsp;"
+      previous: 前へ
+      last: 最後
+      next: 次へ
+      first: 最初
+  date:
+    abbr_day_names:
+    - 日
+    - 月
+    - 火
+    - 水
+    - 木
+    - 金
+    - 土
+    abbr_month_names:
+    -
+    - 1月
+    - 2月
+    - 3月
+    - 4月
+    - 5月
+    - 6月
+    - 7月
+    - 8月
+    - 9月
+    - 10月
+    - 11月
+    - 12月
+    day_names:
+    - 日曜日
+    - 月曜日
+    - 火曜日
+    - 水曜日
+    - 木曜日
+    - 金曜日
+    - 土曜日
+    formats:
+      default: "%Y年%m月%d日"
+      long: "%Y年%m月%d日(%a)"
+      short: "%m/%d"
+    month_names:
+    -
+    - 1月
+    - 2月
+    - 3月
+    - 4月
+    - 5月
+    - 6月
+    - 7月
+    - 8月
+    - 9月
+    - 10月
+    - 11月
+    - 12月
+    order:
+    - :year
+    - :month
+    - :day
+  datetime:
+    distance_in_words:
+      about_x_hours:
+        one: 約1時間
+        other: 約%{count}時間
+      about_x_months:
+        one: 約1か月
+        other: 約%{count}か月
+      about_x_years:
+        one: 約1年
+        other: 約%{count}年
+      almost_x_years:
+        one: 1年弱
+        other: "%{count}年弱"
+      half_a_minute: 30秒前後
+      less_than_x_minutes:
+        one: 1分以内
+        other: "%{count}分未満"
+      less_than_x_seconds:
+        one: 1秒以内
+        other: "%{count}秒未満"
+      over_x_years:
+        one: 1年以上
+        other: "%{count}年以上"
+      x_days:
+        one: 1日
+        other: "%{count}日"
+      x_minutes:
+        one: 1分
+        other: "%{count}分"
+      x_months:
+        one: 1か月
+        other: "%{count}か月"
+      x_seconds:
+        one: 1秒
+        other: "%{count}秒"
+    prompts:
+      day: 日
+      hour: 時
+      minute: 分
+      month: 月
+      second: 秒
+      year: 年
+  errors: *1
+  helpers:
+    select:
+      prompt: 選択してください
+    submit:
+      create: 登録
+      submit: 送信
+      update: 更新
+  number:
+    currency:
+      format:
+        delimiter: ","
+        format: "%n%u"
+        precision: 0
+        separator: "."
+        significant: false
+        strip_insignificant_zeros: false
+        unit: ウォン
+    format:
+      delimiter: ","
+      precision: 3
+      separator: "."
+      significant: false
+      strip_insignificant_zeros: false
+    human:
+      decimal_units:
+        format: "%n%u"
+        units:
+          billion: 十億
+          million: 百万
+          quadrillion: 千兆
+          thousand: 千
+          trillion: 兆
+          unit: ''
+      format:
+        delimiter: ''
+        precision: 3
+        significant: true
+        strip_insignificant_zeros: true
+      storage_units:
+        format: "%n%u"
+        units:
+          byte: バイト
+          gb: GB
+          kb: KB
+          mb: MB
+          tb: TB
+    percentage:
+      format:
+        delimiter: ''
+    precision:
+      format:
+        delimiter: ''
+  support:
+    array:
+      last_word_connector: "、"
+      two_words_connector: "、"
+      words_connector: "、"
+  time:
+    am: 午前
+    formats:
+      default: "%Y/%m/%d %H:%M:%S"
+      long: "%Y年%m月%d日 %H時%M分%S秒"
+      short: "%y/%m/%d %H:%M"
+    pm: 午後
+  activemodel:
+    errors: *1
+  answered_badge: 回答済み
+  answered_progress: "%{total}問中 %{answered}問 回答済み"
+  no_questions: 登録された質問がありません。
+  photo_help: JPG・PNG・GIF・最大10MB
+  remove_photo: 写真を削除
+  change_password: パスワード変更
+  password_change_help: パスワードを変更する場合のみ入力してください。（6文字以上）
+  current_password_help: 情報を変更するには現在のパスワードを入力してください。
+  save: 保存

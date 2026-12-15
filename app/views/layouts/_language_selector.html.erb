@@ -1,0 +1,26 @@
+<%# 푸터 언어 선택기 %>
+<div class="dropup">
+  <% current_lang = current_site_language %>
+  <button type="button" class="footer-lang-toggle" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="<%= t('footer.language_select') %>">
+    <%= lucide_icon(:languages) %>
+    <%= flag_icon(current_lang) %>
+    <span><%= current_lang[:label] %></span>
+    <%= lucide_icon(:chevron_up, size: 14, css: 'footer-lang-caret') %>
+  </button>
+  <ul class="dropdown-menu footer-lang-menu">
+    <% site_languages.each do |lang| %>
+      <% active = lang[:code] == current_lang[:code] %>
+      <li>
+        <%= link_to switch_locale_url(lang[:code]),
+                    class: "dropdown-item#{' active' if active}",
+                    hreflang: lang[:code], lang: lang[:code],
+                    'aria-current': (active ? 'true' : nil),
+                    data: { turbo: false } do %>
+          <span class="d-flex align-items-center gap-2"><%= flag_icon(lang) %><%= lang[:label] %></span>
+          <%= lucide_icon(:check, size: 16) if active %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

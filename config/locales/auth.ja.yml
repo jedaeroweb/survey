@@ -1,0 +1,56 @@
+ja:
+  auth:
+    sessions:
+      invalid: "メールアドレスまたはパスワードが正しくありません。"
+      sign_in: "ログイン"
+      rate_limited: "試行回数が多すぎます。しばらくしてからもう一度お試しください。"
+      signed_out: "ログアウトしました。"
+    passwords:
+      forgot: "パスワードをお忘れですか？"
+      send: "再設定メールを送信"
+      sent: "メールアドレスが登録されている場合、パスワード再設定用のリンクを数分以内にお送りします。"
+      invalid_token: "パスワード再設定リンクが無効か、有効期限が切れています。"
+      change: "パスワードを変更"
+      updated: "パスワードを変更しました。もう一度ログインしてください。"
+    registrations:
+      sign_up: "会員登録"
+      over_age: "18歳以上です。"
+      service_terms: "利用規約に同意します。"
+      privacy: "個人情報の収集および利用に同意します。"
+      signed_up: "会員登録が完了しました。"
+      updated: "アカウントを更新しました。"
+      destroyed: "アカウントを削除しました。"
+    oauth:
+      sign_in: "%{provider}でログイン"
+      link: "%{provider}アカウントを連携"
+      failure: "ソーシャルログインに失敗しました。もう一度お試しください。"
+      email_taken: "このメールアドレスはすでに登録されています。パスワードでログインし、会員情報画面で連携してください。"
+      complete_profile: "登録を完了するには、残りの情報を入力してください。"
+      linked: "アカウントを連携しました。"
+      linked_to_other: "このアカウントはすでに別の会員に連携されています。"
+      providers:
+        kakao: "カカオ"
+        naver: "Naver"
+        google_oauth2: "Google"
+        facebook: "Facebook"
+        github: "GitHub"
+        twitter: "Twitter"
+        apple: "Apple"
+    operators:
+      email_help: "登録済み会員のメールアドレスを入力してください。"
+      cannot_delete_self: "自分自身は削除できません。"
+    mailer:
+      subject: "パスワード再設定のご案内"
+      instruction: "以下のリンクからパスワードを変更できます。リンクの有効期限は15分です。"
+      ignore: "お心当たりがない場合は、このメールを無視してください。パスワードは変更されません。"
+  activerecord:
+    attributes:
+      operator:
+        role_id: "権限"
+  errors:
+    messages:
+      already_operator: "はすでに運営者です"
+      user_not_found: "で登録した会員がいません"
+      not_saved:
+        one: "エラーが1件あるため%{resource}を保存できません:"
+        other: "エラーが%{count}件あるため%{resource}を保存できません:"

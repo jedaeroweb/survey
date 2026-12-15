@@ -1,0 +1,56 @@
+zh-CN:
+  auth:
+    sessions:
+      invalid: "邮箱或密码错误。"
+      sign_in: "登录"
+      rate_limited: "尝试次数过多，请稍后再试。"
+      signed_out: "退出成功。"
+    passwords:
+      forgot: "忘记密码？"
+      send: "发送重置密码邮件"
+      sent: "如果您的邮箱存在于我们的数据库中，您将在几分钟内收到重置密码的链接。"
+      invalid_token: "重置密码链接无效或已过期。"
+      change: "修改密码"
+      updated: "密码修改成功，请重新登录。"
+    registrations:
+      sign_up: "注册"
+      over_age: "我已年满18周岁。"
+      service_terms: "我同意服务条款。"
+      privacy: "我同意收集和使用个人信息。"
+      signed_up: "注册成功。"
+      updated: "帐号资料更新成功。"
+      destroyed: "您的帐户已成功注销。"
+    oauth:
+      sign_in: "使用%{provider}登录"
+      link: "绑定%{provider}账号"
+      failure: "社交登录失败，请重试。"
+      email_taken: "该邮箱已注册。请使用密码登录后，在个人信息页面绑定账号。"
+      complete_profile: "请填写其余信息以完成注册。"
+      linked: "账号绑定成功。"
+      linked_to_other: "该账号已绑定到其他用户。"
+      providers:
+        kakao: "Kakao"
+        naver: "Naver"
+        google_oauth2: "Google"
+        facebook: "Facebook"
+        github: "GitHub"
+        twitter: "Twitter"
+        apple: "Apple"
+    operators:
+      email_help: "请输入已注册会员的邮箱。"
+      cannot_delete_self: "不能删除自己。"
+    mailer:
+      subject: "重置密码"
+      instruction: "您可以通过下面的链接修改密码，链接在15分钟内有效。"
+      ignore: "如果您没有提出此请求，请忽略此邮件，您的密码不会改变。"
+  activerecord:
+    attributes:
+      operator:
+        role_id: "权限"
+  errors:
+    messages:
+      already_operator: "已经是运营者"
+      user_not_found: "没有对应的会员"
+      not_saved:
+        one: "因为1个错误，无法保存%{resource}："
+        other: "因为%{count}个错误，无法保存%{resource}："

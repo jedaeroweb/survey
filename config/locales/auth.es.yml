@@ -1,0 +1,56 @@
+es:
+  auth:
+    sessions:
+      invalid: "Correo electrónico o contraseña no válidos."
+      sign_in: "Iniciar sesión"
+      rate_limited: "Demasiados intentos. Vuelve a intentarlo más tarde."
+      signed_out: "Has cerrado sesión correctamente."
+    passwords:
+      forgot: "¿Has olvidado tu contraseña?"
+      send: "Enviarme un enlace de restablecimiento"
+      sent: "Si tu correo electrónico existe en nuestra base de datos, en unos minutos recibirás un enlace para restablecer tu contraseña."
+      invalid_token: "El enlace para restablecer la contraseña no es válido o ha caducado."
+      change: "Cambiar contraseña"
+      updated: "Tu contraseña se ha cambiado. Vuelve a iniciar sesión."
+    registrations:
+      sign_up: "Registrarse"
+      over_age: "Tengo 18 años o más."
+      service_terms: "Acepto los términos del servicio."
+      privacy: "Acepto la recopilación y el uso de mis datos personales."
+      signed_up: "Te has registrado correctamente."
+      updated: "Tu cuenta se ha actualizado correctamente."
+      destroyed: "Tu cuenta se ha cancelado correctamente."
+    oauth:
+      sign_in: "Iniciar sesión con %{provider}"
+      link: "Vincular cuenta de %{provider}"
+      failure: "No se pudo iniciar sesión. Vuelve a intentarlo."
+      email_taken: "Este correo ya está registrado. Inicia sesión con tu contraseña y vincula la cuenta desde tu perfil."
+      complete_profile: "Completa los datos restantes para terminar el registro."
+      linked: "La cuenta se ha vinculado."
+      linked_to_other: "Esta cuenta ya está vinculada a otro usuario."
+      providers:
+        kakao: "Kakao"
+        naver: "Naver"
+        google_oauth2: "Google"
+        facebook: "Facebook"
+        github: "GitHub"
+        twitter: "Twitter"
+        apple: "Apple"
+    operators:
+      email_help: "Introduce el correo de un miembro registrado."
+      cannot_delete_self: "No puedes eliminarte a ti mismo."
+    mailer:
+      subject: "Restablecer tu contraseña"
+      instruction: "Puedes cambiar tu contraseña con el siguiente enlace. El enlace es válido durante 15 minutos."
+      ignore: "Si no lo has solicitado, ignora este correo. Tu contraseña no cambiará."
+  activerecord:
+    attributes:
+      operator:
+        role_id: "Rol"
+  errors:
+    messages:
+      already_operator: "ya es operador"
+      user_not_found: "no pertenece a ningún miembro"
+      not_saved:
+        one: "1 error impidió guardar este %{resource}:"
+        other: "%{count} errores impidieron guardar este %{resource}:"

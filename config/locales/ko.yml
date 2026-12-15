@@ -19,6 +19,11 @@ ko:
   dark: '어두운'
   auto: '자동'
 
+  footer:
+    theme_toggle: '밝은/어두운 테마 전환'
+    language_select: '언어 선택'
+    copyright: 'Copyleft © 2020 Jedaeroweb. All wrongs reserved.'
+
   site_address : '잠자는-사자'
   site_url : 'https://www.sleepinglion.pe.kr/'
   jedearoweb : '제대로웹'
@@ -129,6 +134,7 @@ ko:
   alert_no_auth_title : '해당 행동에 대한 권한이 없습니다.'
   alert_no_auth_description : '만약 당신이 권한이 있음에도 이 메세지가 나온다면 관리자에게 문의하십시오.'
   login_first : '로그인후 진행해주세요'
+  like: "좋아요"
 
   all_select : '전체선택'
   all_deselect : '전체해지'
@@ -172,6 +178,18 @@ ko:
 
   label_login_id  : '아이디'
   label_name : '이름'
+  label_password_name : '성명'
+
+  answered_badge : "답변 완료"
+  answered_progress : "%{answered} / %{total} 문항 답변 완료"
+  no_questions : "등록된 질문이 없습니다."
+  photo_help : "JPG, PNG, GIF · 최대 10MB"
+  remove_photo : "사진 삭제"
+  change_password : "비밀번호 변경"
+  password_change_help : "비밀번호를 변경할 때만 입력하세요. (6자 이상)"
+  current_password_help : "정보를 변경하려면 현재 비밀번호를 입력해야 합니다."
+  save : "저장"
+
   label_title : '제목'
   label_number : '번호'
   label_birthday : '생년월일'
@@ -236,52 +254,6 @@ ko:
       upload: "업로드"
       delete: "삭제"
 
-  devise:
-    confirmations:
-      confirmed: 가입을 축하드립니다. 지금부터 로그인 가능합니다.
-      send_instructions: 가입 승인 절차에 관한 안내 메일을 곧 받아 보실 수 있습니다.
-      send_paranoid_instructions: 메일주소가 이미 등록되어 있으면, 잠시 후에 계정을 등록 하는 방법이 담긴 메일을 받을 수 있습니다.
-    failure:
-      already_authenticated: 이미 로그인되어 있습니다.
-      inactive: 계정이 아직 활성화되지 않았습니다.
-      invalid: 이메일이나 비밀번호가 맞지않습니다.
-      last_attempt:
-      locked: 계정이 잠겨있습니다.
-      not_found_in_database: 이메일이나 비밀번호가 맞지않습니다.
-      timeout: 로그아웃 되었습니다. 계속 하려면 다시 로그인 해야 합니다.
-      unauthenticated: 먼저 로그인후 진행해주세요
-      unconfirmed: 계속하기 전에 계정확인(이메일)을 해야 합니다.
-    mailer:
-      confirmation_instructions:
-        subject: 계정확인(이메일)하는 방법
-      reset_password_instructions:
-        subject: 비밀번호 재설정하는 방법
-      unlock_instructions:
-        subject: 잠금해제하는 방법
-    omniauth_callbacks:
-      failure: '%{reason}과 같은 이유로 %{kind}로부터 인증받지 못했습니다.'
-      success: '%{kind} 계정에서 인증되었습니다.'
-    passwords:
-      no_token: 페스워드 리셋 이메일을 거치지않고 이 페이지에 접근 할 수 없습니다. 페스워드 리셋 이메일에서 오셨다면, 주소가 온전한지 확인해 주세요.
-      send_instructions: 잠시 후에 비밀번호를 재설정할 수 있는 메일을 받을 수 있습니다.
-      send_paranoid_instructions: 정상적으로 등록된 이메일 주소인 경우, 몇 분 안에 비밀번호 복구 링크주소를 이메일로 받으시게 됩니다.
-      updated: 비밀번호를 변경했습니다. 로그인 되었습니다.
-      updated_not_active: 비밀번호가 성공적으로 변경되었습니다.
-    registrations:
-      destroyed: 잘가세요! 계정이 성공적으로 제거 되었습니다. 다시 볼 수 있기를 바랍니다.
-      signed_up: 안녕하세요! 성공적으로 로그인되었습니다.
-      signed_up_but_inactive: 가입이 성공적으로 되었지만 아직 활성화 되지 않았기 때문에 로그인할 수는 없습니다.
-      signed_up_but_locked: 가입이 성공적으로 되었지만, 계정이 잠겨있어 로그인할 수는 없습니다.
-      signed_up_but_unconfirmed: 당신의 이메일로 인증링크가 포함된 메시지를 보냈습니다. 계정활성화를 위해 메일을 확인하세요.
-      update_needs_confirmation: '성공적으로 계정이 갱신되었습니다. 그러나 새 이메일 주소를 확인하여야 합니다. 변경된 메일을 확인하시고 확인 버튼을 눌러야 합니다. '
-      updated: 당신의 계정을 성공적으로 업데이트 하였습니다.
-    sessions:
-      signed_in: 성공적으로 로그인이 되었습니다.
-      signed_out: 정상적으로 로그아웃 되었습니다.
-    unlocks:
-      send_instructions: 잠시 후에 어떻게 계정을 해제(사용가능하게)할 수 있는지 설명된 이메일을 받을 수 있습니다.
-      send_paranoid_instructions: 계정을 가지고 계시면, 잠시 후에 어떻게 계정을 해제(사용가능하게)할 수 있는지 설명된 이메일을 받을 수 있습니다.
-      unlocked: 계정이 성공적으로 해제되었습니다. 이제, 로그인 할 수 있습니다.
 
   views :
     pagination :
@@ -570,7 +542,10 @@ ko:
         birthday : '생일'
         sex : '성별'
         photo : '사진'
+        current_password : '현재 비밀번호'
         enable : '사용여부'
+      user_picture :
+        picture : '프로필 사진'
       family_category :
         title : '제목'
         enable : '사용여부'

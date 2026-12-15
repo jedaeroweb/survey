@@ -20,16 +20,10 @@
           </p>
           <% end %>
         <div class="vote">
-          <% if user_signed_in? %>
-            <%= link_to like_survey_path(survey), method: :put do %>
-                <span class="material-icons
-                  <% if current_user.voted_for? survey %> already-vote
-                  <% end %>">thumb_up</span><span class="text"> <%= survey.cached_votes_up %></span>
-            <% end %>
-          <% else %>
-            <%= link_to like_survey_path(survey), { method: :put, :class => "confirm_login" } do %>
-              <span class="material-icons">thumb_up</span><span class="text"> <%= survey.cached_votes_up %></span>
-            <% end %>
+          <% liked = user_signed_in? && current_user.voted_up_on?(survey) %>
+          <%= button_to like_survey_path(survey), method: :put, 'aria-label': t(:like), 'aria-pressed': liked,
+                        class: "btn btn-sm d-inline-flex align-items-center gap-1 #{liked ? 'btn-primary already-vote' : 'btn-outline-primary'}" do %>
+            <span class="material-icons" aria-hidden="true">thumb_up</span><span class="text"><%= survey.cached_votes_up %></span>
           <% end %>
         </div>
       </div>

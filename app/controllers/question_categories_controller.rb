@@ -1,11 +1,6 @@
 class QuestionCategoriesController < ApplicationController
+    before_action :require_authentication, only: :show
     before_action :set_question_category, only: [:show, :edit, :update, :destroy]
-
-    def initialize(*params)
-        super(*params)
-
-        @controller_name = t('activerecord.models.question_category')
-    end
 
     # GET /question_categories
     # GET /question_categories.json

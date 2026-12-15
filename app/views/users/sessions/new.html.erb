@@ -3,7 +3,7 @@
 	male_total_question=Question.where(:enable=>true).where.not(:question_category_id=>question_category_female.ids).count
 	female_total_question=Question.where(:enable=>true).count
 %>
-<%= form_for(resource, :as => resource_name, :url => session_path(resource_name),:html => {:class=>"form-horizontal",:id=>"sl_login_form",:role=>"form"} ) do |f| %>
+<%= form_for(@user, :as => :user, :url => user_session_path,:html => {:class=>"form-horizontal",:id=>"sl_login_form",:role=>"form"} ) do |f| %>
 	<div class="card mb-3">
 		<div class="card-body p-5">
 		<div class="form-group">
@@ -23,5 +23,8 @@
 	</div>
 	<div class="d-grid gap-2 mb-3">
 		<button type="submit" class="btn btn-primary btn-lg"><%= t(:login) %></button>
+		<%= link_to t('auth.registrations.sign_up'), new_user_registration_path, class: 'btn btn-outline-primary' %>
+		<%= link_to t('auth.passwords.forgot'), new_user_password_path, class: 'btn btn-link' %>
 	</div>
 <% end %>
+<%= render 'users/shared/oauth_buttons', link: false, exclude: [] %>

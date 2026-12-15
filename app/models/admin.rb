@@ -4,6 +4,10 @@ class Admin < ApplicationRecord
   has_one :admin_picture, -> { order id: :desc }, dependent: :destroy
   has_one :role_admin
   has_one :role, through: :role_admin
+  has_many :role_admins, dependent: :destroy
+  has_many :roles, through: :role_admins
+  has_one :user_admin, dependent: :destroy
+  has_one :user, through: :user_admin
   has_many :admin_login_log, dependent: :destroy
   has_many :admin_contents, dependent: :destroy
 
@@ -11,19 +15,13 @@ class Admin < ApplicationRecord
   accepts_nested_attributes_for :admin_picture, :allow_destroy => true
   accepts_nested_attributes_for :admin_contents, :allow_destroy => true
 
+  # 역할이 여러 개면 그중 하나라도 맞으면 된다.
   def role?(role)
-    unless self.role.present?
-      return false
-    end
-
-    if self.role.role==role.to_s
-      return true
-    else
-      return false
-    end
+    roles.any? { |r| r.role == role.to_s }
   end
 
-  def timeout_in
-    1.day
+  # 목록에 보여줄 대표 역할 (번호가 작을수록 높은 권한)
+  def main_role
+    roles.min_by(&:id)
   end
 end

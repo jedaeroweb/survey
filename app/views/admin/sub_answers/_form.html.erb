@@ -13,8 +13,8 @@
 </div>
 <% end %>
 <div class="form-group">
-	<%= f.label :answer_id %>
-	<%= f.select :answer_id,options_from_collection_for_select(Answer.where(:enable=>true).all, 'id', 'title',@sub_answer.answer_id),{},{:class=>"form-control"} %>
+	<%= f.label :sub_question_id %>
+	<%= f.select :sub_question_id,options_from_collection_for_select(SubQuestion.where(:enable=>true).all, 'id', 'title',@sub_answer.sub_question_id),{},{:class=>"form-control"} %>
 </div>
 <div class="form-group">
 	<%= f.label :title %>

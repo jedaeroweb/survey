@@ -1,7 +1,8 @@
 class ApplicationController < ActionController::Base
+  include Authentication
+
   layout :layout
   before_action :set_locale
-  before_action :configure_permitted_parameters, if: :devise_controller?
 
   def get_next_question_id
     if current_user.sex
@@ -37,8 +38,18 @@ class ApplicationController < ActionController::Base
     redirect_to new_user_session_path, :notice => t(:login_first)
   end
   def set_locale
-    I18n.locale = params[:locale] || session[:locale] || I18n.default_locale
-    session[:locale] = I18n.locale
+    locale = (params[:locale].presence || session[:locale].presence || I18n.default_locale).to_s
+    locale = I18n.default_locale.to_s unless I18n.available_locales.map(&:to_s).include?(locale)
+
+    I18n.locale = locale
+    session[:locale] = locale
+  end
+
+  # 내부 링크에 locale 유지 (기본 언어는 URL에 붙이지 않음)
+  def default_url_options(options = {})
+    opts = options ? options.dup : {}
+    opts[:locale] ||= I18n.locale.to_s if I18n.locale.to_s != I18n.default_locale.to_s
+    opts
   end
   def layout
     if(params[:no_layout])
@@ -46,12 +57,5 @@ class ApplicationController < ActionController::Base
     else
       return 'application'
     end
-  end
-
-  def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up) { |u| u.permit(:email, :password,
-                                                               :password_confirmation, :remember_me, :photo, :photo_cache, :remove_photo).except(:roles_admin__attributes) }
-    devise_parameter_sanitizer.permit(:account_update) { |u| u.permit(:email, :password,
-                                                                      :password_confirmation, :current_password, :photo, :photo_cache, :remove_photor) }
   end
 end

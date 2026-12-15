@@ -43,7 +43,7 @@ class Admin::UsersQuestionsAnswersController < Admin::AdminController
 
         respond_to do |format|
             if @users_questions_answer.save
-                format.html { redirect_to admin_users_question_path(@users_questions_answer), notice: @controller_name + t(:message_success_insert) }
+                format.html { redirect_to admin_users_questions_answer_path(@users_questions_answer), notice: @controller_name + t(:message_success_insert) }
                 format.json { render json: @users_questions_answer, status: :created, location: @user_answer }
             else
                 format.html { render action: 'new' }
@@ -57,7 +57,7 @@ class Admin::UsersQuestionsAnswersController < Admin::AdminController
     def update
         respond_to do |format|
             if @users_questions_answer.update(users_questions_answer_params)
-                format.html { redirect_to admin_users_question_path(@users_questions_answer), notice: @controller_name + t(:message_success_update) }
+                format.html { redirect_to admin_users_questions_answer_path(@users_questions_answer), notice: @controller_name + t(:message_success_update) }
                 format.json { render :show, status: :ok, location: @users_questions_answer }
             else
                 format.html { render :edit }
@@ -71,7 +71,7 @@ class Admin::UsersQuestionsAnswersController < Admin::AdminController
     def destroy
         @users_questions_answer.destroy
         respond_to do |format|
-            format.html { redirect_to admin_users_questions_path }
+            format.html { redirect_to admin_users_questions_answers_path }
             format.json { head :no_content }
         end
     end
@@ -85,6 +85,6 @@ class Admin::UsersQuestionsAnswersController < Admin::AdminController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def users_questions_answer_params
-        params.require(:users_questions_answer).permit(:users_question_id, :answer_id, :enable)
+        params.require(:users_questions_answer).permit(:users_question_id, :answer_id)
     end
 end

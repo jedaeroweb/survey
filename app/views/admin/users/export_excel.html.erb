@@ -27,7 +27,7 @@
     <% unless @users.empty? %>
     <% @users.each do |user| %>
     <tr>
-      <td><%=user.login_id %></td>
+      <td><%=user.id %></td>
       <td><%=user.birthday %></td>
       <td><%=Time.current.year.to_i-user.birthday.strftime("%Y").to_i %></td>
       <td><%=sexToString(user.sex) %></td>

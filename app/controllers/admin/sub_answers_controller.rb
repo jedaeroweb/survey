@@ -109,6 +109,6 @@ class Admin::SubAnswersController < Admin::AdminController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def sub_answer_params
-        params.require(:sub_answer).permit(:answer_id, :title, :enable)
+        params.require(:sub_answer).permit(:sub_question_id, :title, :enable)
     end
 end

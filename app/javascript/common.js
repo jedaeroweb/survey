@@ -2,70 +2,33 @@
 (() => {
     'use strict'
 
+    // 저장값: 'light' | 'dark' | 'auto'. 저장값이 없으면 시스템 설정을 따른다.
     const getStoredTheme = () => localStorage.getItem('theme')
     const setStoredTheme = (theme) => localStorage.setItem('theme', theme)
+    const systemTheme = () => window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 
-    const getPreferredTheme = () => {
-        const storedTheme = getStoredTheme()
-        if (storedTheme) {
-            return storedTheme
-        }
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    const resolveTheme = (theme) => (!theme || theme === 'auto') ? systemTheme() : theme
+
+    const applyTheme = (theme) => {
+        document.documentElement.setAttribute('data-bs-theme', resolveTheme(theme))
     }
 
-    const updateThemeIcon = (theme) => {
-        const iconElement = document.querySelector('.current-theme-icon')
-        if (!iconElement) return
-
-        iconElement.innerHTML = document.querySelector('.dropdown-item[data-bs-theme-value="'+theme+'"] .icon')?.textContent.trim();
-    }
-
-    const setTheme = (theme) => {
-        if (theme === 'auto') {
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-            document.documentElement.setAttribute('data-bs-theme', prefersDark ? 'dark' : 'light')
-        } else {
-            document.documentElement.setAttribute('data-bs-theme', theme)
-        }
-
-        updateThemeIcon(theme)
-
-        // Update active state in dropdown
-        document.querySelectorAll('[data-bs-theme-value]').forEach(button => {
-            button.classList.remove('active')
-            if (button.getAttribute('data-bs-theme-value') === theme) {
-                button.classList.add('active')
-            }
-        })
-    }
-
-    const initializeTheme = () => {
-        // Set initial theme
-        const theme = getPreferredTheme()
-        setTheme(theme)
-
-        // Add event listeners to buttons
-        document.querySelectorAll('[data-bs-theme-value]').forEach(button => {
-            button.addEventListener('click', () => {
-                const theme = button.getAttribute('data-bs-theme-value')
-                setStoredTheme(theme)
-                setTheme(theme)
-            })
-        })
-    }
-
-    // Listen for system theme changes
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-        const storedTheme = getStoredTheme()
-        if (storedTheme === 'auto') {
-            setTheme('auto')
+    // 클릭은 document 한 곳에서만 처리한다 (Turbo 이동 때마다 리스너가 중복되지 않도록)
+    document.addEventListener('click', (event) => {
+        const toggle = event.target.closest('[data-theme-toggle]')
+        if (toggle) {
+            const next = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark'
+            setStoredTheme(next)
+            applyTheme(next)
         }
     })
 
-    // Initialize on first load
-    initializeTheme()
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        const stored = getStoredTheme()
+        if (!stored || stored === 'auto') applyTheme(stored)
+    })
 
-    // Initialize on Turbo Drive load
-    document.addEventListener('turbo:load', initializeTheme)
+    applyTheme(getStoredTheme())
+    document.addEventListener('turbo:load', () => applyTheme(getStoredTheme()))
 })()
 

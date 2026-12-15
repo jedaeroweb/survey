@@ -1,15 +1,6 @@
 class UsersQuestionsController < ApplicationController
-<<<<<<< HEAD
-    before_action :set_users_questions, only: [:edit, :update, :destroy]
-=======
+    before_action :require_authentication
     before_action :set_users_questions, only: [ :edit, :update ]
->>>>>>> 5cf23c609f82f354cd9cd139703f3a4ac9b29995
-
-    def initialize(*params)
-        super(*params)
-
-        @controller_name = t('activerecord.models.users_answer')
-    end
 
     def new
         @users_question = UsersQuestion.new
@@ -66,10 +57,11 @@ class UsersQuestionsController < ApplicationController
     def update
         respond_to do |format|
             if @users_question.update(users_questions_params)
-                format.html { redirect_to question_category_path(@users_question.question.question_category), notice: @controller_name + t(:message_success_update) }
+                format.html { redirect_to question_category_path(@users_question.question.question_category), notice: t('activerecord.models.users_question') + t(:message_success_update) }
                 format.json { render :show, status: :ok, location: @users_question }
             else
-                format.html { render :edit }
+                @question = @users_question.question
+                format.html { render :edit, status: :unprocessable_entity }
                 format.json { render json: @users_question.errors, status: :unprocessable_entity }
             end
         end
@@ -79,7 +71,7 @@ class UsersQuestionsController < ApplicationController
 
     # Use callbacks to share common setup or constraints between actions.
     def set_users_questions
-        @users_question = UsersQuestion.find(params[:id])
+        @users_question = current_user.users_questions.find(params[:id])
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.

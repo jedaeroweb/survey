@@ -1,38 +1,27 @@
-<footer>
-  <div class="container">
-    <div class="row">
-      <address class="col-12 col-lg-9">
-        <a href="https://www.jedaeroweb.co.kr" target="_blank"><%=t(:jedearoweb) %></a>
-        &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.</address>
-      <div class="col-12 col-lg-3 dropdown d-flex justify-content-center">
-        <%= link_to '#', { class: 'dropdown-toggle d-flex align-items-center gap-2',
-                           role: "button",
-                           'data-bs-toggle': "dropdown",
-                           'aria-expanded': "false" } do %>
-          <span><%=t(:theme) %></span>
-          <span class="current-theme-icon"></span>
-        <% end %>
-        <ul class="dropdown-menu">
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="light">
-              <span class="icon">☀️</span>
-              <%=t(:light) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="dark">
-              <span class="icon">🌙</span>
-              <%=t(:dark) %>
-            </button>
-          </li>
-          <li>
-            <button class="dropdown-item d-flex align-items-center gap-2" data-bs-theme-value="auto">
-              <span class="icon">🌓</span>
-              <%=t(:auto) %>
-            </button>
-          </li>
-        </ul>
-      </div>
+<footer class="site-footer">
+  <div class="container site-footer-inner">
+
+    <%# 왼쪽: 테마 + 언어 %>
+    <div class="site-footer-controls">
+      <button type="button" class="footer-theme-toggle" data-theme-toggle
+              aria-label="<%= t('footer.theme_toggle') %>" title="<%= t('footer.theme_toggle') %>">
+        <%= lucide_icon(:moon, size: 20, css: 'theme-icon-moon') %>
+        <%= lucide_icon(:sun, size: 20, css: 'theme-icon-sun') %>
+      </button>
+
+      <%= render 'layouts/language_selector' %>
     </div>
+
+    <%# 오른쪽: 서비스 정보 %>
+    <div class="site-footer-info">
+      <address>
+        <%= link_to t(:service_name), root_path, class: 'site-footer-brand' %>
+        <span class="sep" aria-hidden="true">|</span>
+        <span><%= link_to t(:jedearoweb), 'https://www.jedaeroweb.co.kr', target: '_blank', rel: 'noopener' %></span>
+        <br>
+        <small><%= t('footer.copyright') %></small>
+      </address>
+    </div>
+
   </div>
 </footer>

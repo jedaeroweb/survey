@@ -4,30 +4,19 @@ class Admin::AdminController < ApplicationController
     helper_method :current_admin
 
     def current_admin
-      current_user&.admin
+      admin = current_user&.admin
+      admin if admin&.enable?
     end
 
     def current_ability
         @current_ability ||= AdminAbility.new(current_admin)
     end
 
-    def resource_name
-        :admin
-    end
-
-    def resource
-        @resource ||= Admin.new
-    end
-
-    def devise_mapping
-        @devise_mapping ||= Devise.mappings[:admin]
-    end
-
     rescue_from CanCan::AccessDenied do |_exception|
-        if current_admin
+        if user_signed_in?
             render file: "#{Rails.root}/public/403.html", status: 403, layout: false
         else
-            redirect_to new_session_path
+            redirect_to new_user_session_path
         end
     end
 

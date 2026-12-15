@@ -51,7 +51,7 @@ class Admin::UsersController < Admin::AdminController
 
     @script='admin/users/index'
 
-    if current_admin.role[0].title=='exporter'
+    if current_admin.role?(:exporter)
       @category=t(:menu_report)
       @sub_menu=t(:submenu_report)
       @controller_name=t('activerecord.models.report')
@@ -66,7 +66,7 @@ class Admin::UsersController < Admin::AdminController
   # GET /users/1
   # GET /users/1.json
   def show
-    if current_admin.role[0].title=='exporter'
+    if current_admin.role?(:exporter)
       @category=t(:menu_report)
       @sub_menu=t(:submenu_report)
       @controller_name=t('activerecord.models.report')
@@ -77,7 +77,6 @@ class Admin::UsersController < Admin::AdminController
   # GET /users/new.json
   def new
     @user = User.new
-    @user.families.build
     @family_categories=FamilyCategory.where(:enable=>true)
 
     respond_to do |format|
@@ -89,11 +88,7 @@ class Admin::UsersController < Admin::AdminController
   # GET /users/1/edit
   def edit
     @family_categories=FamilyCategory.where(:enable=>true)
-    if @user.users_families_count.zero?
-        @user.families.build
-    end
-
-    if current_admin.role[0].title=='exporter'
+    if current_admin.role?(:exporter)
       @category=t(:menu_report)
       @sub_menu=t(:submenu_report)
       @controller_name=t('activerecord.models.report')
@@ -124,7 +119,7 @@ class Admin::UsersController < Admin::AdminController
     @family_categories=FamilyCategory.where(:enable=>true)
 
     respond_to do |format|
-      if @user.update_attributes(user_params)
+      if @user.update(user_params)
         format.html { redirect_to admin_user_path(@user), :notice => @controller_name +t(:message_success_update)}
         format.json { head :no_content }
       else
@@ -169,7 +164,9 @@ class Admin::UsersController < Admin::AdminController
       return false
     end
 
-    User.destroy(params[:user_ids])
+    users = User.where(id: params[:user_ids])
+    users.each { |user| authorize! :destroy, user }
+    users.destroy_all
 
     respond_to do |format|
       format.html { redirect_to admin_users_path, :notice => @controller_name +t(:message_success_delete)  }
@@ -186,6 +183,6 @@ class Admin::UsersController < Admin::AdminController
 
   # Never trust parameters from the scary internet, only allow the white list through.
   def user_params
-    params.require(:user).permit(:login_id,:name,:birthday,:password,:password_confirmation,:enable,:job,:education_id,:live_type_id,:families_attributes=>[:family_category_id,:member])
+    params.require(:user).permit(:email,:name,:birthday,:sex,:password,:password_confirmation,:enable,:job,:education_id,:live_type_id,:families_attributes=>[:id,:family_category_id,:member])
   end
 end

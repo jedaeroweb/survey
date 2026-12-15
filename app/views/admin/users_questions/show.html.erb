@@ -8,8 +8,8 @@
 		<%=@users_question.question.title %>
 	</p>
 	<p>
-		<b><%=t(:label_flag) %></b>
-		<%=raw flagToString(@users_question.enable) %>
+		<b><%=t(:label_answer) %></b>
+		<%=@users_question.answers.map(&:title).join(', ') %>
 	</p>
 	<p>
 		<b><%=t(:label_created_at) %></b>

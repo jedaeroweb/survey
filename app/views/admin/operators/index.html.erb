@@ -7,8 +7,6 @@
 			<col style="width:80px;" />
 			<col style="width:100px;" />
 			<col />
-			<col style="width:160px;" />
-			<col style="width:120px;" />
 			<col style="width:100px;" />
 			<col style="width:80px;" />
 			<% if can?(:update, Operator) || can?(:delete, Operator) %>
@@ -19,10 +17,8 @@
 			<tr>
 				<th><%= t(:label_number)%></th>
 				<th><%= t(:label_privilege)%></th>
-				<th><%= t(:login_id,scope:[:activerecord,:attributes,:operator]) %> / <%= t(:nickname,scope:[:activerecord,:attributes,:operator]) %></th>
-				<th><%= t(:sign_in_count,scope:[:activerecord,:attributes,:operator]) %></th>
-				<th><%= t(:label_lastlogin)%></th>
-				<th><%=t(:enable,scope:[:activerecord,:attributes,:operator]) %></th>
+				<th><%= Operator.human_attribute_name(:name) %> / <%= Operator.human_attribute_name(:email) %></th>
+				<th><%=Operator.human_attribute_name(:enable) %></th>
 				<th><%= t(:label_created_at)%></th>
 				<% if can?(:update, Operator) || can?(:delete, Operator) %>
 				<th><%= t(:label_manage) %></th>
@@ -34,14 +30,12 @@
 			<% @operators.each do |operator| %>
 			<tr>
 				<td><%= operator.id %></td>
-				<td> <% if operator.roles_admin.exists? %>
-				<%=link_to operator.role[0].title,admin_operator_path(operator) %>
+				<td> <% if operator.main_role %>
+				<%=link_to operator.main_role.title,admin_operator_path(operator) %>
 				<% else %>
 				<%=t(:no_exists_privilege) %>
 				<% end %> </td>
-				<td class="mw"><%= link_to operator.login_id,admin_operator_path(operator) %> / <%= link_to operator.nickname,admin_operator_path(operator) %></td>
-				<td><%= operator.sign_in_count %></td>
-				<td><%= operator.last_sign_in_at %></td>
+				<td class="mw"><%= link_to operator.name,admin_operator_path(operator) %> / <%= operator.email %></td>
 				<td><%= raw flagToString(operator.enable) %></td>
 				<td><%= operator.created_at.to_date %></td>
 				<% if can?(:update, operator) || can?(:delete, operator) %>
@@ -58,7 +52,7 @@
 			<% end %>
 			<% else %>
 			<tr>
-				<td colspan="8"><%= t(:no_data)%></td>
+				<td colspan="6"><%= t(:no_data)%></td>
 			</tr>
 			<% end %>
 		</tbody>

@@ -2,12 +2,6 @@ class QuestionsController < ApplicationController
     load_and_authorize_resource except: [:index, :create, :complete]
     before_action :set_question, only: [:show, :edit, :update, :destroy]
 
-    def initialize(*params)
-        super(*params)
-
-        @controller_name = t('activerecord.models.question')
-    end
-
     # GET /questions
     # GET /notquestionsices.json
     def index

@@ -20,6 +20,18 @@ class SurveysController < ApplicationController
     end
 
 
+    # PUT /surveys/1/like
+    # 이미 좋아요를 눌렀으면 취소한다.
+    def upvote
+        if current_user.voted_up_on?(@survey)
+            @survey.unliked_by(current_user)
+        else
+            @survey.liked_by(current_user)
+        end
+
+        redirect_back fallback_location: root_path, status: :see_other
+    end
+
     # GET /surveys/new
     # GET /surveys/new.json
     def new

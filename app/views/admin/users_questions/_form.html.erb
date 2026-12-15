@@ -21,8 +21,8 @@
 	<%= f.select :question_id,options_from_collection_for_select(Question.where(:enable=>true).all, 'id', 'title',@users_question.question_id),{},{:class=>"form-control"} %>
 </div>
 <div class="form-group">
-	<%= f.label :enable %>
-	<%= f.check_box :enable %>
+	<%= f.label :answer_ids, t(:label_answer) %>
+	<%= f.grouped_collection_select :answer_ids, Question.where(:enable=>true).includes(:answers), :answers, :title, :id, :title, {:include_hidden=>false}, {:multiple=>true,:size=>12,:class=>"form-control"} %>
 </div>
 <div class="form-group actions">
 	<%= f.submit :class=>"btn btn-primary" %>

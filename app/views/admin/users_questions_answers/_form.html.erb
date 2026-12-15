@@ -14,15 +14,11 @@
 <% end %>
 <div class="form-group">
 	<%= f.label :users_question_id %>
-	<%= f.select :users_question_id,options_from_collection_for_select(UsersQuestion.where(:enable=>true).all, 'id', 'id',@users_questions_answer.users_question_id),{},{:class=>"form-control"} %>
+	<%= f.select :users_question_id,options_for_select(UsersQuestion.includes(:user,:question).map { |q| ["#{q.user.name} - #{q.question.title}", q.id] },@users_questions_answer.users_question_id),{},{:class=>"form-control"} %>
 </div>
 <div class="form-group">
 	<%= f.label :answer_id %>
 	<%= f.select :answer_id,options_from_collection_for_select(Answer.where(:enable=>true).all, 'id', 'title',@users_questions_answer.answer_id),{},{:class=>"form-control"} %>
-</div>
-<div class="form-group">
-	<%= f.label :enable %>
-	<%= f.check_box :enable %>
 </div>
 <div class="form-group actions">
 	<%= f.submit :class=>"btn btn-primary" %>

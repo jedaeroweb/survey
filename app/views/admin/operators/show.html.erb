@@ -1,30 +1,18 @@
 <section class="sl_show">
 	<p>
-		<b><%=t(:login_id,scope:[:activerecord,:attributes,:operator]) %></b>
-		<%= @operator.login_id %>
+		<b><%=Operator.human_attribute_name(:name) %></b>
+		<%= @operator.name %>
 	</p>
 	<p>
-		<b><%=t(:label_privilege) %></b>
-				<% if @operator.roles_admin.exists? %>
-				<%=@operator.role[0].title %>
-				<% else %>
-				권한없음
-				<% end %>
-	</p>
-	<p>
-		<b><%=t(:nickname,scope:[:activerecord,:attributes,:operator]) %></b>
-		<% if @operator.nickname.present? %><%=@operator.nickname %><% else %><%=t(:no_insert_data) %><% end %>
-	</p>
-	<p>
-		<b><%=t(:email,scope:[:activerecord,:attributes,:operator]) %></b>
+		<b><%=Operator.human_attribute_name(:email) %></b>
 		<% if @operator.email.present? %><%=mail_to @operator.email %><% else %><%=t(:no_insert_data) %><% end %>
 	</p>
 	<p>
-		<b><%=t(:sign_in_count,scope:[:activerecord,:attributes,:operator]) %></b>
-		<%=@operator.sign_in_count %>
+		<b><%=t(:label_privilege) %></b>
+		<%= @operator.main_role&.title || t(:no_exists_privilege) %>
 	</p>
 	<p>
-		<b><%=t(:enable,scope:[:activerecord,:attributes,:operator]) %></b>
+		<b><%=Operator.human_attribute_name(:enable) %></b>
 		<%=raw flagToString(@operator.enable) %>
 	</p>
 	<p>
@@ -33,7 +21,7 @@
 	</p>
 	<p>
 		<b><%=t(:label_updated_at) %></b>
-		<%= @operator.created_at %>
+		<%= @operator.updated_at %>
 	</p>
 </section>
 <% if can? :update, @operator %>

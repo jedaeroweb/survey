@@ -42,7 +42,7 @@ class Admin::UsersQuestionsController < Admin::AdminController
     # GET /user_answers/new
     # GET /user_answers/new.json
     def new
-        @users_answer = UsersQuestion.new
+        @users_question = UsersQuestion.new
 
         respond_to do |format|
             format.html # new.html.erb
@@ -58,7 +58,7 @@ class Admin::UsersQuestionsController < Admin::AdminController
     # POST /user_answers
     # POST /user_answers.json
     def create
-        @users_question = UsersQuestion.new(users_questions_params)
+        @users_question = UsersQuestion.new(users_question_params)
 
         respond_to do |format|
             if @users_question.save
@@ -75,7 +75,7 @@ class Admin::UsersQuestionsController < Admin::AdminController
     # PATCH/PUT /user_answers/1.json
     def update
         respond_to do |format|
-            if @users_question.update(users_questions_params)
+            if @users_question.update(users_question_params)
                 format.html { redirect_to admin_users_question_path(@users_question), notice: @controller_name + t(:message_success_update) }
                 format.json { render :show, status: :ok, location: @users_question }
             else
@@ -103,7 +103,7 @@ class Admin::UsersQuestionsController < Admin::AdminController
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.
-    def users_questions_params
-        params.require(:users_question).permit(:user_id, :question_id, :enable)
+    def users_question_params
+        params.require(:users_question).permit(:user_id, :question_id, answer_ids: [])
     end
 end

@@ -17,6 +17,8 @@
 <div id="mom">
   <div id="main">
     <div class="sub_main">
+      <%= render :partial => 'layouts/admin/notice' if notice %>
+      <%= render :partial => 'layouts/admin/alert' if alert %>
       <%= yield %>
     </div>
   </div>

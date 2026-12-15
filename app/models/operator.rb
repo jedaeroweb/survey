@@ -1,23 +1,41 @@
-class Operator < ApplicationRecord
-    self.table_name = 'admins'
-    attr_accessor :password, :password_confirmation
-    validates_uniqueness_of :email
-    validates_length_of :email, within: 4..40
-    validates_length_of :name, within: 1..60
-    validates_length_of :password, :within => 5..255
+# 운영자: 기존 회원(User)에게 관리자(Admin) 권한과 역할을 준 것
+class Operator < Admin
+    attr_writer :email, :role_id
 
-    has_one :admin_picture, dependent: :destroy
-    has_many :roles_admin, foreign_key: :admin_id
-    has_many :role, through: :roles_admin
+    validates :name, presence: true, length: { maximum: 60 }
+    validates :role_id, inclusion: { in: ->(_) { Role.where(enable: true).ids } }
+    validate :user_must_be_assignable, on: :create
 
-    accepts_nested_attributes_for :roles_admin
-    accepts_nested_attributes_for :admin_picture, :allow_destroy => true
+    before_validation :assign_user, on: :create
+    after_save :replace_role
 
-    def password=(pass)
-        if pass.present?
-            @password = pass
-            admin = Admin.new(login_id: login_id, password: pass)
-            self.encrypted_password = admin.encrypted_password
-        end
+    def email
+        defined?(@email) ? @email : user&.email
+    end
+
+    def role_id
+        defined?(@role_id) ? @role_id.to_i : main_role&.id
+    end
+
+    private
+
+    def assign_user
+        found = User.find_by(email: email.to_s)
+        build_user_admin(user: found) if found && found.user_admin.nil?
+    end
+
+    def user_must_be_assignable
+        return if user_admin
+
+        errors.add(:email, User.exists?(email: email.to_s) ? :already_operator : :user_not_found)
+    end
+
+    def replace_role
+        return unless defined?(@role_id)
+
+        role_admins.where.not(role_id: role_id).destroy_all
+        role_admins.find_or_create_by!(role_id: role_id)
+        role_admins.reset
+        roles.reset
     end
 end

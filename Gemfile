@@ -1,13 +1,13 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 7.1.5"
+gem "rails", "~> 8.1.4.1"
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem "cssbundling-rails"
 
 # Use sqlite3 as the database for Active Record
-gem "sqlite3", "~> 1.4"
+gem "sqlite3", ">= 2.1"
 
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
@@ -31,7 +31,7 @@ gem "jbuilder"
 # gem "kredis"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
-# gem "bcrypt", "~> 3.1.7"
+gem "bcrypt", "~> 3.1.7"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -40,7 +40,6 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "propshaft"
 gem "bootsnap", require: false
 gem 'bootstrap', '~> 5.3.1'
-gem 'devise'
 gem 'cancancan'
 gem 'kaminari'
 gem 'carrierwave', '~> 2.0'
@@ -48,6 +47,7 @@ gem 'rmagick'
 gem 'sitemap_generator'
 gem 'meta-tags'
 gem 'gretel'
+gem "json", "~> 2.7"
 gem 'i18n-js'
 gem 'nokogiri', '>= 1.18.9'
 gem 'globalize'
@@ -55,7 +55,6 @@ gem 'carrierwave-base64'
 
 #gem 'acts-as-taggable-on', '~> 9.0'
 gem 'acts_as_votable'
-gem 'impressionist'
 
 gem 'omniauth'
 gem 'oauth2'

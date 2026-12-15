@@ -29,7 +29,7 @@
 			<% unless @users_questions_answers.empty? %>
 			<% @users_questions_answers.each do |users_questions_answer| %>
 			<tr>
-				<td><%= link_to users_questions_answer.id, admin_users_questions_answers_path(users_questions_answer) %></td>
+				<td><%= link_to users_questions_answer.id, admin_users_questions_answer_path(users_questions_answer) %></td>
 				<td><%= link_to users_questions_answer.users_question.user.name,admin_user_path(users_questions_answer.users_question.user) %></td>
 				<td><%= link_to users_questions_answer.answer.title,admin_answer_path(users_questions_answer.answer) %></td>
 				<td><%= link_to users_questions_answer.users_question.question.title,admin_question_path(users_questions_answer.users_question.question) %></td>

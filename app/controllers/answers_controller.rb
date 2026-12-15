@@ -1,12 +1,6 @@
 class AnswersController < ApplicationController
     before_action :set_answer, only: [:show, :edit, :update, :destroy]
 
-    def initialize(*params)
-        super(*params)
-
-        @controller_name = t('activerecord.models.answer')
-    end
-
     # GET /answers
     # GET /notanswersices.json
     def index

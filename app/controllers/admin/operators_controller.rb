@@ -12,7 +12,7 @@ class Admin::OperatorsController < Admin::AdminController
     # GET /operators
     # GET /operators.json
     def index
-        @operators = Operator.where(parent_id: current_admin).order('id desc').page(params[:page]).per(10)
+        @operators = Operator.includes(:user, :roles).order('admins.id desc').page(params[:page]).per(10)
 
         respond_to do |format|
             format.html # index.html.erb
@@ -40,6 +40,7 @@ class Admin::OperatorsController < Admin::AdminController
     # POST /operators.json
     def create
         @operator = Operator.new(operator_params)
+        @operator.branch_id = current_admin.branch_id
 
         respond_to do |format|
             if @operator.save
@@ -69,6 +70,11 @@ class Admin::OperatorsController < Admin::AdminController
     # DELETE /operators/1
     # DELETE /operators/1.json
     def destroy
+        # 관리자가 아무도 남지 않는 일을 막는다.
+        if @operator.id == current_admin.id
+            return redirect_to admin_operators_path, alert: t('auth.operators.cannot_delete_self')
+        end
+
         @operator.destroy
 
         respond_to do |format|
@@ -86,6 +92,10 @@ class Admin::OperatorsController < Admin::AdminController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def operator_params
-        params.require(:operator).permit(:login_id, :parent_id, :nickname, :email, :password, :password_confirmation, :enable)
+        permitted = params.require(:operator).permit(:email, :name, :role_id, :enable)
+        # 이메일은 등록할 때만 정하고, 자기 자신의 역할과 사용여부는 바꿀 수 없다.
+        permitted = permitted.except(:email) if params[:id]
+        permitted = permitted.except(:role_id, :enable) if params[:id].to_i == current_admin.id
+        permitted
     end
 end

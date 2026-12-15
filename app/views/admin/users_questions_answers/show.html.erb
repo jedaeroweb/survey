@@ -1,26 +1,26 @@
 <section class="sl_show">
 	<p>
-		<b><%=t(:label_title) %></b>
-		<%=@users_answer.title %>
+		<b><%=t(:label_user) %></b>
+		<%=@users_questions_answer.users_question.user.name %>
 	</p>
 	<p>
-		<b><%=t(:label_user_count) %></b>
-		<%=@users_answer.users_count %>
+		<b><%=t(:label_question) %></b>
+		<%=@users_questions_answer.users_question.question.title %>
 	</p>
 	<p>
-		<b><%=t(:label_flag) %></b>
-		<%=raw flagToString(@users_answer.enable) %>
+		<b><%=t(:label_answer) %></b>
+		<%=@users_questions_answer.answer.title %>
 	</p>
 	<p>
 		<b><%=t(:label_created_at) %></b>
-		<%= @users_answer.created_at %>
+		<%= @users_questions_answer.created_at %>
 	</p>
 	<p>
 		<b><%=t(:label_updated_at) %></b>
-		<%= @users_answer.created_at %>
+		<%= @users_questions_answer.updated_at %>
 	</p>
 </section>
-<% if can? :update, @users_answer %>
-<%= link_to t(:link_edit), edit_admin_users_answer_path(@users_answer) %> |
+<% if can? :update, @users_questions_answer %>
+<%= link_to t(:link_edit), edit_admin_users_questions_answer_path(@users_questions_answer) %> |
 <% end %>
-<%= link_to t(:link_list), admin_users_answers_path %>
+<%= link_to t(:link_list), admin_users_questions_answers_path %>

@@ -3,6 +3,7 @@ import "@hotwired/turbo-rails"
 import "rails-ujs"
 import "trix"
 import "@rails/actiontext"
+import "bootstrap"
 import 'common'
 import "controllers"
 

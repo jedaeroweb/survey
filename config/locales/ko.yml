@@ -87,6 +87,9 @@ ko:
   logout : '설문 끝내기'
   flag_true : '사용'
   flag_false : '중지'
+  display: '보임'
+  hidden: '안보임'
+  message_save_failed: '저장하지 못했습니다. 다시 시도해 주세요.'
   quantity : '개'
   start : '설문조사 시작'
   answerd : '답변'
@@ -98,6 +101,7 @@ ko:
   resume_survey : '설문조사 계속하기'
   export_excel : '선택된것 엑셀 출력'
   delete_all : '선택된것 삭제'
+  not_submit_user_id : '회원을 선택해 주세요.'
   sleepinglion : '잠자는사자'
 
   login_page : '로그인 페이지'

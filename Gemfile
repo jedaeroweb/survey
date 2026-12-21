@@ -52,7 +52,6 @@ gem 'i18n-js'
 gem 'nokogiri', '>= 1.18.9'
 gem 'globalize'
 gem 'carrierwave-base64'
-gem "ruby-vips", ">= 2.2.1"
 
 #gem 'acts-as-taggable-on', '~> 9.0'
 gem 'acts_as_votable'

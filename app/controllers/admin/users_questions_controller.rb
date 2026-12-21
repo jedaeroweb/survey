@@ -90,7 +90,7 @@ class Admin::UsersQuestionsController < Admin::AdminController
     def destroy
         @users_question.destroy
         respond_to do |format|
-            format.html { redirect_to admin_users_questions_path }
+            format.html { redirect_to admin_users_questions_path, status: :see_other }
             format.json { head :no_content }
         end
     end

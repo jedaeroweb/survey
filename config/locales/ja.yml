@@ -80,6 +80,9 @@ ja:
   logout: アンケートを終える
   flag_true: 使用
   flag_false: 停止
+  display: '表示'
+  hidden: '非表示'
+  message_save_failed: '保存できませんでした。もう一度お試しください。'
   quantity: 件
   start: アンケート開始
   answerd: 回答
@@ -89,6 +92,7 @@ ja:
   resume_survey: アンケートを続ける
   export_excel: 選択項目をExcel出力
   delete_all: 選択項目を削除
+  not_submit_user_id: 会員を選択してください。
   sleepinglion: スリーピングライオン
   login_page: ログインページ
   login_title: 管理者ログイン

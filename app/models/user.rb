@@ -17,6 +17,9 @@ class User < ApplicationRecord
     has_many :sessions, dependent: :destroy
     has_many :user_authentications, dependent: :destroy
     before_validation(on: :create) { self.branch_id ||= Branch.minimum(:id) }
+    belongs_to :branch
+    # 회원을 지우면 이름 없는 관리자가 남지 않도록 관리자 권한도 지운다.
+    before_destroy { admin&.destroy }
     has_one :user_admin, dependent: :destroy
     has_one :admin, through: :user_admin
     has_one :user_picture, -> { order id: :desc }, dependent: :destroy

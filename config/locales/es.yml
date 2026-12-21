@@ -80,6 +80,9 @@ es:
   logout: Terminar encuesta
   flag_true: En uso
   flag_false: Detenido
+  display: 'Visible'
+  hidden: 'Oculto'
+  message_save_failed: 'No se pudo guardar. Inténtalo de nuevo.'
   quantity: ''
   start: Comenzar encuesta
   answerd: Respondidas
@@ -89,6 +92,7 @@ es:
   resume_survey: Continuar encuesta
   export_excel: Exportar selección a Excel
   delete_all: Eliminar selección
+  not_submit_user_id: Selecciona al menos un usuario.
   sleepinglion: León Dormido
   login_page: Página de inicio de sesión
   login_title: Inicio de sesión de administrador

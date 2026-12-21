@@ -1,30 +1,25 @@
-<section class="sl_show">
-	<p>
-		<b><%=Operator.human_attribute_name(:name) %></b>
-		<%= @operator.name %>
-	</p>
-	<p>
-		<b><%=Operator.human_attribute_name(:email) %></b>
-		<% if @operator.email.present? %><%=mail_to @operator.email %><% else %><%=t(:no_insert_data) %><% end %>
-	</p>
-	<p>
-		<b><%=t(:label_privilege) %></b>
-		<%= @operator.main_role&.title || t(:no_exists_privilege) %>
-	</p>
-	<p>
-		<b><%=Operator.human_attribute_name(:enable) %></b>
-		<%=raw flagToString(@operator.enable) %>
-	</p>
-	<p>
-		<b><%=t(:label_created_at) %></b>
-		<%= @operator.created_at %>
-	</p>
-	<p>
-		<b><%=t(:label_updated_at) %></b>
-		<%= @operator.updated_at %>
-	</p>
-</section>
-<% if can? :update, @operator %>
-<%= link_to t(:link_edit), edit_admin_operator_path(@operator) %> |
-<% end %>
-<%= link_to t(:link_list), admin_operators_path %>
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_show)}" %>
+<div class="card">
+  <div class="card-body">
+    <dl>
+      <dt><%=Operator.human_attribute_name(:name) %></dt>
+      <dd><%= @operator.name || t(:no_insert_data) %></dd>
+      <dt><%=Operator.human_attribute_name(:email) %></dt>
+      <dd><% if @operator.email.present? %><%=mail_to @operator.email %><% else %><%=t(:no_insert_data) %><% end %></dd>
+      <dt><%=t(:label_privilege) %></dt>
+      <dd><%= @operator.main_role&.title || t(:no_exists_privilege) %></dd>
+      <dt><%=Operator.human_attribute_name(:enable) %></dt>
+      <dd><%=raw flagToString(@operator.enable) %></dd>
+      <dt><%=t(:label_created_at) %></dt>
+      <dd><%= @operator.created_at %></dd>
+      <dt><%=t(:label_updated_at) %></dt>
+      <dd><%= @operator.updated_at %></dd>
+    </dl>
+  </div>
+</div>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_operators_path, class: 'btn btn-secondary' %>
+  <% if can? :update, @operator %>
+    <%= link_to t(:link_edit), edit_admin_operator_path(@operator), class: 'btn btn-primary' %>
+  <% end %>
+</div>

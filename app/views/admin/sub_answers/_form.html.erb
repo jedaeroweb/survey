@@ -1,7 +1,7 @@
 <%= form_for [:admin,@sub_answer], :html => { :multipart => true } do |f| %>
 <% if @sub_answer.errors.any? %>
 <div id="error_explanation" class="alert alert-danger">
-	<a href="#" class="close" data-dismiss="alert">&times;</a>
+	<button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
 	<h2><%= pluralize(@sub_answer.errors.count, "error") %> prohibited this sponsor from being saved:</h2>
 	<ul>
 		<% @sub_answer.errors.full_messages.each do |msg| %>
@@ -12,19 +12,23 @@
 	</ul>
 </div>
 <% end %>
+<div class="card">
+<div class="card-body">
 <div class="form-group">
 	<%= f.label :sub_question_id %>
-	<%= f.select :sub_question_id,options_from_collection_for_select(SubQuestion.where(:enable=>true).all, 'id', 'title',@sub_answer.sub_question_id),{},{:class=>"form-control"} %>
+	<%= f.select :sub_question_id,options_from_collection_for_select(SubQuestion.where(:enable=>true).all, 'id', 'title',@sub_answer.sub_question_id),{},{:class=>"form-select"} %>
 </div>
 <div class="form-group">
 	<%= f.label :title %>
 	<%= f.text_field :title, :class => "form-control", :autofocus => true %>
 </div>
-<div class="form-group">
-	<%= f.label :enable %>
-	<%= f.check_box :enable %>
+<div class="form-group form-check form-switch">
+	<%= f.check_box :enable,:class=>"form-check-input" %>
+	<%= f.label :enable,:class=>"form-check-label" %>
 </div>
-<div class="form-group actions">
-	<%= f.submit :class=>"btn btn-primary" %>
+</div>
+</div>
+<div class="d-grid mt-3">
+	<%= f.submit :class=>"btn btn-primary btn-lg" %>
 </div>
 <% end %>

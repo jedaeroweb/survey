@@ -1,4 +1,5 @@
 class Admin::FamiliesController < Admin::AdminController
+    include AdminEnableToggle
     before_action :set_family, only: [:show, :edit, :update, :destroy]
 
     def initialize(*params)
@@ -88,7 +89,7 @@ class Admin::FamiliesController < Admin::AdminController
     def destroy
         @family.destroy
         respond_to do |format|
-            format.html { redirect_to admin_families_path }
+            format.html { redirect_to admin_families_path, status: :see_other }
             format.json { head :no_content }
         end
     end

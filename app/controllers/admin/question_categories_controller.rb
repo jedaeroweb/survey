@@ -1,4 +1,5 @@
 class Admin::QuestionCategoriesController < Admin::AdminController
+    include AdminEnableToggle
     before_action :set_question_category, only: [:show, :edit, :update, :destroy]
 
     def initialize(*params)
@@ -91,7 +92,7 @@ class Admin::QuestionCategoriesController < Admin::AdminController
     def destroy
         @question_category.destroy
         respond_to do |format|
-            format.html { redirect_to admin_question_categories_path }
+            format.html { redirect_to admin_question_categories_path, status: :see_other }
             format.json { head :no_content }
         end
     end

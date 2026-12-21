@@ -2,7 +2,6 @@
 class Operator < Admin
     attr_writer :email, :role_id
 
-    validates :name, presence: true, length: { maximum: 60 }
     validates :role_id, inclusion: { in: ->(_) { Role.where(enable: true).ids } }
     validate :user_must_be_assignable, on: :create
 

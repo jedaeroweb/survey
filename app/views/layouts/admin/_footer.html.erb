@@ -1,3 +1,14 @@
-<footer>
-	<address><a href="<%=t(:site_url) %>" title="<%=t(:site_address) %>" target="_blank"><%=t(:site_address) %></a></address>
+<footer class="admin-footer">
+  <address>
+    <%= link_to t(:jedearoweb), 'https://www.jedaeroweb.co.kr', target: '_blank', rel: 'noopener' %>
+    <small><%= t('footer.copyright') %></small>
+  </address>
+  <div class="admin-footer__controls">
+    <button type="button" class="footer-theme-toggle" data-theme-toggle
+            aria-label="<%= t('footer.theme_toggle') %>" title="<%= t('footer.theme_toggle') %>">
+      <%= lucide_icon(:moon, size: 20, css: 'theme-icon-moon') %>
+      <%= lucide_icon(:sun, size: 20, css: 'theme-icon-sun') %>
+    </button>
+    <%= render 'layouts/language_selector' %>
+  </div>
 </footer>

@@ -1,22 +1,21 @@
-<section class="sl_show">
-	<p>
-		<b><%=t(:label_title) %></b>
-		<%=@sub_answer.title %>
-	</p>
-	<p>
-		<b><%=t(:label_flag) %></b>
-		<%=raw flagToString(@sub_answer.enable) %>
-	</p>
-	<p>
-		<b><%=t(:label_created_at) %></b>
-		<%= @sub_answer.created_at %>
-	</p>
-	<p>
-		<b><%=t(:label_updated_at) %></b>
-		<%= @sub_answer.created_at %>
-	</p>
-</section>
-<% if can? :update, @sub_answer %>
-<%= link_to t(:link_edit), edit_admin_sub_answer_path(@sub_answer) %> |
-<% end %>
-<%= link_to t(:link_list), admin_sub_answers_path %>
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_show)}" %>
+<div class="card">
+  <div class="card-body">
+    <dl>
+      <dt><%=t(:label_title) %></dt>
+      <dd><%=@sub_answer.title %></dd>
+      <dt><%=t(:label_flag) %></dt>
+      <dd><%=raw flagToString(@sub_answer.enable) %></dd>
+      <dt><%=t(:label_created_at) %></dt>
+      <dd><%= @sub_answer.created_at %></dd>
+      <dt><%=t(:label_updated_at) %></dt>
+      <dd><%= @sub_answer.updated_at %></dd>
+    </dl>
+  </div>
+</div>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_sub_answers_path, class: 'btn btn-secondary' %>
+  <% if can? :update, @sub_answer %>
+    <%= link_to t(:link_edit), edit_admin_sub_answer_path(@sub_answer), class: 'btn btn-primary' %>
+  <% end %>
+</div>

@@ -1,55 +1,27 @@
-<header>
-  <h1 class="col-12 col-sm-4 col-md-3 col-lg-2"><%= link_to admin_path, :class => "brand" do %>
-      <span class="hidden-phone"><%= t(:service_name) %></span>
-    <% end %></h1>
-  <div id="top_menu">
-    <ul class="nav">
-      <li class="dropdown">
-        <a class="btn dropdown-toggle" data-bs-toggle="dropdown" href="#">
-          <% if current_admin.admin_picture.present? %>
-            <%= image_tag current_admin.admin_picture.picture.small_thumb.url %>
-          <% end %>&nbsp;
-          <%= current_admin.name %>
-          <span class="caret"></span>
-        </a>
-        <ul class="dropdown-menu">
-          <li><%= link_to edit_user_registration_path do %>
-              <i class="glyphicon glyphicon-user"></i> <%= t(:admin_profile) %>
-            <% end %></li>
-        </ul>
-      </li>
-      <li class="dropdown">
-        <a class="btn dropdown-toggle" data-bs-toggle="dropdown" href="#">
-          <% if I18n.locale.to_s == 'ko' %>
-            <%= t(:korean) %>
-          <% end %>
-          <% if I18n.locale.to_s == 'zh-CN' %>
-            <%= t(:chineses) %>
-          <% end %>
-          <% if I18n.locale.to_s == 'en' %>
-            <%= t(:english) %>
-          <% end %>
-          <span class="caret"></span>
-        </a>
-        <ul class="dropdown-menu">
-          <% unless I18n.locale == 'ko' %>
-            <li><%= link_to url_for(:locale => 'ko') do %><%= t(:korean) %>
-              <% end %></li>
-          <% end %>
-          <% unless I18n.locale == 'zh-CN' %>
-            <li><%= link_to url_for(:locale => 'zh-CN') do %><%= t(:chineses) %>
-              <% end %></li>
-          <% end %>
-          <% unless I18n.locale == 'en' %>
-            <li><%= link_to url_for(:locale => 'en') do %><%= t(:english) %>
-              <% end %></li>
-          <% end %>
-        </ul>
-      </li>
-    </ul>
-  </div>
-  <nav class="col-12 col-lg-7">
-    <%= render :partial => 'layouts/admin/menu' %>
+<header class="admin-topbar">
+  <nav class="admin-topbar__nav">
+    <% if current_admin_menu && current_admin_menu[:items].many? %>
+      <ul class="nav nav-pills category-tabs">
+        <% current_admin_menu[:items].each do |item| %>
+          <% active = current_admin_item?(item) %>
+          <li class="nav-item">
+            <%= link_to t(item[:label]), admin_item_path(item), class: "nav-link#{' active' if active}", 'aria-current': ('page' if active) %>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
   </nav>
+  <div class="admin-topbar__user">
+    <%= link_to edit_admin_profile_path, class: 'admin-user', title: t(:admin_profile) do %>
+      <% if current_admin.admin_picture.present? %>
+        <%= image_tag current_admin.admin_picture.picture.small_thumb.url, class: 'admin-user__avatar', alt: '' %>
+      <% else %>
+        <span class="admin-user__avatar"><%= current_admin.name.to_s.first %></span>
+      <% end %>
+      <span class="admin-user__name d-none d-sm-inline"><%= current_admin.name %></span>
+    <% end %>
+    <%= link_to destroy_user_session_path, class: 'admin-topbar__icon', title: t(:logout), 'aria-label': t(:logout), data: { turbo_method: :delete } do %>
+      <i class="material-icons" aria-hidden="true">exit_to_app</i>
+    <% end %>
+  </div>
 </header>
-

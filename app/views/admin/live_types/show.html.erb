@@ -1,18 +1,19 @@
-<div class="sl_show">
-	<p>
-		<b><%=t(:label_title) %></b>
-		<%= @live_type.title %>
-	</p>
-	<p>
-  	<b><%=t(:label_created_at) %></b>
-  	<%= @live_type.created_at %>
-  </p>
-  <p>
-  	<b><%=t(:label_updated_at) %></b>
-  	<%= @live_type.created_at %>
-  </p>
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_show)}" %>
+<div class="card">
+  <div class="card-body">
+    <dl>
+      <dt><%=t(:label_title) %></dt>
+      <dd><%= @live_type.title %></dd>
+      <dt><%=t(:label_created_at) %></dt>
+      <dd><%= @live_type.created_at %></dd>
+      <dt><%=t(:label_updated_at) %></dt>
+      <dd><%= @live_type.updated_at %></dd>
+    </dl>
+  </div>
 </div>
-<% if can? :update, @live_type %>
-<%= link_to t(:link_edit), edit_admin_live_type_path(@live_type) %> |
-<% end %>
-<%= link_to t(:link_list), admin_live_types_path %>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_live_types_path, class: 'btn btn-secondary' %>
+  <% if can? :update, @live_type %>
+    <%= link_to t(:link_edit), edit_admin_live_type_path(@live_type), class: 'btn btn-primary' %>
+  <% end %>
+</div>

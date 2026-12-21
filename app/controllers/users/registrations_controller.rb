@@ -1,4 +1,6 @@
 class Users::RegistrationsController < ApplicationController
+  include AccountUpdating
+
   before_action :redirect_if_authenticated, only: [:new, :create]
   before_action :require_authentication, only: [:edit, :update, :destroy]
 
@@ -31,16 +33,10 @@ class Users::RegistrationsController < ApplicationController
     @user = current_user
   end
 
-  # 정보를 바꾸려면 현재 비밀번호가 필요하다.
   def update
     @user = current_user
-    attributes = account_update_params
-    current_password = attributes.delete(:current_password)
-    attributes = attributes.except(:password, :password_confirmation) if attributes[:password].blank?
 
-    if update_with_password(current_password, attributes)
-      # 비밀번호가 바뀌면 다른 기기의 로그인을 모두 끊는다.
-      @user.sessions.where.not(id: Current.session.id).destroy_all if attributes.key?(:password)
+    if update_account(@user)
       redirect_to root_path, notice: t('auth.registrations.updated'), status: :see_other
     else
       render :edit, status: :unprocessable_entity
@@ -56,22 +52,8 @@ class Users::RegistrationsController < ApplicationController
 
   private
 
-  def update_with_password(current_password, attributes)
-    return @user.update(attributes) if @user.authenticate(current_password.to_s)
-
-    @user.assign_attributes(attributes)
-    @user.valid?
-    @user.errors.add(:current_password, current_password.blank? ? :blank : :invalid)
-    false
-  end
-
   def sign_up_params
     params.require(:user).permit(:name, :email, :password, :password_confirmation, :birthday, :sex,
                                  :job, :education_id, :live_type_id)
-  end
-
-  def account_update_params
-    params.require(:user).permit(:email, :password, :password_confirmation, :current_password,
-                                 user_picture_attributes: [:id, :picture, :picture_cache, :_destroy])
   end
 end

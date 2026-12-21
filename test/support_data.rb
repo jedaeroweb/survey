@@ -15,7 +15,7 @@ module SupportData
 
   def create_admin(email, role)
     user = create_user(email)
-    admin = Admin.create!(branch_id: @branch.id, name: role)
+    admin = Admin.create!
     UserAdmin.create!(user: user, admin: admin)
     RoleAdmin.create!(admin: admin, role: Role.find_or_create_by!(title: role, role: role))
     user

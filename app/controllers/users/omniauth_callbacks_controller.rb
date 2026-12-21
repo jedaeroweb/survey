@@ -32,10 +32,16 @@ class Users::OmniauthCallbacksController < ApplicationController
 
   def link_to_current_user(auth, authentication)
     if authentication && authentication.user_id != current_user.id
-      redirect_to edit_user_registration_path, alert: t('auth.oauth.linked_to_other')
+      redirect_to profile_edit_path, alert: t('auth.oauth.linked_to_other')
     else
       UserAuthentication.link!(current_user, auth.provider, auth.uid) unless authentication
-      redirect_to edit_user_registration_path, notice: t('auth.oauth.linked')
+      redirect_to profile_edit_path, notice: t('auth.oauth.linked')
     end
+  end
+
+  # 관리자 화면에서 연결을 시작했으면 관리자 화면으로 돌아간다.
+  def profile_edit_path
+    from_admin = request.env['omniauth.origin'].to_s.include?(admin_profile_path(locale: nil))
+    from_admin ? edit_admin_profile_path : edit_user_registration_path
   end
 end

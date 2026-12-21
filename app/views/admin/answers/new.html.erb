@@ -1,2 +1,5 @@
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_new)}" %>
 <%= render 'form' %>
-<%= link_to t(:link_list), admin_answers_path %>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_answers_path, class: 'btn btn-secondary' %>
+</div>

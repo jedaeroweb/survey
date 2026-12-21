@@ -51,11 +51,6 @@ class QuestionsController < ApplicationController
 
      total_var
      @users_question = UsersQuestion.new
-     b = @users_question.users_questions_answers.build
-     c=b.users_questions_answers_sub_questions.build
-     b.users_questions_answers_custom_answers.build
-     d=c.users_questions_answers_sub_questions_sub_answers.build
-     d.users_questions_answers_sub_questions_sub_answers_custom_answers.build
     end
 
     # GET /questions/new

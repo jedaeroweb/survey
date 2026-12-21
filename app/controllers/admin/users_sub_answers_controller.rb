@@ -92,7 +92,7 @@ class Admin::UsersSubAnswersController < Admin::AdminController
     def destroy
         @users_sub_answer.destroy
         respond_to do |format|
-            format.html { redirect_to admin_users_sub_answers_params_path }
+            format.html { redirect_to admin_users_sub_answers_params_path, status: :see_other }
             format.json { head :no_content }
         end
     end

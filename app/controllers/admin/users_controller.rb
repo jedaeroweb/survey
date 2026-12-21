@@ -1,4 +1,5 @@
 class Admin::UsersController < Admin::AdminController
+  include AdminEnableToggle
   include Admin::SearchDate
 
   before_action :set_user, only: [:show, :edit, :update, :destroy]
@@ -132,9 +133,11 @@ class Admin::UsersController < Admin::AdminController
   # DELETE /users/1
   # DELETE /users/1.json
   def destroy
+    return redirect_cannot_delete_self if @user == current_user
+
     @user.destroy
     respond_to do |format|
-      format.html { redirect_to admin_users_path, :notice => @controller_name +t(:message_success_delete)  }
+      format.html { redirect_to admin_users_path, :notice => @controller_name +t(:message_success_delete), status: :see_other }
       format.json { head :no_content }
     end
   end
@@ -158,7 +161,7 @@ class Admin::UsersController < Admin::AdminController
   def destroy_multiple
     unless params[:user_ids].present?
       respond_to do |format|
-        format.html { redirect_to admin_users_path, :alert => t(:not_submit_user_id)}
+        format.html { redirect_to admin_users_path, :alert => t(:not_submit_user_id), status: :see_other }
         format.json { head :no_content }
       end
       return false
@@ -166,15 +169,22 @@ class Admin::UsersController < Admin::AdminController
 
     users = User.where(id: params[:user_ids])
     users.each { |user| authorize! :destroy, user }
-    users.destroy_all
+
+    return redirect_cannot_delete_self if users.include?(current_user)
+
+    User.transaction { users.each(&:destroy!) }
 
     respond_to do |format|
-      format.html { redirect_to admin_users_path, :notice => @controller_name +t(:message_success_delete)  }
+      format.html { redirect_to admin_users_path, :notice => @controller_name +t(:message_success_delete), status: :see_other }
       format.json { head :no_content }
     end
   end
 
   private
+
+  def redirect_cannot_delete_self
+    redirect_to admin_users_path, alert: t('auth.operators.cannot_delete_self'), status: :see_other
+  end
 
   # Use callbacks to share common setup or constraints between actions.
   def set_user

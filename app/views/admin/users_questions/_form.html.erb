@@ -1,7 +1,7 @@
 <%= form_for [:admin,@users_question] do |f| %>
 <% if @users_question.errors.any? %>
 <div id="error_explanation" class="alert alert-danger">
-	<a href="#" class="close" data-dismiss="alert">&times;</a>
+	<button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
 	<h2><%= pluralize(@users_question.errors.count, "error") %> prohibited this sponsor from being saved:</h2>
 	<ul>
 		<% @users_question.errors.full_messages.each do |msg| %>
@@ -12,19 +12,23 @@
 	</ul>
 </div>
 <% end %>
+<div class="card">
+<div class="card-body">
 <div class="form-group">
 	<%= f.label :user_id %>
-	<%= f.select :user_id,options_from_collection_for_select(User.where(:enable=>true).all, 'id', 'name',@users_question.user_id),{},{:class=>"form-control"} %>
+	<%= f.select :user_id,options_from_collection_for_select(User.where(:enable=>true).all, 'id', 'name',@users_question.user_id),{},{:class=>"form-select"} %>
 </div>
 <div class="form-group">
 	<%= f.label :question_id %>
-	<%= f.select :question_id,options_from_collection_for_select(Question.where(:enable=>true).all, 'id', 'title',@users_question.question_id),{},{:class=>"form-control"} %>
+	<%= f.select :question_id,options_from_collection_for_select(Question.where(:enable=>true).all, 'id', 'title',@users_question.question_id),{},{:class=>"form-select"} %>
 </div>
 <div class="form-group">
 	<%= f.label :answer_ids, t(:label_answer) %>
 	<%= f.grouped_collection_select :answer_ids, Question.where(:enable=>true).includes(:answers), :answers, :title, :id, :title, {:include_hidden=>false}, {:multiple=>true,:size=>12,:class=>"form-control"} %>
 </div>
-<div class="form-group actions">
-	<%= f.submit :class=>"btn btn-primary" %>
+</div>
+</div>
+<div class="d-grid mt-3">
+	<%= f.submit :class=>"btn btn-primary btn-lg" %>
 </div>
 <% end %>

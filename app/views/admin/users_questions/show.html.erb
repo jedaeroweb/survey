@@ -1,26 +1,23 @@
-<section class="sl_show">
-	<p>
-		<b><%=t(:label_user) %></b>
-		<%=@users_question.user.name %>
-	</p>
-	<p>
-		<b><%=t(:label_question) %></b>
-		<%=@users_question.question.title %>
-	</p>
-	<p>
-		<b><%=t(:label_answer) %></b>
-		<%=@users_question.answers.map(&:title).join(', ') %>
-	</p>
-	<p>
-		<b><%=t(:label_created_at) %></b>
-		<%= @users_question.created_at %>
-	</p>
-	<p>
-		<b><%=t(:label_updated_at) %></b>
-		<%= @users_question.created_at %>
-	</p>
-</section>
-<% if can? :update, @users_question %>
-<%= link_to t(:link_edit), edit_admin_users_question_path(@users_question) %> |
-<% end %>
-<%= link_to t(:link_list), admin_users_questions_path %>
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_show)}" %>
+<div class="card">
+  <div class="card-body">
+    <dl>
+      <dt><%=t(:label_user) %></dt>
+      <dd><%=@users_question.user.name %></dd>
+      <dt><%=t(:label_question) %></dt>
+      <dd><%=@users_question.question.title %></dd>
+      <dt><%=t(:label_answer) %></dt>
+      <dd><%=@users_question.answers.map(&:title).join(', ') %></dd>
+      <dt><%=t(:label_created_at) %></dt>
+      <dd><%= @users_question.created_at %></dd>
+      <dt><%=t(:label_updated_at) %></dt>
+      <dd><%= @users_question.updated_at %></dd>
+    </dl>
+  </div>
+</div>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_users_questions_path, class: 'btn btn-secondary' %>
+  <% if can? :update, @users_question %>
+    <%= link_to t(:link_edit), edit_admin_users_question_path(@users_question), class: 'btn btn-primary' %>
+  <% end %>
+</div>

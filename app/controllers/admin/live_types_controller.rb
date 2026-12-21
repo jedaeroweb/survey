@@ -1,4 +1,5 @@
 class Admin::LiveTypesController < Admin::AdminController
+    include AdminEnableToggle
     before_action :set_live_type, only: [:show, :edit, :update, :destroy]
 
     def initialize(*params)
@@ -88,7 +89,7 @@ class Admin::LiveTypesController < Admin::AdminController
     def destroy
         @live_type.destroy
         respond_to do |format|
-            format.html { redirect_to admin_families_path }
+            format.html { redirect_to admin_live_types_path, status: :see_other }
             format.json { head :no_content }
         end
     end

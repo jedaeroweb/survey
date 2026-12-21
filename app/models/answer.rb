@@ -8,7 +8,7 @@ class Answer < ApplicationRecord
 
     def answer_text
       if photo?
-        return ActionController::Base.helpers.image_tag(photo.medium_thumb.url)
+        return ActionController::Base.helpers.image_tag(photo.medium_thumb.url, alt: title)
       else
         return title
       end

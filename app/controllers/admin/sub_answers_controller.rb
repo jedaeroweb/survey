@@ -1,4 +1,5 @@
 class Admin::SubAnswersController < Admin::AdminController
+    include AdminEnableToggle
     before_action :set_sub_answer, only: [:show, :edit, :update, :destroy]
 
     def initialize(*params)
@@ -95,7 +96,7 @@ class Admin::SubAnswersController < Admin::AdminController
     def destroy
         @sub_answer.destroy
         respond_to do |format|
-            format.html { redirect_to admin_sub_answers_path }
+            format.html { redirect_to admin_sub_answers_path, status: :see_other }
             format.json { head :no_content }
         end
     end

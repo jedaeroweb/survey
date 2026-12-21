@@ -1,30 +1,25 @@
-<section class="sl_show">
-	<p>
-		<b><%=t(:label_title) %></b>
-		<%=@question.title %>
-	</p>
-	<p>
-		<b><%=t(:label_answer_count) %></b>
-		<%=@question.answers_count %>
-	</p>
-	<p>
-		<b><%=t(:label_multi_answer) %></b>
-		<%= enableToString(@question.multi_answer) %>
-	</p>
-	<p>
-		<b><%=t(:label_flag) %></b>
-		<%=raw flagToString(@question.enable) %>
-	</p>
-	<p>
-		<b><%=t(:label_created_at) %></b>
-		<%= @question.created_at %>
-	</p>
-	<p>
-		<b><%=t(:label_updated_at) %></b>
-		<%= @question.created_at %>
-	</p>
-</section>
-<% if can? :update, @question %>
-<%= link_to t(:link_edit), edit_admin_question_path(@question) %> |
-<% end %>
-<%= link_to t(:link_list), admin_questions_path %>
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_show)}" %>
+<div class="card">
+  <div class="card-body">
+    <dl>
+      <dt><%=t(:label_title) %></dt>
+      <dd><%=@question.title %></dd>
+      <dt><%=t(:label_answer_count) %></dt>
+      <dd><%=@question.answers_count %></dd>
+      <dt><%=t(:label_multi_answer) %></dt>
+      <dd><%= enableToString(@question.multi_answer) %></dd>
+      <dt><%=t(:label_flag) %></dt>
+      <dd><%=raw flagToString(@question.enable) %></dd>
+      <dt><%=t(:label_created_at) %></dt>
+      <dd><%= @question.created_at %></dd>
+      <dt><%=t(:label_updated_at) %></dt>
+      <dd><%= @question.updated_at %></dd>
+    </dl>
+  </div>
+</div>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_questions_path, class: 'btn btn-secondary' %>
+  <% if can? :update, @question %>
+    <%= link_to t(:link_edit), edit_admin_question_path(@question), class: 'btn btn-primary' %>
+  <% end %>
+</div>

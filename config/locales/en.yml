@@ -80,6 +80,9 @@ en:
   logout: Finish survey
   flag_true: In use
   flag_false: Stopped
+  display: 'Visible'
+  hidden: 'Hidden'
+  message_save_failed: 'Could not save. Please try again.'
   quantity: ''
   start: Start survey
   answerd: Answered
@@ -89,6 +92,7 @@ en:
   resume_survey: Continue survey
   export_excel: Export selected to Excel
   delete_all: Delete selected
+  not_submit_user_id: Please select at least one user.
   sleepinglion: Sleeping Lion
   login_page: Login page
   login_title: Administrator login

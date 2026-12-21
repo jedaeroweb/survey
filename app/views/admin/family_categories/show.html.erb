@@ -1,18 +1,19 @@
-<div class="sl_show">
-	<p>
-		<b><%=t(:label_title) %></b>
-		<%= @family_category.title %>
-	</p>
-	<p>
-  	<b><%=t(:label_created_at) %></b>
-  	<%= @family_category.created_at %>
-  </p>
-  <p>
-  	<b><%=t(:label_updated_at) %></b>
-  	<%= @family_category.created_at %>
-  </p>
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_show)}" %>
+<div class="card">
+  <div class="card-body">
+    <dl>
+      <dt><%=t(:label_title) %></dt>
+      <dd><%= @family_category.title %></dd>
+      <dt><%=t(:label_created_at) %></dt>
+      <dd><%= @family_category.created_at %></dd>
+      <dt><%=t(:label_updated_at) %></dt>
+      <dd><%= @family_category.updated_at %></dd>
+    </dl>
+  </div>
 </div>
-<% if can? :update, @family_category %>
-<%= link_to t(:link_edit), edit_admin_family_category_path(@family_category) %> |
-<% end %>
-<%= link_to t(:link_list), admin_family_categories_path %>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_family_categories_path, class: 'btn btn-secondary' %>
+  <% if can? :update, @family_category %>
+    <%= link_to t(:link_edit), edit_admin_family_category_path(@family_category), class: 'btn btn-primary' %>
+  <% end %>
+</div>

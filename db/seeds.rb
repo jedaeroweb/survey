@@ -55,9 +55,8 @@ User.create!(:id=>8,:branch_id=>1,:name=>'꽁치',:email => 'U10K-00006@jedaerow
 User.create!(:id=>9,:branch_id=>1,:name=>'ㅎㅎㅎㅎ',:email => 'U10K-00007@jedaeroweb.co.kr',:password => 'a12345', :password_confirmation => 'a12345',:birthday=>'1981-06-02',:job=>'연구원',:live_type_id=>2,:education_id=>5,:sex=>false,:enable=>true)
 User.create!(:id=>10,:branch_id=>1,:name=>'쑤왕~',:email => 'U10K-00008@jedaeroweb.co.kr',:password => 'a12345', :password_confirmation => 'a12345',:birthday=>'1981-06-02',:job=>'대학원생(학생)',:live_type_id=>1,:education_id=>4,:sex=>true,:enable=>true)
 
-Admin.create!(:id => 1, :branch_id => 1, :name => '잠자는-사자', role_admin_attributes: { role_id: 3 })
-Admin.create!(:id => 2, :branch_id => 1, :name => '트레이너', role_admin_attributes: { role_id: 3 })
-Admin.create!(:id => 3, :branch_id => 1, :name => 'FC', role_admin_attributes: { role_id: 3 })
+# 관리자의 이름과 지점은 연결된 회원(UserAdmin)의 것을 쓴다.
+Admin.create!(:id => 1, role_admin_attributes: { role_id: 3 })
 
 RoleAdmin.create!(role_id: 1, admin_id: 1)
 

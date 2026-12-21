@@ -44,7 +44,7 @@ class AccessControlTest < ActionDispatch::IntegrationTest
     log_in @super
     role = Role.find_by!(role: 'sub_administrator')
     assert_difference('Admin.count', 1) do
-      post admin_operators_path, params: { operator: { email: @user.email, name: 'op', role_id: role.id, enable: '1' } }
+      post admin_operators_path, params: { operator: { email: @user.email, role_id: role.id, enable: '1' } }
     end
     operator = Operator.find(@user.reload.admin.id)
     assert_redirected_to admin_operator_path(operator)
@@ -56,23 +56,38 @@ class AccessControlTest < ActionDispatch::IntegrationTest
     end
 
     reader = Role.create!(title: 'reader', role: 'reader')
-    patch admin_operator_path(operator), params: { operator: { name: 'op2', role_id: reader.id, enable: '0' } }
+    patch admin_operator_path(operator), params: { operator: { name: 'ignored', role_id: reader.id, enable: '0' } }
     operator = Operator.find(operator.id)
-    assert_equal ['op2', false, ['reader']], [operator.name, operator.enable, operator.roles.map(&:role)]
+    assert_equal [@user.name, false, ['reader']], [operator.name, operator.enable, operator.roles.map(&:role)]
 
     # 없는 회원, 이미 운영자인 회원
     ['none@example.com', @user.email].each do |email|
       assert_no_difference('Admin.count') do
-        post admin_operators_path, params: { operator: { email: email, name: 'x', role_id: role.id } }
+        post admin_operators_path, params: { operator: { email: email, role_id: role.id } }
       end
     end
+
+    assert_equal @user.branch_id, operator.branch_id
+    @user.update!(name: 'renamed')
+    assert_equal 'renamed', Operator.find(operator.id).name
 
     assert_no_difference('User.count') { delete admin_operator_path(operator) }
     assert_nil User.find(@user.id).admin
   end
 
+  test 'deleting a user also removes the admin role' do
+    id = @sub.admin.id
+    @sub.destroy!
+    assert_not Admin.exists?(id)
+    assert_not UserAdmin.exists?(admin_id: id)
+    assert_not RoleAdmin.exists?(admin_id: id)
+  end
+
   test 'super administrator cannot remove own access' do
     log_in @super
+    get edit_admin_operator_path(@super.admin)
+    assert_response :success
+    assert_select 'form [type=submit]', 0
     id = @super.admin.id
     delete admin_operator_path(id)
     patch admin_operator_path(id), params: { operator: { name: 'me', enable: '0', role_id: Role.find_by!(role: 'sub_administrator').id } }

@@ -1,3 +1,6 @@
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_edit)}" %>
 <%= render 'form',:operator=>@operator %>
-<%= link_to t(:link_show), admin_operator_path(@operator) %> |
-<%= link_to t(:link_list), admin_operators_path %>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_operators_path, class: 'btn btn-secondary' %>
+  <%= link_to t(:link_show), admin_operator_path(@operator), class: 'btn btn-secondary' %>
+</div>

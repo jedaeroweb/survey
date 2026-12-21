@@ -71,7 +71,7 @@ class Admin::UsersQuestionsAnswersController < Admin::AdminController
     def destroy
         @users_questions_answer.destroy
         respond_to do |format|
-            format.html { redirect_to admin_users_questions_answers_path }
+            format.html { redirect_to admin_users_questions_answers_path, status: :see_other }
             format.json { head :no_content }
         end
     end

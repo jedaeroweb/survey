@@ -1,8 +1,7 @@
-<div class="row">
-	<h3 class="col-xs-12 col-sm-6"><%= @controller_name %> <%= actionNameChange controller.action_name %></h3>
-</div>
-<div class="table-responsive">
-	<table class="table table-bordered table-striped">
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_index)}", count: @operators.total_count,
+           new_path: (can?(:create, Operator) ? new_admin_operator_path : nil) %>
+<div class="table-card">
+	<table class="table table-hover">
 		<colgroup>
 			<col style="width:80px;" />
 			<col style="width:100px;" />
@@ -35,16 +34,16 @@
 				<% else %>
 				<%=t(:no_exists_privilege) %>
 				<% end %> </td>
-				<td class="mw"><%= link_to operator.name,admin_operator_path(operator) %> / <%= operator.email %></td>
-				<td><%= raw flagToString(operator.enable) %></td>
+				<td class="mw"><%= link_to operator.name || t(:no_insert_data),admin_operator_path(operator) %> / <%= operator.email %></td>
+				<td><%= render 'admin/shared/enable_switch', record: operator, locked: operator.id == current_admin.id %></td>
 				<td><%= operator.created_at.to_date %></td>
 				<% if can?(:update, operator) || can?(:delete, operator) %>
 				<td> <% if can?(:update, operator) %>
-				<%= link_to edit_admin_operator_path(operator),:class=>"btn btn-default" do %> <i class="glyphicon glyphicon-pencil"></i> <%= t(:link_edit) %>
+				<%= link_to edit_admin_operator_path(operator),:class=>"btn btn-secondary" do %> <%= t(:link_edit) %>
 				<% end %>
 				<% end %>
 				<% if can?(:delete, operator) %>
-				<%= link_to admin_operator_path(operator), :method => :delete, :data => { :confirm => t(:delete_cascade_confirm) },:class=>"btn btn-danger" do %> <i class="glyphicon glyphicon-trash"></i> <%= t(:link_delete) %>
+				<%= link_to admin_operator_path(operator), :data => { :turbo_method => :delete, :turbo_confirm => t(:delete_cascade_confirm) },:class=>"btn btn-danger" do %> <%= t(:link_delete) %>
 				<% end %>
 				<% end %> </td>
 				<% end %>
@@ -52,19 +51,10 @@
 			<% end %>
 			<% else %>
 			<tr>
-				<td colspan="6"><%= t(:no_data)%></td>
+				<td colspan="12" class="text-center"><%= t(:no_data)%></td>
 			</tr>
 			<% end %>
 		</tbody>
 	</table>
 </div>
-<div class="row">
-	<div class="col-xs-6 col-sm-3 col-md2">
-		<% if can? :create, Operator %>
-		<%= link_to new_admin_operator_path,:class=>"btn btn-primary" do %>
-		<i class="glyphicon glyphicon-plus"></i> <%= t(:link_new) %>
-		<% end %>
-		<% end %>
-	</div>
-	<%= paginate @operators %>
-</div>
+<%= paginate @operators %>

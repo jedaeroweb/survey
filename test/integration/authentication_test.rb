@@ -11,7 +11,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
                education: Education.create!(title: 'e'), live_type: LiveType.create!(title: 'l') }
     @admin_user = User.create!(common.merge(name: 'admin', email: 'admin@example.com'))
     @user = User.create!(common.merge(name: 'user', email: 'user@example.com'))
-    UserAdmin.create!(user: @admin_user, admin: Admin.create!(branch_id: branch.id, name: 'a'))
+    UserAdmin.create!(user: @admin_user, admin: Admin.create!)
   end
 
   test 'admin user logs in and out' do

@@ -4,13 +4,6 @@ class UsersQuestionsController < ApplicationController
 
     def new
         @users_question = UsersQuestion.new
-        b = @users_question.users_questions_answers.build
-        c=b.users_questions_answers_sub_questions.build
-        b.users_questions_answers_custom_answers.build
-        d=c.users_questions_answers_sub_questions_sub_answers.build
-        d.users_questions_answers_sub_questions_sub_answers_custom_answers.build
-
-
         @question = Question.find(params[:question_id])
 
         total_var
@@ -18,7 +11,8 @@ class UsersQuestionsController < ApplicationController
 
     # GET /user_answers/1/edit
     def edit
-        @question = Question.find(@users_question.question_id)
+        @question = @users_question.question
+        total_var
     end
 
     # POST /user_answers
@@ -56,11 +50,13 @@ class UsersQuestionsController < ApplicationController
     # PATCH/PUT /user_answers/1.json
     def update
         respond_to do |format|
-            if @users_question.update(users_questions_params)
+            if replace_answers
                 format.html { redirect_to question_category_path(@users_question.question.question_category), notice: t('activerecord.models.users_question') + t(:message_success_update) }
                 format.json { render :show, status: :ok, location: @users_question }
             else
                 @question = @users_question.question
+                total_var
+                flash.now[:alert] = t(:not_submit_answer_id)
                 format.html { render :edit, status: :unprocessable_entity }
                 format.json { render json: @users_question.errors, status: :unprocessable_entity }
             end
@@ -68,6 +64,17 @@ class UsersQuestionsController < ApplicationController
     end
 
     private
+
+    # 답변을 바꾸면 딸린 하위 답변과 직접 입력도 달라지므로, 고치지 않고 새로 저장한다. 실패하면 되돌린다.
+    def replace_answers
+        saved = false
+        UsersQuestion.transaction do
+            @users_question.users_questions_answers.destroy_all
+            saved = @users_question.update(users_questions_params.except(:id, :question_id))
+            raise ActiveRecord::Rollback unless saved
+        end
+        saved
+    end
 
     # Use callbacks to share common setup or constraints between actions.
     def set_users_questions

@@ -1,4 +1,5 @@
 class Admin::EducationsController < Admin::AdminController
+    include AdminEnableToggle
     before_action :set_education, only: [:show, :edit, :update, :destroy]
 
     def initialize(*params)
@@ -88,7 +89,7 @@ class Admin::EducationsController < Admin::AdminController
     def destroy
         @education.destroy
         respond_to do |format|
-            format.html { redirect_to admin_educations_path }
+            format.html { redirect_to admin_educations_path, status: :see_other }
             format.json { head :no_content }
         end
     end

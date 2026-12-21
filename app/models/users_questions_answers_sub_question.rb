@@ -1,7 +1,7 @@
 class UsersQuestionsAnswersSubQuestion < ApplicationRecord
     belongs_to :users_questions_answer, counter_cache: true
     belongs_to :sub_question
-    has_many :users_questions_answers_sub_questions_sub_answers, :inverse_of=> :users_questions_answers_sub_question
+    has_many :users_questions_answers_sub_questions_sub_answers, :dependent=>:destroy, :inverse_of=> :users_questions_answers_sub_question
     has_many :sub_answers, :through=>:users_questions_answers_sub_questions_sub_answers
     accepts_nested_attributes_for :users_questions_answers_sub_questions_sub_answers, :allow_destroy => true, reject_if: :sub_answer_rejectable?
 

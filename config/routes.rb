@@ -35,21 +35,25 @@ Rails.application.routes.draw do
 
     # 관리자
     namespace :admin do
+      concern(:enable_toggle) { patch :toggle_enable, on: :member }
+
       get '/' => 'admin_home#index'
 
-      resources :question_categories
-      resources :questions
-      resources :answers
-      resources :sub_questions
-      resources :sub_answers
+      resource :profile, only: [:show, :edit, :update]
+
+      resources :question_categories, concerns: :enable_toggle
+      resources :questions, concerns: :enable_toggle
+      resources :answers, concerns: :enable_toggle
+      resources :sub_questions, concerns: :enable_toggle
+      resources :sub_answers, concerns: :enable_toggle
       resources :users_questions
       resources :users_questions_answers
-      resources :operators
-      resources :family_categories
-      resources :families
-      resources :educations
-      resources :live_types
-      resources :users do
+      resources :operators, concerns: :enable_toggle
+      resources :family_categories, concerns: :enable_toggle
+      resources :families, concerns: :enable_toggle
+      resources :educations, concerns: :enable_toggle
+      resources :live_types, concerns: :enable_toggle
+      resources :users, concerns: :enable_toggle do
         collection do
           delete 'destroy_multiple'
           post 'export_excel'

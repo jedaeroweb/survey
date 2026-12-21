@@ -1,60 +1,36 @@
-<%= c.fields_for :users_questions_answers_sub_questions do |d| %>
-<% unless question.title.nil? %>
-<div class="sub_question">
+<%
+  # users_answer: 이 하위 질문이 딸린 저장된 답변(없으면 nil)
+  users_sub_question = users_answer&.users_questions_answers_sub_questions&.find { |x| x.sub_question_id == question.id }
+  saved = users_sub_question ? users_sub_question.users_questions_answers_sub_questions_sub_answers.index_by(&:sub_answer_id) : {}
+  fresh = users_answer.nil?
+%>
+<%= c.fields_for :users_questions_answers_sub_questions, users_sub_question || UsersQuestionsAnswersSubQuestion.new, :include_id=>false do |d| %>
+<%= tag.fieldset :class=>"sub_question",:hidden=>!visible,:disabled=>!visible,:aria=>{:label=>question.title} do %>
+<% if question.title.present? %>
 <h4><%=question.title %></h4>
 <% end %>
   <%=d.hidden_field :sub_question_id,:value=>question.id %>
 
-<ul>
+<ul class="answer-options<%= " answer-options-photo" if question.sub_answers.any?(&:photo?) %>">
   <% if question.multi_answer %>
 
   <% question.sub_answers.each do |sub_answer| %>
-  <%= d.fields_for :users_questions_answers_sub_questions_sub_answers do |e| %>
-  <%
-  if sub_answer.only?
-    html={:class=>"sub_answer only"}
-  else
-    html={:class=>"sub_answer"}
-  end
-
-  if sub_answer.default?
-    html[:checked=>"checked",:class=>"checked"]
-  end
-  %>
-  <li class="checkbox">
-    <label>
-     <%=e.check_box :sub_answer_id,html,sub_answer.id,false %><%=raw sub_answer.answer_text %>
-    </label>
-    <% if sub_answer.has_custom? %>
-      <%= render :partial=>'/users_questions_answers_sub_questions_sub_answers_custom_answers/new',:locals=>{:question=>question,:c=>e} %>
-    <% end %>
-  </li>
+  <% users_sub_answer = saved[sub_answer.id] %>
+  <%= d.fields_for :users_questions_answers_sub_questions_sub_answers, users_sub_answer || UsersQuestionsAnswersSubQuestionsSubAnswer.new, :include_id=>false do |e| %>
+    <%= render 'users_questions_answers_sub_questions/sub_answer', :e=>e, :sub_answer=>sub_answer, :multi=>true, :users_sub_answer=>users_sub_answer, :checked=>users_sub_answer.present? || (fresh && sub_answer.default?) %>
   <% end %>
   <% end %>
 
   <% else %>
 
-  <%= d.fields_for :users_questions_answers_sub_questions_sub_answers do |e| %>
+  <%= d.fields_for :users_questions_answers_sub_questions_sub_answers, saved.values.first || UsersQuestionsAnswersSubQuestionsSubAnswer.new, :include_id=>false do |e| %>
   <% question.sub_answers.each do |sub_answer| %>
-  <%
-  if sub_answer.default?
-    html={:checked=>true,:class=>"sub_answer"}
-  else
-    html={:class=>"sub_answer"}
-  end
-  %>
-  <li class="radio">
-    <label>
-     <%=e.radio_button :sub_answer_id,sub_answer.id,html %><%=raw sub_answer.answer_text %>
-    </label>
-    <% if sub_answer.has_custom? %>
-      <%= render :partial=>'/users_questions_answers_sub_questions_sub_answers_custom_answers/new',:locals=>{:question=>question,:c=>e} %>
-    <% end %>
-  </li>
+    <% users_sub_answer = saved[sub_answer.id] %>
+    <%= render 'users_questions_answers_sub_questions/sub_answer', :e=>e, :sub_answer=>sub_answer, :multi=>false, :users_sub_answer=>users_sub_answer, :checked=>users_sub_answer.present? || (fresh && sub_answer.default?) %>
   <% end %>
   <% end %>
 
   <% end %>
 </ul>
-</div>
+<% end %>
 <% end %>

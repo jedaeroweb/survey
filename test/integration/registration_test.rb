@@ -53,6 +53,14 @@ class RegistrationTest < ActionDispatch::IntegrationTest
     assert_no_difference('UserAuthentication.count') { sign_up(email: 'other@example.com') }
   end
 
+  test 'linking a social account returns to the profile page it started from' do
+    log_in create_user('user@example.com')
+    callback 'github', '1', 'user@example.com', origin: edit_admin_profile_url
+    assert_redirected_to edit_admin_profile_path
+    callback 'github', '1', 'user@example.com', origin: edit_user_registration_url
+    assert_redirected_to edit_user_registration_path
+  end
+
   test 'social account with an existing email is not linked automatically' do
     user = create_user('user@example.com')
     assert_no_difference(['UserAuthentication.count', 'Session.count']) { callback 'github', '1', 'User@example.com' }
@@ -69,9 +77,9 @@ class RegistrationTest < ActionDispatch::IntegrationTest
 
   private
 
-  def callback(provider, uid, email)
+  def callback(provider, uid, email, origin: nil)
     auth = OmniAuth::AuthHash.new(provider: provider, uid: uid, info: { name: 'social', email: email })
-    get "/users/auth/#{provider}/callback", env: { 'omniauth.auth' => auth }
+    get "/users/auth/#{provider}/callback", env: { 'omniauth.auth' => auth, 'omniauth.origin' => origin }
   end
 
   def sign_up(**attributes)

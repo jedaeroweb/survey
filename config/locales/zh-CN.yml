@@ -80,6 +80,9 @@ zh-CN:
   logout: 结束问卷
   flag_true: 使用
   flag_false: 停用
+  display: '显示'
+  hidden: '隐藏'
+  message_save_failed: '保存失败，请重试。'
   quantity: 个
   start: 开始问卷调查
   answerd: 已回答
@@ -89,6 +92,7 @@ zh-CN:
   resume_survey: 继续问卷调查
   export_excel: 将所选项导出为 Excel
   delete_all: 删除所选项
+  not_submit_user_id: 请选择用户。
   sleepinglion: 沉睡的狮子
   login_page: 登录页面
   login_title: 管理员登录

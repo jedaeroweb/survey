@@ -1,0 +1,14 @@
+<%= render 'layouts/admin/page_head', title: t(:service_name) %>
+<% admin_menus.each do |menu| %>
+  <section class="mb-4">
+    <h3><%= t(menu[:label]) %></h3>
+    <div class="stat-grid">
+      <% menu[:items].each do |item| %>
+        <%= link_to admin_item_path(item), class: 'stat-card' do %>
+          <span class="stat-card__label"><%= t(item[:label]) %></span>
+          <span class="stat-card__value"><%= number_with_delimiter(item[:model].constantize.count) %></span>
+        <% end %>
+      <% end %>
+    </div>
+  </section>
+<% end %>

@@ -1,4 +1,4 @@
-<%= form_for @users_question,:html=>{:class=>"question"} do |f| %>
+<%= form_for @users_question,:html=>{:class=>"question",:data=>{:controller=>"conditional-answer",:action=>"change->conditional-answer#update"}} do |f| %>
   <h3><%=question.id %>. <%=question.title %></h3>
   <%=f.hidden_field :question_id,:value=>question.id %>
 
@@ -11,63 +11,27 @@
   <% end %>
 
   <% unless question.answers.empty? %>
-  <ul class="main_question">
+  <ul class="main_question answer-options<%= " answer-options-photo" if question.answers.any?(&:photo?) %>">
+    <%
+      # 수정할 때는 저장된 답변을, 처음 답할 때는 기본값을 선택해 둔다.
+      saved = f.object.users_questions_answers.index_by(&:answer_id)
+      fresh = f.object.new_record?
+    %>
     <% if question.multi_answer %>
 
-    <% question.answers.each_with_index do |answer,index| %>
-    <%= f.fields_for :users_questions_answers do |c| %>
-    <li class="form-check">
-      <%
-      if answer.only?
-        html={:class=>"main_answer only form-check-input"}
-      else
-        html={:class=>"main_answer form-check-input"}
-      end
-
-      if answer.default?
-        html[:checked=>"checked",:class=>"checked"]
-      end
-      %>
-      <label class="form-check-label">
-       <%=c.check_box :answer_id,html,answer.id,false %><%=raw answer.answer_text %>
-     </label>
-      <% unless answer.sub_questions.empty? %>
-      <% answer.sub_questions.each do |sub_question| %>
-        <%= render :partial=>'/users_questions_answers_sub_questions/new',:locals=>{:question=>sub_question,:c=>c} %>
-      <% end %>
-      <% end %>
-      <% if answer.has_custom? %>
-        <%= render :partial=>'/users_questions_answers_custom_answers/new',:locals=>{:question=>question,:c=>c} %>
-      <% end %>
-    </li>
+    <% question.answers.each do |answer| %>
+    <% users_answer = saved[answer.id] %>
+    <%= f.fields_for :users_questions_answers, users_answer || UsersQuestionsAnswer.new, :include_id=>false do |c| %>
+      <%= render 'users_questions/answer', :c=>c, :answer=>answer, :multi=>true, :users_answer=>users_answer, :checked=>users_answer.present? || (fresh && answer.default?) %>
     <% end %>
     <% end %>
 
     <% else %>
 
-
-    <%= f.fields_for :users_questions_answers do |c| %>
+    <%= f.fields_for :users_questions_answers, saved.values.first || UsersQuestionsAnswer.new, :include_id=>false do |c| %>
     <% question.answers.each do |answer| %>
-    <%
-    if answer.default?
-      html={:checked=>true,:class=>"main_answer form-check-input"}
-    else
-      html={:class=>"main_answer form-check-input"}
-    end
-    %>
-    <li class="radio form-check">
-      <label class="form-check-label">
-       <%=c.radio_button :answer_id,answer.id,html %><%=raw answer.answer_text %>
-      </label>
-      <% unless answer.sub_questions.empty? %>
-      <% answer.sub_questions.each do |sub_question| %>
-        <%= render :partial=>'/users_questions_answers_sub_questions/new',:locals=>{:question=>sub_question,:c=>c} %>
-      <% end %>
-      <% end %>
-      <% if answer.has_custom? %>
-        <%= render :partial=>'/users_questions_answers_custom_answers/new',:locals=>{:question=>question,:c=>c} %>
-      <% end %>
-    </li>
+      <% users_answer = saved[answer.id] %>
+      <%= render 'users_questions/answer', :c=>c, :answer=>answer, :multi=>false, :users_answer=>users_answer, :checked=>users_answer.present? || (fresh && answer.default?) %>
     <% end %>
     <% end %>
 
@@ -75,6 +39,6 @@
   </ul>
   <% end %>
   <div class="d-grid gap-2">
-    <%= f.submit raw(t(:submit_survey)),:class=>"btn btn-lg btn-primary" %>
+    <%= f.submit raw(t(f.object.new_record? ? :submit_survey : :edit_survey)),:class=>"btn btn-lg btn-primary" %>
   </div>
   <% end %>

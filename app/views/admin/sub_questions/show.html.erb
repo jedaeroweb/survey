@@ -1,26 +1,23 @@
-<section class="sl_show">
-	<p>
-		<b><%=t(:label_title) %></b>
-		<%=@sub_question.title %>
-	</p>
-	<p>
-		<b><%=t(:label_sub_answers_count) %></b>
-		<%=@sub_question.sub_answers_count %>
-	</p>
-	<p>
-		<b><%=t(:label_flag) %></b>
-		<%=raw flagToString(@sub_question.enable) %>
-	</p>
-	<p>
-		<b><%=t(:label_created_at) %></b>
-		<%= @sub_question.created_at %>
-	</p>
-	<p>
-		<b><%=t(:label_updated_at) %></b>
-		<%= @sub_question.created_at %>
-	</p>
-</section>
-<% if can? :update, @sub_question %>
-<%= link_to t(:link_edit), edit_admin_sub_question_path(@sub_question) %> |
-<% end %>
-<%= link_to t(:link_list), admin_sub_questions_path %>
+<%= render 'layouts/admin/page_head', title: "#{@controller_name} #{t(:action_show)}" %>
+<div class="card">
+  <div class="card-body">
+    <dl>
+      <dt><%=t(:label_title) %></dt>
+      <dd><%=@sub_question.title %></dd>
+      <dt><%=t(:label_sub_answers_count) %></dt>
+      <dd><%=@sub_question.sub_answers_count %></dd>
+      <dt><%=t(:label_flag) %></dt>
+      <dd><%=raw flagToString(@sub_question.enable) %></dd>
+      <dt><%=t(:label_created_at) %></dt>
+      <dd><%= @sub_question.created_at %></dd>
+      <dt><%=t(:label_updated_at) %></dt>
+      <dd><%= @sub_question.updated_at %></dd>
+    </dl>
+  </div>
+</div>
+<div class="page-links">
+  <%= link_to t(:link_list), admin_sub_questions_path, class: 'btn btn-secondary' %>
+  <% if can? :update, @sub_question %>
+    <%= link_to t(:link_edit), edit_admin_sub_question_path(@sub_question), class: 'btn btn-primary' %>
+  <% end %>
+</div>

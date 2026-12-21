@@ -1,12 +1,6 @@
-<%= c.fields_for :users_questions_answers_custom_answers do |d| %>
-<div class="custom_answer">
-<ul>
-  <li>
-    <label>
-      <%=d.hidden_field :enable,:value=>true %>
-      <%=d.text_field :title %>
-    </label>
-  </li>
-</ul>
-</div>
+<%= c.fields_for :users_questions_answers_custom_answers, custom_answer || UsersQuestionsAnswersCustomAnswer.new, :include_id=>false do |d| %>
+<%= tag.fieldset :class=>"custom_answer",:hidden=>!visible,:disabled=>!visible do %>
+  <%=d.hidden_field :enable,:value=>true %>
+  <%=d.text_field :title,:class=>"form-control",:maxlength=>255,:aria=>{:label=>label} %>
+<% end %>
 <% end %>

@@ -1,0 +1,9 @@
+// 내 정보 수정 화면 (front.scss, admin.scss에서 @use)
+
+#sl_user_edit .user-edit-avatar {
+  position:relative;flex-shrink:0;width:128px;height:128px;border-radius:50%;overflow:hidden;
+  background:var(--bs-secondary-bg);border:3px solid var(--bs-border-color);
+  display:flex;align-items:center;justify-content:center;
+}
+#sl_user_edit .user-edit-avatar img {width:100%;height:100%;object-fit:cover}
+#sl_user_edit .user-edit-avatar-empty {font-size:72px;color:var(--bs-secondary-color)}

@@ -1,0 +1,79 @@
+<% picture = @user.user_picture || @user.build_user_picture %>
+<section id="sl_user_edit" class="row justify-content-center">
+  <div class="col-12 col-lg-8 col-xl-7">
+    <%= form_for(@user, as: :user, url: url, html: { method: :put, multipart: true, class: 'user-edit-form' }) do |f| %>
+      <%= render 'users/shared/error_messages', user: @user %>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-body p-4">
+          <div class="d-flex flex-column flex-sm-row align-items-center gap-4" data-controller="image-preview">
+            <div class="user-edit-avatar">
+              <% if picture.persisted? && picture.picture.present? %>
+                <%= image_tag picture.picture.medium_thumb.url, alt: @user.name, data: { image_preview_target: 'image' } %>
+              <% else %>
+                <img src="" alt="" class="d-none" data-image-preview-target="image">
+              <% end %>
+              <span class="material-icons user-edit-avatar-empty<% if picture.persisted? && picture.picture.present? %> d-none<% end %>" data-image-preview-target="placeholder">person</span>
+            </div>
+
+            <div class="flex-grow-1 text-center text-sm-start w-100">
+              <h2 class="h4 fw-bold mb-1"><%= @user.name %></h2>
+              <p class="text-body-secondary mb-1"><%= @user.email %></p>
+              <p class="text-body-secondary small mb-3"><%= t(:label_sex) %> · <%= sexToString(@user.sex) %></p>
+
+              <%= f.fields_for :user_picture, picture do |pp| %>
+                <%= pp.label :picture, UserPicture.human_attribute_name(:picture), class: 'form-label fw-semibold' %>
+                <%= pp.file_field :picture, class: 'form-control', accept: 'image/png,image/jpeg,image/gif',
+                                  data: { image_preview_target: 'input', action: 'change->image-preview#preview' } %>
+                <%= pp.hidden_field :picture_cache %>
+                <div class="form-text"><%= t(:photo_help) %></div>
+                <% if picture.persisted? %>
+                  <div class="form-check mt-2">
+                    <%= pp.check_box :_destroy, class: 'form-check-input' %>
+                    <%= pp.label :_destroy, t(:remove_photo), class: 'form-check-label' %>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-transparent py-3">
+          <h3 class="h6 fw-bold mb-0"><%= t(:change_password) %></h3>
+        </div>
+        <div class="card-body p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <%= f.label :password, class: 'form-label' %>
+              <%= f.password_field :password, class: 'form-control', autocomplete: 'new-password', maxlength: 72 %>
+            </div>
+            <div class="col-md-6">
+              <%= f.label :password_confirmation, class: 'form-label' %>
+              <%= f.password_field :password_confirmation, class: 'form-control', autocomplete: 'new-password', maxlength: 72 %>
+            </div>
+          </div>
+          <div class="form-text"><%= t(:password_change_help) %></div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm mb-4 border-primary-subtle">
+        <div class="card-body p-4">
+          <%= f.label :current_password, t(:label_current_password), class: 'form-label fw-semibold' %>
+          <%= f.password_field :current_password, class: 'form-control', required: true, autocomplete: 'current-password' %>
+          <div class="form-text"><%= t(:current_password_help) %></div>
+        </div>
+      </div>
+
+      <div class="d-grid">
+        <%= f.submit t(:save), class: 'btn btn-lg btn-primary' %>
+      </div>
+    <% end %>
+
+    <div class="mt-4">
+      <%= render 'users/shared/oauth_buttons', link: true,
+                 exclude: @user.user_authentications.includes(:authentication_provider).map { |a| a.authentication_provider.name.to_sym } %>
+    </div>
+  </div>
+</section>

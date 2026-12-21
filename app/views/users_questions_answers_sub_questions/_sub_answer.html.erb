@@ -1,0 +1,10 @@
+<%# 하위 질문의 선택지 하나. users_sub_answer: 저장된 답변(없으면 nil) %>
+<li class="answer-option" data-conditional-answer-target="item">
+  <label class="answer-label">
+    <% html = {:class=>"sub_answer#{' only' if sub_answer.only?} form-check-input", :checked=>checked} %>
+    <%= multi ? e.check_box(:sub_answer_id,html,sub_answer.id,false) : e.radio_button(:sub_answer_id,sub_answer.id,html) %><span><%=raw sub_answer.answer_text %></span>
+  </label>
+  <% if sub_answer.has_custom? %>
+    <%= render '/users_questions_answers_sub_questions_sub_answers_custom_answers/new', :c=>e, :label=>sub_answer.title, :visible=>checked, :custom_answer=>users_sub_answer&.users_questions_answers_sub_questions_sub_answers_custom_answers&.first %>
+  <% end %>
+</li>

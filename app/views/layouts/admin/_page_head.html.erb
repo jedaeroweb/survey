@@ -1,0 +1,14 @@
+<%# locals: title, count(선택), new_path(선택) %>
+<div class="page-head">
+  <div>
+    <h2 class="page-head__title"><%= title %></h2>
+    <% if local_assigns[:count] %>
+      <p class="summary"><%= t(:all) %> <b><%= number_with_delimiter(count) %></b></p>
+    <% end %>
+  </div>
+  <% if local_assigns[:new_path] %>
+    <%= link_to new_path, class: 'btn btn-primary page-head__action' do %>
+      <i class="material-icons" aria-hidden="true">add</i> <%= t(:link_new) %>
+    <% end %>
+  <% end %>
+</div>

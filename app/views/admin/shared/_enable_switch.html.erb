@@ -1,0 +1,13 @@
+<%# 목록의 "보임" 스위치. record: enable 컬럼이 있는 모델, locked: 바꿀 수 없게 잠글지(선택) %>
+<% dom_id_value = "enable_#{dom_id(record)}" %>
+<%= tag.div class: 'form-check form-switch', data: {
+      controller: 'enable-toggle',
+      enable_toggle_url_value: polymorphic_path([:toggle_enable, :admin, record]),
+      enable_toggle_shown_value: t(:display),
+      enable_toggle_hidden_value: t(:hidden),
+      enable_toggle_error_value: t(:message_save_failed) } do %>
+  <%= check_box_tag dom_id_value, 1, record.enable, name: nil, class: 'form-check-input', role: 'switch', autocomplete: 'off',
+                    disabled: local_assigns[:locked] || cannot?(:update, record),
+                    data: { enable_toggle_target: 'input', action: 'change->enable-toggle#toggle' } %>
+  <%= label_tag dom_id_value, t(record.enable ? :display : :hidden), class: 'form-check-label', data: { enable_toggle_target: 'label' } %>
+<% end %>

@@ -1,0 +1,25 @@
+<aside class="admin-sidebar">
+  <div class="admin-sidebar__brand">
+    <%= link_to admin_path, title: t(:service_name) do %>
+      <span class="admin-sidebar__logo"><i class="material-icons" aria-hidden="true">poll</i></span>
+      <span class="admin-sidebar__name"><%= t(:service_name) %></span>
+    <% end %>
+  </div>
+  <nav class="admin-sidebar__nav">
+    <ul class="nav">
+      <% admin_menus.each do |menu| %>
+        <% active = menu == current_admin_menu %>
+        <li class="nav-item">
+          <%= link_to admin_item_path(menu[:items].first), class: "nav-link#{' active' if active}", title: t(menu[:label]), 'aria-label': t(menu[:label]) do %>
+            <i class="material-icons" aria-hidden="true"><%= menu[:icon] %></i><span><%= t(menu[:label]) %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </nav>
+  <div class="admin-sidebar__footer d-none d-md-block">
+    <%= link_to root_path, target: '_blank', rel: 'noopener', class: 'nav-link', title: t(:service_name), 'aria-label': t(:service_name) do %>
+      <i class="material-icons" aria-hidden="true">open_in_new</i><span><%= t(:service_name) %></span>
+    <% end %>
+  </div>
+</aside>

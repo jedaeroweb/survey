@@ -634,7 +634,6 @@ DEPENDENCIES
   redis (~> 5.0)
   redis-actionpack (~> 5.3)
   rmagick
-  ruby-vips (>= 2.2.1)
   selenium-webdriver
   sitemap_generator
   sqlite3 (>= 2.1)

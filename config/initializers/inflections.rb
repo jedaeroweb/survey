@@ -13,3 +13,12 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym 'RESTful'
 # end
+
+# globalize가 덮어쓴 instance_or_fallback은 :en 규칙을 찾지 못하면 대체 언어(:ko)의 빈 규칙을 쓴다.
+# 그러면 화면에서 pluralize를 한 번 쓴 뒤로 'users'.singularize 같은 변환이 서버 전체에서 깨지므로, :en은 항상 영어 규칙을 쓴다.
+module EnglishInflections
+  def instance_or_fallback(locale)
+    locale == :en ? instance(:en) : super
+  end
+end
+ActiveSupport::Inflector::Inflections.singleton_class.prepend(EnglishInflections)

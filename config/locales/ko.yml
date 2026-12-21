@@ -365,6 +365,7 @@ ko:
   errors: &errors
     format: ! '%{attribute} %{message}'
     messages:
+      required: 을(를) 선택해 주세요
       accepted: 을(를) 반드시 확인해야 합니다
       blank: 에 내용을 입력해 주세요
       confirmation: 은(는) 서로 일치해야 합니다
@@ -502,6 +503,8 @@ ko:
         updated_at: '수정일시'
         created_at: '생성일시'
       question_category :
+        survey_id : '설문'
+        survey : '설문'
         title : '제목'
         enable : '사용여부'
       question:

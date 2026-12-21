@@ -109,6 +109,49 @@ class AdminPagesTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
   end
 
+  test 'question categories and questions can be created and stay in the same survey' do
+    owner = User.find_by!(email: 'admin@example.com')
+    first, second = %w[s1 s2].map do |title|
+      Survey.create!(user: owner, title: title, start_date: Date.current, end_date: Date.tomorrow)
+    end
+
+    get new_admin_question_category_path
+    assert_select 'select[name="question_category[survey_id]"] option', 2
+
+    post admin_question_categories_path, params: { question_category: { survey_id: first.id, title: 'c', enable: true } }
+    category = QuestionCategory.last
+    assert_redirected_to admin_question_category_path(category)
+    assert_equal first, category.survey
+
+    post admin_questions_path, params: { question: { question_category_id: category.id, title: 'q', enable: true } }
+    question = Question.last
+    assert_redirected_to admin_question_path(question)
+    assert_equal first, question.survey
+
+    patch admin_question_category_path(category), params: { question_category: { survey_id: second.id } }
+    assert_equal second, question.reload.survey
+    assert_equal [0, 1], [first, second].map { |survey| survey.reload.questions_count }
+  end
+
+  test 'invalid question categories and questions show the form with errors' do
+    I18n.available_locales.each do |locale|
+      post admin_question_categories_path(locale: locale), params: { question_category: { title: '' } }
+      assert_response :unprocessable_entity
+      assert_select '#error_explanation li', 2
+      assert_no_match(/translation missing/i, response.body)
+
+      post admin_questions_path(locale: locale), params: { question: { title: '' } }
+      assert_response :unprocessable_entity
+      assert_select '#error_explanation li'
+      assert_no_match(/translation missing/i, response.body)
+    end
+  end
+
+  test 'pluralizing in a Korean page keeps the English inflections' do
+    'error'.pluralize(:ko)
+    assert_equal %w[users question], ['user'.pluralize, 'questions'.singularize]
+  end
+
   test 'enable switch saves from the list' do
     get admin_live_types_path
     assert_select "input[role=switch][checked]", 1

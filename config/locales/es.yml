@@ -274,6 +274,8 @@ es:
         updated_at: Fecha de modificación
         created_at: Fecha de creación
       question_category:
+        survey_id: Encuesta
+        survey: Encuesta
         title: Título
         enable: En uso
       question:
@@ -338,6 +340,7 @@ es:
     errors: &1
       format: "%{attribute} %{message}"
       messages:
+        required: debe existir
         accepted: debe ser aceptado
         blank: no puede estar en blanco
         confirmation: no coincide con la confirmación

@@ -274,6 +274,8 @@ ja:
         updated_at: 更新日時
         created_at: 作成日時
       question_category:
+        survey_id: アンケート
+        survey: アンケート
         title: タイトル
         enable: 使用有無
       question:

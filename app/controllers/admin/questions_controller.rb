@@ -69,7 +69,7 @@ class Admin::QuestionsController < Admin::AdminController
                 format.html { redirect_to admin_question_path(@question), notice: @controller_name + t(:message_success_insert) }
                 format.json { render json: @question, status: :created, location: @question }
             else
-                format.html { render action: 'new' }
+                format.html { render action: 'new', status: :unprocessable_entity }
                 format.json { render json: @question.errors, status: :unprocessable_entity }
             end
         end
@@ -84,7 +84,7 @@ class Admin::QuestionsController < Admin::AdminController
                 format.html { redirect_to admin_question_path(@question), notice: @controller_name + t(:message_success_update) }
                 format.json { render :show, status: :ok, location: @question }
             else
-                format.html { render :edit }
+                format.html { render :edit, status: :unprocessable_entity }
                 format.json { render json: @question.errors, status: :unprocessable_entity }
             end
         end

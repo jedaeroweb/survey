@@ -274,6 +274,8 @@ zh-CN:
         updated_at: 修改时间
         created_at: 创建时间
       question_category:
+        survey_id: 问卷
+        survey: 问卷
         title: 标题
         enable: 是否使用
       question:

@@ -274,6 +274,8 @@ en:
         updated_at: Updated at
         created_at: Created at
       question_category:
+        survey_id: Survey
+        survey: Survey
         title: Title
         enable: In use
       question:
@@ -338,6 +340,7 @@ en:
     errors: &1
       format: "%{attribute} %{message}"
       messages:
+        required: must exist
         accepted: must be accepted
         blank: can't be blank
         confirmation: doesn't match confirmation

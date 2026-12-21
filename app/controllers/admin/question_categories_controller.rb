@@ -67,7 +67,7 @@ class Admin::QuestionCategoriesController < Admin::AdminController
                 format.html { redirect_to admin_question_category_path(@question_category), notice: @controller_name + t(:message_success_insert) }
                 format.json { render json: @question_category, status: :created, location: @question_category }
             else
-                format.html { render action: 'new' }
+                format.html { render action: 'new', status: :unprocessable_entity }
                 format.json { render json: @question_category.errors, status: :unprocessable_entity }
             end
         end
@@ -81,7 +81,7 @@ class Admin::QuestionCategoriesController < Admin::AdminController
                 format.html { redirect_to admin_question_category_path(@question_category), notice: @controller_name + t(:message_success_update) }
                 format.json { render :show, status: :ok, location: @question_category }
             else
-                format.html { render :edit }
+                format.html { render :edit, status: :unprocessable_entity }
                 format.json { render json: @question_category.errors, status: :unprocessable_entity }
             end
         end
@@ -106,6 +106,6 @@ class Admin::QuestionCategoriesController < Admin::AdminController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def question_category_params
-        params.require(:question_category).permit(:title, :enable)
+        params.require(:question_category).permit(:survey_id, :title, :enable)
     end
 end

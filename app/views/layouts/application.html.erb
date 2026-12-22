@@ -8,11 +8,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <%= stylesheet_link_tag "front", "data-turbo-track": "reload" %>
   <link rel="icon" href="/favicon.ico">
+  <% if adsense? %>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= AdsenseHelper::ADSENSE_CLIENT %>" crossorigin="anonymous"></script>
+  <% end %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
 </head>
 <body>
 <%= render :partial => 'layouts/header' %>
+<%= render :partial => 'layouts/ad' %>
 	<div id="mom" class="<% if @total_question.present? && @total_answered.present?  %>show_count<% end %>">
 		<% if @total_question.present? && @total_answered.present?  %>
 		<% if @total_question==@total_answered %>
@@ -24,7 +28,6 @@
 		<main id="main" class="container">
 			<div class="sub_main">
 			<%= render :partial => 'layouts/notice', :locals => { :notice => notice, :alert => alert } %>
-				<%= render :partial => 'layouts/ad' %>
 			<%= yield %>
 			</div>
 		</main>

@@ -1,22 +1,22 @@
-<header>
-	<div class="container">
-		<i id="mobile_menu" class="material-icons" style="font-size:35px;vertical-align:middle">view_headline</i>
-		<div id="top_menu" class="row">
-				<div class="col-12">
-					<ul>
-						<% if user_signed_in? %>
-							<li>
-								<% if current_user.user_picture&.picture.present? %>
-									<%= image_tag current_user.user_picture.picture.small_thumb.url, class: 'user-avatar rounded-circle', alt: current_user.name %>
-								<% end %>
-								<%= link_to edit_user_registration_path do %><%=current_user.name %><% end %> <%=t(:welcome) %></li>
-							<li><%= link_to t(:logout),destroy_user_session_path,data: { turbo_method: :delete } %></li>
-						<% end %>
-					</ul>
-				</div>
-			</div>
-		<div class="row">
-			<h1 class="colo-12 text-center"><%=link_to t(:service_name),root_path %></h1>
-		</div>
-	</div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <%# 안내 화면은 본문 제목이 h1 이다 %>
+    <%= content_tag(%w[home faqs manuals].include?(controller_name) ? :div : :h1, link_to(t(:service_name), root_path), class: 'site-header__title') %>
+    <% if user_signed_in? %>
+      <div class="site-header__side">
+        <%= link_to edit_user_registration_path, class: 'site-header__user', title: current_user.name do %>
+          <% if current_user.user_picture&.picture.present? %>
+            <%= image_tag current_user.user_picture.picture.small_thumb.url, class: 'site-header__avatar', alt: '' %>
+          <% else %>
+            <span class="site-header__avatar" aria-hidden="true"><%= current_user.name.to_s.first %></span>
+          <% end %>
+          <span class="site-header__name"><%= current_user.name %></span>
+        <% end %>
+        <%= link_to destroy_user_session_path, class: 'site-header__logout', title: t(:logout), data: { turbo_method: :delete } do %>
+          <span class="material-icons" aria-hidden="true">logout</span><span class="site-header__logout-text"><%= t(:logout) %></span>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
 </header>
+<%= render 'layouts/demo_nav' if demo? && !user_signed_in? %>

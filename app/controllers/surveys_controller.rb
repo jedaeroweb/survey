@@ -5,6 +5,7 @@ class SurveysController < ApplicationController
     # GET /surveys
     # GET /notsurveysices.json
     def index
+        @surveys = Survey.where(public_display: true)
     end
 
     # GET /surveys/1

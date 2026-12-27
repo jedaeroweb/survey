@@ -1,0 +1,12 @@
+<%# 저장하지 못한 이유. locals: record %>
+<% if record.errors.any? %>
+<div id="error_explanation" class="alert alert-danger" role="alert">
+	<button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="<%= t('pages.close') %>"></button>
+	<h2><%= t('errors.messages.not_saved', count: record.errors.count, resource: record.model_name.human) %></h2>
+	<ul>
+		<% record.errors.full_messages.each do |message| %>
+		<li><%= message %></li>
+		<% end %>
+	</ul>
+</div>
+<% end %>

@@ -2,9 +2,7 @@ class Admin::LiveTypesController < Admin::AdminController
     include AdminEnableToggle
     before_action :set_live_type, only: [:show, :edit, :update, :destroy]
 
-    def initialize(*params)
-        super(*params)
-
+    def set_titles
         @category=t(:menu_user)
         @sub_menu=t(:submenu_live_type)
         @controller_name = t('activerecord.models.live_type')

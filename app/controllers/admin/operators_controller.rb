@@ -2,9 +2,7 @@ class Admin::OperatorsController < Admin::AdminController
     include AdminEnableToggle
     before_action :set_operator, only: [:show, :edit, :update, :destroy]
 
-    def initialize(*params)
-        super(*params)
-
+    def set_titles
         @category = t(:menu_user)
         @sub_menu = t(:submenu_operator)
         @controller_name = t('activerecord.models.operator')

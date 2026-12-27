@@ -7,12 +7,12 @@ class UsersQuestion < ApplicationRecord
 
     validate :must_have_one_item
     validates_presence_of :user_id,:question_id
-    validates_uniqueness_of :user_id, scope: [:question_id], message: '^Not_allow_insert_same_user_id_and_sub_answer_id'
+    validates_uniqueness_of :user_id, scope: [:question_id], message: :already_answered
 
     private
 
     def must_have_one_item
-      errors.add(:items, 'You must select at least one item') unless self.users_questions_answers.detect { |i| i.answer_id != nil }
+      errors.add(:base, :no_answer) unless self.users_questions_answers.detect { |i| i.answer_id != nil }
     end
 
     def users_answers_rejectable?(att)

@@ -1,0 +1,201 @@
+# DEMO=true 일 때의 안내 화면(intro), 자주 묻는 질문(faq), 사용 설명서(manual)와 검색용 문구
+es:
+  demo:
+    unavailable: La demostración no está disponible en este momento.
+    protected: La cuenta de demostración no se puede modificar ni eliminar.
+  support:
+    menu:
+      label: Menú de ayuda
+      home: Inicio
+      manual: Manual
+      faq: Preguntas frecuentes
+    help_title: ¿No encontró la respuesta?
+    help_text: Deje su pregunta o sugerencia en GitHub.
+    contact: Preguntar en GitHub
+  intro:
+    badge: Sin cuotas, código abierto
+    title: Software de encuestas gratuito en su propio servidor
+    lead: Las preguntas de seguimiento aparecen según cada respuesta y los participantes responden una pregunta a la vez. Los datos se guardan en su servidor, no en un servicio externo.
+    try: Probar sin registrarse
+    source: Obtener gratis en GitHub
+    note: Para responder solo se necesita un navegador en el ordenador, la tableta o el móvil.
+    survey_image: Pantalla de encuesta con subpreguntas que aparecen al elegir una respuesta
+    admin_image: Panel de administración con el número de usuarios, preguntas y respuestas
+    features_title: Lo que obtiene gratis
+    features:
+      followup:
+        title: Subpreguntas condicionales
+        body: Muestre preguntas adicionales solo a quienes elijan una respuesta determinada.
+      answers:
+        title: Respuestas flexibles
+        body: Opción única, opción múltiple, opciones con imagen y texto libre.
+      progress:
+        title: Progreso y edición
+        body: Los participantes ven cuántas preguntas han respondido y pueden cambiar sus respuestas.
+      profiles:
+        title: Perfil de los participantes
+        body: Gestione edad, sexo, educación, profesión, convivencia y familia junto con las respuestas.
+      admin:
+        title: Panel de administración y roles
+        body: Gestione preguntas, respuestas y usuarios, y asigne a cada operador uno de seis roles.
+      languages:
+        title: Cinco idiomas
+        body: Cambie los menús y mensajes entre coreano, inglés, japonés, chino y español.
+    admin_title: Pruebe también el panel de administración
+    admin_body: La cuenta de demostración ya está rellenada, solo pulse el botón de inicio de sesión. Explore las preguntas, respuestas, usuarios y operadores.
+    admin_try: Probar el panel de administración
+    start_title: Dos formas de empezar
+    signup_title: Registrarse y responder una encuesta
+    signup_body: Con su propia cuenta puede responder la encuesta y volver a consultar sus respuestas.
+    install_title: Instalarlo en su servidor
+    install_body: Todo el código fuente es público, así que puede instalarlo y adaptarlo a su encuesta.
+    install_link: Ver cómo instalarlo
+  faq:
+    title: Preguntas frecuentes
+    lead: Lo que la gente suele preguntar antes de empezar.
+    categories:
+      start:
+        name: Precio y primeros pasos
+        items:
+        - q: ¿Es realmente gratis?
+          a: Sí. El software no tiene cuotas y el código fuente es público. Si lo aloja usted mismo, puede haber costes de servidor y dominio.
+        - q: ¿Puedo probarlo antes de registrarme?
+          a: Sí. En la página de inicio, 'Probar sin registrarse' le permite responder la encuesta y 'Probar el panel de administración' abre la parte de administración. Las cuentas de demostración son compartidas, así que no introduzca datos personales reales.
+        - q: ¿Por qué desaparecieron mis respuestas de la demostración?
+          a: Cuando otra persona pulsa 'Probar sin registrarse', se borran las respuestas de la cuenta de demostración y la encuesta empieza de nuevo. Regístrese para conservar sus respuestas.
+        - q: ¿Cómo creo mi propia encuesta?
+          a: Instale el software en su propio servidor. El registro en este sitio crea una cuenta para responder encuestas.
+      usage:
+        name: Responder una encuesta
+        items:
+        - q: ¿Puedo responder sin iniciar sesión?
+          a: No. Necesita una cuenta para guardar sus respuestas y continuar más tarde.
+        - q: ¿Pierdo mis respuestas si lo dejo a medias?
+          a: No. Cada pregunta se guarda al enviarla. Inicie sesión de nuevo y continúe con las preguntas restantes.
+        - q: ¿Puedo cambiar una respuesta ya enviada?
+          a: Sí. Abra la categoría de preguntas de la encuesta y pulse 'Modificar' en la pregunta respondida.
+        - q: ¿Funciona en móviles y tabletas?
+          a: Sí. El diseño se adapta a la pantalla, así que sirve cualquier dispositivo con navegador.
+      manage:
+        name: Gestión e instalación
+        items:
+        - q: ¿Qué puedo añadir en el panel de administración?
+          a: Categorías de preguntas, preguntas, respuestas, subpreguntas y subrespuestas. Las encuestas, las respuestas con imagen y las de texto libre aún no se pueden crear allí; añádalas con db/seeds.rb o la consola de Rails.
+        - q: ¿Puedo ver los resultados en gráficos?
+          a: No hay gráficos. El panel de administración muestra una lista de quién eligió cada respuesta.
+        - q: ¿Puedo dar permisos limitados a los operadores?
+          a: Sí. Elija un rol al añadir un operador. También hay un rol de solo lectura.
+        - q: ¿Qué necesito para instalarlo?
+          a: Un servidor que pueda ejecutar Ruby on Rails. Consulte el paso de instalación del manual y el README en GitHub.
+        - q: ¿Puedo modificar el software?
+          a: Sí. Tiene licencia MIT, así que puede modificarlo y usarlo libremente, incluso con fines comerciales.
+  manual:
+    title: Manual
+    lead: Desde responder una encuesta hasta añadir preguntas e instalar el software.
+    toc: Contenido
+    steps:
+      signup:
+        title: Registrarse
+        lead: Necesita una cuenta para responder una encuesta.
+        items:
+        - title: Introducir sus datos
+          text: En 'Registrarse', introduzca su correo, nombre y contraseña. La fecha de nacimiento, el sexo, la educación, la convivencia y la ocupación son opcionales. Con una cuenta social puede empezar directamente sin este paso.
+        - title: Iniciar sesión
+          text: Al terminar, introduzca su correo y contraseña en 'Iniciar sesión'.
+      answer:
+        title: Responder una encuesta
+        lead: Al iniciar sesión verá las encuestas disponibles.
+        items:
+        - title: Elegir encuesta y categoría
+          text: Pulse el título de una encuesta para ver sus categorías y cuántas preguntas ha respondido, y luego pulse una categoría.
+        - title: Elegir una respuesta
+          text: Pulse 'Responder' y elija. Si aparecen subpreguntas o un campo de texto, complételos también.
+        - title: Ir a la siguiente pregunta
+          text: Pulse 'Siguiente pregunta' para guardar y pasar a una pregunta que aún no haya respondido.
+      review:
+        title: Revisar y cambiar respuestas
+        lead: Cada pregunta se guarda por separado, así que puede volver cuando quiera.
+        items:
+        - title: Revisar
+          text: Abra una categoría para ver las preguntas respondidas y las restantes.
+        - title: Cambiar
+          text: Pulse 'Modificar' en una pregunta respondida, elija de nuevo y pulse 'Modificar' para guardar.
+      admin:
+        title: Abrir el panel de administración
+        lead: Solo pueden entrar los usuarios registrados como operadores.
+        items:
+        - title: Dirección
+          text: Añada /admin a la dirección del sitio. Se usa la misma cuenta que para responder encuestas.
+        - title: Menús
+          text: Elija Usuarios, Encuestas o Respuestas de usuarios a la izquierda y después un menú detallado en las pestañas superiores.
+      questions:
+        title: Añadir preguntas y respuestas
+        lead: En el menú 'Encuestas' del panel, añada categorías, preguntas y respuestas en ese orden.
+        items:
+        - title: Categoría de preguntas
+          text: En 'Categorías de preguntas', pulse 'Nuevo', elija la encuesta e introduzca el título.
+        - title: Pregunta
+          text: En 'Preguntas', elija una categoría e introduzca la pregunta. Active 'Respuesta múltiple' para permitir varias opciones.
+        - title: Respuestas
+          text: En 'Respuestas', elija la pregunta y añada sus opciones una a una.
+      followups:
+        title: Crear subpreguntas
+        lead: Aparecen solo cuando se elige una respuesta determinada.
+        items:
+        - title: Subpregunta
+          text: En 'Subpreguntas', elija la respuesta a la que sigue e introduzca la pregunta.
+        - title: Subrespuestas
+          text: En 'Subrespuestas', añada las opciones de la subpregunta.
+      results:
+        title: Consultar las respuestas
+        lead: Vea las respuestas enviadas en el panel de administración.
+        items:
+        - title: Todas las respuestas
+          text: El menú 'Respuestas de usuarios' muestra cada usuario, pregunta y respuesta elegida.
+        - title: Respuestas por usuario
+          text: En 'Usuarios', pulse un nombre para ver el perfil del usuario junto con sus respuestas.
+      operators:
+        title: Definir permisos de operadores
+        lead: Añada a las personas con las que trabaja en 'Usuarios > Operadores' del panel.
+        items:
+        - title: Añadir un operador
+          text: Pulse 'Nuevo', introduzca el correo de un usuario ya registrado y elija un rol.
+        - title: Quitar permisos
+          text: Al eliminar un operador de la lista solo se quita el permiso. La cuenta de usuario se conserva.
+      install:
+        title: Instalar en su propio servidor
+        lead: Si tiene experiencia en desarrollo, puede gestionarlo usted mismo. Necesita Ruby 3.2 o posterior, Node.js con Yarn, SQLite e ImageMagick.
+        items:
+        - title: Instalar y ejecutar
+          text: Ejecute los comandos siguientes y abra http://localhost:3000. Incluye una encuesta de ejemplo.
+        - title: Antes de publicar
+          text: Elimine las cuentas de ejemplo o cambie sus contraseñas y desactive DEMO.
+  seo:
+    # DEMO 가 아닐 때: 설문에 참여할 사람을 위한 문구. 제목 뒤에는 service_name 이 붙는다
+    site:
+      home:
+        title: Participe en encuestas en línea
+        description: Participe en las encuestas abiertas. Cada respuesta se guarda al momento y puede continuar o cambiarla cuando quiera.
+      login:
+        title: Iniciar sesión
+        description: Inicie sesión para responder una encuesta o continuar donde la dejó.
+      signup:
+        title: Registro
+        description: Regístrese con su correo o una cuenta social y participe en encuestas en línea.
+    # DEMO=true 일 때: 이 프로그램을 소개하는 문구
+    demo:
+      home:
+        title: Software de encuestas gratuito - Pruebe la demostración
+        description: Software de encuestas gratuito y de código abierto para su propio servidor, con subpreguntas condicionales, respuestas con imagen y panel de administración. Pruébelo sin registrarse.
+      login:
+        title: Acceso de demostración - Software de encuestas gratuito
+        description: Inicie sesión con una cuenta de demostración y pruebe el software de encuestas gratuito, incluidos la encuesta y el panel de administración.
+      signup:
+        title: Registro - Software de encuestas gratuito
+        description: Cree una cuenta y responda una encuesta. Cada respuesta se guarda al momento y se puede cambiar después.
+      faq:
+        title: Preguntas frecuentes - Software de encuestas gratuito
+        description: Respuestas sobre el uso gratuito, cómo responder encuestas, cambiar respuestas, añadir preguntas e instalar este software de encuestas de código abierto.
+      manual:
+        title: Manual - Software de encuestas gratuito
+        description: Cómo registrarse, responder una encuesta, añadir preguntas y subpreguntas, consultar respuestas, asignar roles e instalar este software de encuestas de código abierto.

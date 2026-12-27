@@ -1,0 +1,37 @@
+ja:
+  pages:
+    close: "閉じる"
+    select_all: "すべて選択"
+    signup_complete: "ログインしてアンケートにご参加ください。"
+    exclusive:
+      "true": "はい"
+      "false": "いいえ"
+    survey:
+      list: "アンケート一覧"
+      progress: "これまでの回答状況"
+      complete: "お疲れさまでした"
+      all_answered: "ありがとうございます。全%{total}問に回答しました"
+      answered_html: "全%{total}問中%{answered}問に回答しました"
+    admin_user:
+      answers: "質問と回答の状況"
+    export:
+      id: "参加者管理番号"
+      basic: "参加者の基本情報"
+      background: "参加者の背景"
+      age: "年齢"
+      none: "なし"
+  label_only: "単独選択"
+  no_exists_privilege: "権限なし"
+  label_sample_id: "管理番号"
+  activerecord:
+    attributes:
+      answer:
+        only: "単独選択"
+    errors:
+      models:
+        users_question:
+          attributes:
+            base:
+              no_answer: "回答を1つ以上選択してください。"
+            user_id:
+              already_answered: "はすでにこの質問に回答しています。"

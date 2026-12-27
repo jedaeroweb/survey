@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
   before_action :set_locale
 
   def get_next_question_id
-    if current_user.sex
+    unless current_user.sex == false # 여성 전용 문항은 여성에게만 (성별을 입력하지 않았으면 제외)
       @question_category_female=QuestionCategory.where(:female_only=>true)
       not_answerd_questions=Question.where.not(:question_category_id=>@question_category_female.ids).where("questions.id NOT IN (?)", UsersQuestion.select(:question_id).where(:user_id=>current_user.id).map(&:question_id).uniq).order('questions.id asc')
     else
@@ -20,7 +20,7 @@ class ApplicationController < ActionController::Base
   end
 
   def total_var
-    if current_user.sex
+    unless current_user.sex == false # 여성 전용 문항은 여성에게만 (성별을 입력하지 않았으면 제외)
       @question_category_female=QuestionCategory.where(:female_only=>true)
       @total_question=Question.where(:enable=>true).where.not(:question_category_id=>@question_category_female.ids).count
     else

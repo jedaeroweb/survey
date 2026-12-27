@@ -1,0 +1,37 @@
+es:
+  pages:
+    close: "Cerrar"
+    select_all: "Seleccionar todo"
+    signup_complete: "Inicie sesión para responder una encuesta."
+    exclusive:
+      "true": "Sí"
+      "false": "No"
+    survey:
+      list: "Encuestas"
+      progress: "Su progreso hasta ahora"
+      complete: "Gracias por su tiempo"
+      all_answered: "Gracias. Ha respondido las %{total} preguntas"
+      answered_html: "Ha respondido %{answered} de %{total} preguntas"
+    admin_user:
+      answers: "Preguntas y respuestas"
+    export:
+      id: "ID del participante"
+      basic: "Información básica"
+      background: "Perfil del participante"
+      age: "Edad"
+      none: "Ninguna"
+  label_only: "Respuesta exclusiva"
+  no_exists_privilege: "Sin rol"
+  label_sample_id: "ID del participante"
+  activerecord:
+    attributes:
+      answer:
+        only: "Respuesta exclusiva"
+    errors:
+      models:
+        users_question:
+          attributes:
+            base:
+              no_answer: "Seleccione al menos una respuesta."
+            user_id:
+              already_answered: "ya ha respondido a esta pregunta."

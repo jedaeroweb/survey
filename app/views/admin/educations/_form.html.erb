@@ -1,17 +1,5 @@
 <%= form_for [:admin,@education] do |f| %>
-<% if @education.errors.any? %>
-<div id="error_explanation" class="alert alert-danger">
-	<button type="button" class="btn-close close" data-bs-dismiss="alert" aria-label="Close"></button>
-	<h2><%= pluralize(@education.errors.count, "error") %> prohibited this request from being saved:</h2>
-	<ul>
-		<% @education.errors.full_messages.each do |msg| %>
-		<li>
-			<%= msg %>
-		</li>
-		<% end %>
-	</ul>
-</div>
-<% end %>
+<%= render 'admin/shared/error_messages', record: @education %>
 <div class="card">
 <div class="card-body">
 <div class="form-group">

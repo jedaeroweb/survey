@@ -2,12 +2,12 @@
 <html lang="<%= I18n.locale %>">
 <head>
   <meta charset="utf-8">
-  <title><%=t(:service_name)%></title>
-  <meta name="description" content="<%=t(:service_name)%>">
+  <%= seo_meta_tags %>
+  <%= yield :head %>
   <meta name="author" content="Sleeping-Lion">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <%= stylesheet_link_tag "front", "data-turbo-track": "reload" %>
-  <link rel="icon" href="/favicon.ico">
+  <%= render 'layouts/favicon' %>
   <% if adsense? %>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<%= AdsenseHelper::ADSENSE_CLIENT %>" crossorigin="anonymous"></script>
   <% end %>
@@ -20,9 +20,9 @@
 	<div id="mom" class="<% if @total_question.present? && @total_answered.present?  %>show_count<% end %>">
 		<% if @total_question.present? && @total_answered.present?  %>
 		<% if @total_question==@total_answered %>
-		<h3 id="question_count">감사합니다 모든 문항(<%=@total_question %>)에 답변하셨습니다</h3>
+		<h3 id="question_count"><%= t('pages.survey.all_answered', total: @total_question) %></h3>
 		<% else %>
-		<h3 id="question_count">총 <%=@total_question %>개의 문항 중 <b class="red"><%=@total_answered %></b>개의 문항에 답변하셨습니다</h3>
+		<h3 id="question_count"><%= t('pages.survey.answered_html', total: @total_question, answered: tag.b(@total_answered, class: 'red')) %></h3>
 		<% end %>
 		<% end %>
 		<main id="main" class="container">

@@ -1,32 +1,49 @@
-<section>
-  <h2>투표들</h2>
-  <% @surveys.each do |survey| %>
-  <article>
-    <article class="users media shadow-sm rounded p-3">
-      <div class="media-left">
-        <% if survey.survey_pictures_count.zero? %>
-          <div class="media-object mr-3">
-            <span class="material-icons">person</span>
-          </div>
-        <% else %>
-          <%= link_to image_tag(survey.survey_picture.photo.small_thumb.url, :alt => survey.title), survey.survey_picture.photo.large_thumb.url, :class => 'simple_image media-object mr-3', :title => survey.title, :itemprop => "image" %>
-        <% end %>
-      </div>
-      <div class="media-body">
-        <h3 itemprop="name" class="media-heading"><%= link_to survey.title, survey_path(survey) %></h3>
-        <% if survey.survey_contents_count %>
-          <p>
-            <%=survey.survey_content.content %>
-          </p>
-          <% end %>
-        <div class="vote">
-          <% liked = user_signed_in? && current_user.voted_up_on?(survey) %>
-          <%= button_to like_survey_path(survey), method: :put, 'aria-label': t(:like), 'aria-pressed': liked,
-                        class: "btn btn-sm d-inline-flex align-items-center gap-1 #{liked ? 'btn-primary already-vote' : 'btn-outline-primary'}" do %>
-            <span class="material-icons" aria-hidden="true">thumb_up</span><span class="text"><%= survey.cached_votes_up %></span>
-          <% end %>
-        </div>
-      </div>
+<% content_for :head, software_json_ld %>
+<section class="intro-hero">
+  <strong class="intro-hero__badge"><%= t('intro.badge') %></strong>
+  <h1><%= t('intro.title') %></h1>
+  <p><%= t('intro.lead') %></p>
+  <div class="intro-actions">
+    <%= render 'support/try' %>
+    <%= link_to t('intro.source'), SeoHelper::SOURCE_URL, class: 'btn btn-secondary btn-lg', target: '_blank', rel: 'noopener' %>
+  </div>
+  <p class="intro-hero__note"><%= t('intro.note') %></p>
+  <%= render 'home/screen', name: 'survey', alt: t('intro.survey_image') %>
+</section>
+
+<section class="intro-section">
+  <h2><%= t('intro.features_title') %></h2>
+  <div class="intro-features">
+    <% HomeController::FEATURES.each do |name, icon| %>
+      <article class="support-panel">
+        <h3><i class="material-icons" aria-hidden="true"><%= icon %></i><%= t("intro.features.#{name}.title") %></h3>
+        <p><%= t("intro.features.#{name}.body") %></p>
+      </article>
+    <% end %>
+  </div>
+</section>
+
+<section class="intro-section intro-admin">
+  <div>
+    <h2><%= t('intro.admin_title') %></h2>
+    <p><%= t('intro.admin_body') %></p>
+    <%= link_to t('intro.admin_try'), new_user_session_path(demo: 'admin'), class: 'btn btn-primary', rel: 'nofollow' %>
+  </div>
+  <%= render 'home/screen', name: 'admin', alt: t('intro.admin_image') %>
+</section>
+
+<section class="intro-section">
+  <h2><%= t('intro.start_title') %></h2>
+  <div class="intro-features intro-features--two">
+    <article class="support-panel">
+      <h3><i class="material-icons" aria-hidden="true">person_add</i><%= t('intro.signup_title') %></h3>
+      <p><%= t('intro.signup_body') %></p>
+      <%= link_to t('auth.registrations.sign_up'), new_user_registration_path %>
     </article>
-  <% end %>
+    <article class="support-panel">
+      <h3><i class="material-icons" aria-hidden="true">dns</i><%= t('intro.install_title') %></h3>
+      <p><%= t('intro.install_body') %></p>
+      <%= link_to t('intro.install_link'), manual_path(anchor: 'step-install') %>
+    </article>
+  </div>
 </section>

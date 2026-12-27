@@ -3,11 +3,10 @@ class Users::RegistrationsController < ApplicationController
 
   before_action :redirect_if_authenticated, only: [:new, :create]
   before_action :require_authentication, only: [:edit, :update, :destroy]
+  before_action :protect_demo_user, only: [:edit, :update, :destroy]
 
   def new
-    # 소셜 로그인에서 넘어온 경우가 아니면 남아 있던 연결 정보를 버린다.
-    session.delete(:pending_oauth) unless params[:oauth]
-    @user = User.new(session[:pending_oauth]&.slice('name', 'email'))
+    @user = User.new
   end
 
   def create
@@ -15,12 +14,7 @@ class Users::RegistrationsController < ApplicationController
 
     respond_to do |format|
       if @user.save
-        oauth = session.delete(:pending_oauth)
-        if oauth
-          UserAuthentication.link!(@user, oauth['provider'], oauth['uid'])
-          start_new_session_for @user
-        end
-        format.html { redirect_to oauth ? after_authentication_url : users_complete_path, notice: t('auth.registrations.signed_up') }
+        format.html { redirect_to users_complete_path, notice: t('auth.registrations.signed_up') }
         format.json { render json: @user, status: :created }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -52,8 +46,13 @@ class Users::RegistrationsController < ApplicationController
 
   private
 
+  # 여러 사람이 함께 쓰는 체험 계정은 수정하거나 탈퇴할 수 없다
+  def protect_demo_user
+    redirect_to root_path, alert: t('demo.protected') if current_user.demo?
+  end
+
   def sign_up_params
     params.require(:user).permit(:name, :email, :password, :password_confirmation, :birthday, :sex,
-                                 :job, :education_id, :live_type_id)
+                                 :job, :education_id, :live_type_id, user_picture_attributes: [:picture])
   end
 end

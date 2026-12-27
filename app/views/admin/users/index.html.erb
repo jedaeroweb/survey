@@ -20,7 +20,7 @@
 		</colgroup>
 		<thead>
 			<tr>
-				<th><% if bulk_delete %><label><input type="checkbox" class="form-check-input" data-bulk-select-target="all" data-action="bulk-select#toggleAll" /> 전체선택</label><% else %><%= t(:label_number) %><% end %></th>
+				<th><% if bulk_delete %><label><input type="checkbox" class="form-check-input" data-bulk-select-target="all" data-action="bulk-select#toggleAll" /> <%= t('pages.select_all') %></label><% else %><%= t(:label_number) %><% end %></th>
 				<th><%= t(:label_name)%></th>
 				<th><%= t(:label_flag)%></th>
 				<th><%= t(:label_birthday) %></th>
@@ -104,7 +104,7 @@
 		<% if bulk_delete %>
 		<tfoot>
 			<tr>
-				<td><label><input type="checkbox" class="form-check-input" data-bulk-select-target="all" data-action="bulk-select#toggleAll" /> 전체선택</label></td>
+				<td><label><input type="checkbox" class="form-check-input" data-bulk-select-target="all" data-action="bulk-select#toggleAll" /> <%= t('pages.select_all') %></label></td>
 				<td colspan="9"></td>
 				<td>
 					<%=form_tag destroy_multiple_admin_users_path,:method=>'delete',:id=>'multi_delete_form',:data=>{:turbo_confirm=>t(:delete_cascade_confirm)} do %>

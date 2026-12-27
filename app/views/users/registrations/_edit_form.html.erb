@@ -18,8 +18,7 @@
 
             <div class="flex-grow-1 text-center text-sm-start w-100">
               <h2 class="h4 fw-bold mb-1"><%= @user.name %></h2>
-              <p class="text-body-secondary mb-1"><%= @user.email %></p>
-              <p class="text-body-secondary small mb-3"><%= t(:label_sex) %> · <%= sexToString(@user.sex) %></p>
+              <p class="text-body-secondary mb-3"><%= @user.email_in_database %></p>
 
               <%= f.fields_for :user_picture, picture do |pp| %>
                 <%= pp.label :picture, UserPicture.human_attribute_name(:picture), class: 'form-label fw-semibold' %>
@@ -41,9 +40,26 @@
 
       <div class="card shadow-sm mb-4">
         <div class="card-header bg-transparent py-3">
-          <h3 class="h6 fw-bold mb-0"><%= t(:change_password) %></h3>
+          <h3 class="h6 fw-bold mb-0"><%= t('auth.registrations.respondent_info') %></h3>
         </div>
         <div class="card-body p-4">
+          <%= render 'users/shared/respondent_fields', f: f, user: @user %>
+        </div>
+      </div>
+
+      <%# 비밀번호 없이 SNS 로만 로그인하는 회원은 이메일과 비밀번호를 정해 이메일 로그인도 쓸 수 있다 %>
+      <% sns_only = @user.password_digest_in_database.blank? %>
+      <div class="card shadow-sm mb-4">
+        <div class="card-header bg-transparent py-3">
+          <h3 class="h6 fw-bold mb-0"><%= t(sns_only ? 'auth.registrations.add_email_login' : :change_password) %></h3>
+        </div>
+        <div class="card-body p-4">
+          <% if sns_only %>
+            <div class="mb-3">
+              <%= f.label :email, t(:label_email), class: 'form-label' %>
+              <%= f.email_field :email, maxlength: 60, autocomplete: 'username', class: 'form-control' %>
+            </div>
+          <% end %>
           <div class="row g-3">
             <div class="col-md-6">
               <%= f.label :password, class: 'form-label' %>
@@ -54,17 +70,19 @@
               <%= f.password_field :password_confirmation, class: 'form-control', autocomplete: 'new-password', maxlength: 72 %>
             </div>
           </div>
-          <div class="form-text"><%= t(:password_change_help) %></div>
+          <div class="form-text"><%= t(sns_only ? 'auth.registrations.password_help' : :password_change_help) %></div>
         </div>
       </div>
 
-      <div class="card shadow-sm mb-4 border-primary-subtle">
-        <div class="card-body p-4">
-          <%= f.label :current_password, t(:label_current_password), class: 'form-label fw-semibold' %>
-          <%= f.password_field :current_password, class: 'form-control', required: true, autocomplete: 'current-password' %>
-          <div class="form-text"><%= t(:current_password_help) %></div>
+      <% unless sns_only %>
+        <div class="card shadow-sm mb-4 border-primary-subtle">
+          <div class="card-body p-4">
+            <%= f.label :current_password, t(:label_current_password), class: 'form-label fw-semibold' %>
+            <%= f.password_field :current_password, class: 'form-control', required: true, autocomplete: 'current-password' %>
+            <div class="form-text"><%= t(:current_password_help) %></div>
+          </div>
         </div>
-      </div>
+      <% end %>
 
       <div class="d-grid">
         <%= f.submit t(:save), class: 'btn btn-lg btn-primary' %>

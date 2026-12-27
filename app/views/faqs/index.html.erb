@@ -1,0 +1,17 @@
+<% content_for :head, faq_json_ld(@categories.flat_map { |category| category[:items] }) %>
+<div class="support-header">
+  <h1><%= t('faq.title') %></h1>
+  <p><%= t('faq.lead') %></p>
+</div>
+<% @categories.each do |category| %>
+  <section class="faq-list">
+    <h2><%= category[:name] %></h2>
+    <% category[:items].each do |faq| %>
+      <details>
+        <summary><%= faq[:q] %><i class="material-icons" aria-hidden="true">add</i></summary>
+        <p><%= faq[:a] %></p>
+      </details>
+    <% end %>
+  </section>
+<% end %>
+<%= render 'support/help' %>

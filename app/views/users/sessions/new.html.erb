@@ -1,30 +1,49 @@
-<%
-	question_category_female=QuestionCategory.where(:female_only=>true)
-	male_total_question=Question.where(:enable=>true).where.not(:question_category_id=>question_category_female.ids).count
-	female_total_question=Question.where(:enable=>true).count
-%>
-<%= form_for(@user, :as => :user, :url => user_session_path,:html => {:class=>"form-horizontal",:id=>"sl_login_form",:role=>"form"} ) do |f| %>
-	<div class="card mb-3">
-		<div class="card-body p-5">
-		<div class="form-group">
-		<%= f.label :email,{class:'col-lg-4 form-label'} %>
-		<div class="col-12 col-lg-8">
-			<%= f.text_field :email, :autofocus => true, :class=>"form-control form-control-lg",:required=>"required", :placeholder=>t(:label_email) %>
-		</div>
-	</div>
-	<div class="form-group">
-		<%= f.label :password,{class:'col-12 col-lg-4 form-label'} %>
-		<div class="col-12 col-lg-8">
-			<%= f.password_field :password,:class=>"form-control form-control-lg",:required=>"required", :placeholder=>t(:login_p_password) %>
-		</div>
-	</div>
+<%# 데모이면 체험 계정을 채워 둔다. ?demo=admin 이면 관리자 계정을 채우고 로그인 뒤 관리자 화면을 연다 %>
+<% demo_type = demo? && params[:demo] == 'admin' ? :admin : :user %>
+<%# SNS 로그인이 먼저 나오고, SNS 계정이 없는 사람만 버튼을 눌러 이메일로 로그인한다.
+    로그인에 실패했거나 관리자 체험이거나 쓸 수 있는 SNS 가 없으면 이메일 폼을 바로 보여준다 %>
+<% sns_first = login_oauth_providers.any? && action_name == 'new' && demo_type == :user %>
+<div class="row">
+  <section class="col-12 col-lg-8 login-box" data-controller="reveal">
+    <% if sns_first %>
+      <div data-reveal-target="hide">
+        <%= render 'users/shared/sns' %>
+        <div class="login-box__email">
+          <button id="no-sns-id" type="button" class="btn btn-primary" data-action="reveal#show"><%= t('auth.oauth.no_account') %></button>
+        </div>
+      </div>
+    <% end %>
+    <%= tag.div id: 'no-sns-login', style: ('display:none' if sns_first), data: { reveal_target: 'content' } do %>
+      <h2 class="login-box__title"><%= t(:service_name) %> <%= t('auth.sessions.sign_in') %></h2>
 
-		</div>
-	</div>
-	<div class="d-grid gap-2 mb-3">
-		<button type="submit" class="btn btn-primary btn-lg"><%= t(:login) %></button>
-		<%= link_to t('auth.registrations.sign_up'), new_user_registration_path, class: 'btn btn-outline-primary' %>
-		<%= link_to t('auth.passwords.forgot'), new_user_password_path, class: 'btn btn-link' %>
-	</div>
-<% end %>
-<%= render 'users/shared/oauth_buttons', link: false, exclude: [] %>
+      <%= form_with model: @user, scope: :user, url: user_session_path, method: :post, id: 'sl_login_form' do |f| %>
+        <%= hidden_field_tag :demo, 'admin', id: nil if demo_type == :admin %>
+        <div class="card mb-3">
+          <div class="card-body p-4">
+            <div class="row mb-3">
+              <%= f.label :email, t(:label_email), class: 'col-sm-3 col-form-label text-sm-end' %>
+              <div class="col-sm-9">
+                <%= f.email_field :email, value: @user.email.presence || demo_account(demo_type, :login), required: true, autofocus: !sns_first,
+                                  autocomplete: 'username', placeholder: t(:login_p_email), class: 'form-control form-control-lg' %>
+              </div>
+            </div>
+            <div class="row">
+              <%= f.label :password, t(:label_password), class: 'col-sm-3 col-form-label text-sm-end' %>
+              <div class="col-sm-9">
+                <%= f.password_field :password, value: demo_account(demo_type, :password), required: true,
+                                     autocomplete: 'current-password', placeholder: t(:login_p_password), class: 'form-control form-control-lg' %>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d-grid mb-3">
+          <button type="submit" class="btn btn-primary btn-lg"><%= t('auth.sessions.sign_in') %></button>
+        </div>
+      <% end %>
+      <div class="login-box__links">
+        <%= link_to t('auth.registrations.sign_up'), new_user_registration_path %>
+        <%= link_to t('auth.passwords.forgot'), new_user_password_path %>
+      </div>
+    <% end %>
+  </section>
+</div>

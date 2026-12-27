@@ -1,0 +1,13 @@
+<div id="sns-login">
+  <h4 class="text-center mb-3"><%= t('auth.oauth.title') %></h4>
+  <div class="card">
+    <div class="card-body sns-buttons p-4">
+      <% login_oauth_providers.each do |provider| %>
+        <% label = t('auth.oauth.sign_in', provider: t("auth.oauth.providers.#{provider}")) %>
+        <%= button_to label, user_omniauth_authorize_path(provider, locale: nil), class: "sns-button sns-button--#{provider}", title: label,
+                      form: { data: { turbo: false } } %>
+      <% end %>
+    </div>
+  </div>
+  <p class="sns-consent"><%= t('auth.oauth.consent') %></p>
+</div>

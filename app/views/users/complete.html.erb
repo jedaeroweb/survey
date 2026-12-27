@@ -1,7 +1,7 @@
 <section id="sl_board_user_complete">
 	<article>
-		<h3>회원가입 되셨습니다.</h3>
-		<p>회원 가입이 되셨습니다.  로그인 후 사용하세요</p>
+		<h3><%= t('auth.registrations.signed_up') %></h3>
+		<p><%= t('pages.signup_complete') %></p>
 		<%= link_to t('auth.sessions.sign_in'), new_user_session_path, class: 'btn btn-primary' %>
 	</article>
 </section>

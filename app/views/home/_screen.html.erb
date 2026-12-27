@@ -1,0 +1,4 @@
+<%# 테마(data-bs-theme)에 맞는 스크린샷 한 장만 보인다 (_support.scss 의 img-light, img-dark). locals: name, alt %>
+<% %w[light dark].each do |theme| %>
+  <%= image_tag "/images/screen_#{name}_#{theme}.webp", alt: alt, class: "intro-screen img-#{theme}", width: 1200, height: 676, loading: 'lazy' %>
+<% end %>

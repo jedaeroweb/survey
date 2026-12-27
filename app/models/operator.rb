@@ -24,6 +24,8 @@ class Operator < Admin
     end
 
     def user_must_be_assignable
+        # 체험 회원이 관리자가 되면 '가입 없이 체험하기'를 쓸 수 없다.
+        return errors.add(:email, :invalid) if user_admin&.user&.demo?
         return if user_admin
 
         errors.add(:email, User.exists?(email: email.to_s) ? :already_operator : :user_not_found)

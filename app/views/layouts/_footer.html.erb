@@ -13,15 +13,10 @@
     </div>
 
     <%# 오른쪽: 서비스 정보 %>
-    <div class="site-footer-info">
-      <address>
-        <%= link_to t(:service_name), root_path, class: 'site-footer-brand' %>
-        <span class="sep" aria-hidden="true">|</span>
-        <span><%= link_to t(:jedearoweb), 'https://www.jedaeroweb.co.kr', target: '_blank', rel: 'noopener' %></span>
-        <br>
-        <small><%= t('footer.copyright') %></small>
-      </address>
-    </div>
+    <address>
+      <%= link_to t(:jedearoweb), 'https://www.jedaeroweb.co.kr', target: '_blank', rel: 'noopener' %><br class="d-block d-md-none">
+      &nbsp;&nbsp; CopyLeft. 2020, jedaeroweb. All wrongs reserved.
+    </address>
 
   </div>
 </footer>

@@ -1,0 +1,37 @@
+<div class="support-header">
+  <h1><%= t('manual.title') %></h1>
+  <p><%= t('manual.lead') %></p>
+</div>
+<div class="manual-layout">
+  <nav class="support-panel manual-toc" aria-label="<%= t('manual.toc') %>">
+    <strong><%= t('manual.toc') %></strong>
+    <ol>
+      <% ManualsController::STEPS.each_key do |step| %>
+        <li><a href="#step-<%= step %>"><%= t("manual.steps.#{step}.title") %></a></li>
+      <% end %>
+    </ol>
+  </nav>
+  <div>
+    <% ManualsController::STEPS.each do |step, icon| %>
+      <section id="step-<%= step %>" class="support-panel manual-section">
+        <h2><i class="material-icons" aria-hidden="true"><%= icon %></i><%= t("manual.steps.#{step}.title") %></h2>
+        <p><%= t("manual.steps.#{step}.lead") %></p>
+        <ol>
+          <% t("manual.steps.#{step}.items").each do |item| %>
+            <li><strong><%= item[:title] %></strong><span><%= item[:text] %></span></li>
+          <% end %>
+        </ol>
+        <% if step == :install %>
+          <pre><code>git clone <%= SeoHelper::SOURCE_URL %>.git
+cd survey
+bundle config set --local without production
+bundle install
+yarn install
+bin/rails db:prepare
+bin/dev</code></pre>
+        <% end %>
+      </section>
+    <% end %>
+  </div>
+</div>
+<%= render 'support/help' %>

@@ -1,0 +1,7 @@
+<%# 체험 버튼. 체험 회원이 없으면 계정이 채워진 로그인 화면을 연다 %>
+<% css = 'btn btn-primary btn-lg' %>
+<% if User.demo %>
+  <%= button_to t('intro.try'), demo_session_path, class: css, data: { turbo: false } %>
+<% else %>
+  <%= link_to t('intro.try'), new_user_session_path, class: css %>
+<% end %>

@@ -1,6 +1,6 @@
 # survey 고유 문구 + Rails 기본 번역(company 프로젝트에서 가져옴)
 es:
-  service_name: SL Encuestas
+  service_name: "JW Encuestas"
   meta_description: ''
   meta_description_intro: ''
   meta_description_supports: ''

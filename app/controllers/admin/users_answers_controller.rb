@@ -1,9 +1,7 @@
 class Admin::UsersAnswersController < Admin::AdminController
     before_action :set_users_answer, only: [:show, :edit, :update, :destroy]
 
-    def initialize(*params)
-        super(*params)
-
+    def set_titles
         @category = t(:menu_users_answer)
         @sub_menu = t(:submenu_users_answer)
         @controller_name = t('activerecord.models.users_answer')

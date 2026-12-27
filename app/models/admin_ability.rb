@@ -22,9 +22,17 @@ class AdminAbility
             can :read, :all
             cannot :read, Operator
         end
+
+        protect_demo_accounts
     end
 
     private
+
+    # 비밀번호가 공개된 체험 계정은 최고관리자도 바꾸거나 지울 수 없다 (DEMO=true).
+    def protect_demo_accounts
+        cannot([:update, :destroy], User) { |user| user.demo? }
+        cannot([:update, :destroy], Operator) { |operator| operator.user&.demo? }
+    end
 
     # 관리자 계정의 비밀번호를 바꿔 더 높은 권한을 얻는 것을 막는다.
     def protect_admin_accounts

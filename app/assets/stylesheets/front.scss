@@ -16,6 +16,9 @@
 @use "bootstrap/scss/bootstrap" as *;
 @use "footer_controls";
 @use "user_edit";
+@use "support";
+@use "auth";
+@use "header";
 
 @font-face {
   font-family: 'Nanum Gothic';
@@ -78,24 +81,17 @@ mark, rp, rt, ruby, summary, time {display:inline;}
 
 /* layout */
 /* footer */
-.site-footer {flex-shrink:0;width:100%;margin:0;font-size:14px;color:var(--bs-secondary-color);background-color:var(--bs-secondary-bg);border-top:1px solid var(--bs-border-color)}
-.site-footer-inner {display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.25rem;padding-bottom:1.25rem}
+// 크기와 모양은 cafe 와 같다. 바탕은 본문과 구분하지 않는다
+.site-footer {flex-shrink:0;padding:1.25rem 0;border-top:1px solid rgba(60, 40, 20, .12);color:var(--bs-secondary-color);font-size:.875rem}
+[data-bs-theme="dark"] .site-footer {border-top-color:rgba(255, 255, 255, .09)}
+.site-footer-inner {display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.75rem;text-align:center}
 .site-footer-controls {display:flex;align-items:center;gap:.75rem}
-.site-footer-info {text-align:center;line-height:1.7}
-.site-footer address {margin:0}
-.site-footer address a {color:var(--bs-link-color);text-decoration:none}
+.site-footer address {margin:0;line-height:1.8}
+.site-footer address a {color:#1d4ed8;text-decoration:none}
 .site-footer address a:hover {text-decoration:underline}
-.site-footer address .sep {margin:0 .5rem;opacity:.5}
-.site-footer-brand {font-weight:bold}
-.site-footer address small {font-size:13px}
-@media (min-width: 768px) {
-  .site-footer-inner {flex-direction:row;min-height:7rem}
-  .site-footer-info {text-align:right}
-}
-@media (max-width: 767px) {
-  .site-footer address .sep {display:none}
-  .site-footer address > span, .site-footer address small {display:block}
-  .site-footer address br {display:none}
+[data-bs-theme="dark"] .site-footer address a {color:#6ea8fe}
+@media (min-width: 992px) {
+  .site-footer-inner {flex-direction:row;text-align:right}
 }
 #mom {flex:1 0 auto;width:100%;padding:0}
 .sub_main {display:flow-root;position:relative;padding:30px 0}
@@ -105,11 +101,11 @@ mark, rp, rt, ruby, summary, time {display:inline;}
 .alert-success {clear:both}
 /* 머리말 아래 광고. 광고가 늦게 떠도 화면이 밀리지 않게 높이를 정해 둔다 */
 #sl_ad {margin-top:1.5rem;min-height:100px}
-.adsbygoogle {width:100%;height:100px}
-.ad-placeholder {display:grid;place-items:center;height:100px;border:2px dashed var(--bs-border-color);border-radius:.6rem;background-color:$secondary-bg;color:var(--bs-secondary-color)}
+/* 다크 모드(color-scheme: dark)에서는 브라우저가 밝은 광고 iframe 뒤에 흰 바탕을 깔기 때문에 광고만 light 로 둔다 */
+.adsbygoogle {width:100%;height:100px;color-scheme:light}
+.ad-placeholder {display:grid;place-items:center;height:100px;border:2px dashed var(--bs-border-color);border-radius:.6rem;background-color:var(--support-surface);color:var(--bs-secondary-color)}
 #sl_tag_cloud .box_content {padding:0}
 #tags {float:left;width:100%}
-#mobile_menu {cursor:pointer;display:none;z-index:999}
 .css1 { font-size: 15px; color:orange}
 .css2 { font-size: 20px; color:#333}
 .css3 { font-size: 30px; color:blue; }
@@ -127,33 +123,12 @@ mark, rp, rt, ruby, summary, time {display:inline;}
 .page-header {border-bottom:1px solid #999}
 
 /* header */
-header {position:relative;flex-shrink:0}
-header h1 a,header h1 a:visited  {color:$default-color}
-header nav { position: relative; z-index: 999; margin:0; padding:0}
-header nav ul { float: right; margin: 1.5em 0 0 0; padding: 0}
-header nav li { float: left; list-style: none; margin: 0 0 0 20px}
-header nav ul.nav-pills > li + li {margin-left:20px}
-header nav a { float: left; color: #fff; font-size:1.3em; text-decoration: none}
-header nav ul li ul {position:absolute;display:none}
-header #top_menu {
-  position: absolute;
-  top: 5px;
-  right: 30px;
-  float: left;
-  list-style: none;
-  z-index: 9;
-}
-
-header #top_menu ul {list-style: none}
-header #top_menu li {float:left;margin:0 15px 0 0;padding:0}
-
 #question h2 {color:#666;background:#ccc;border-radius:10px;font-size:20px;padding:20px}
 .question ul {list-style:none;margin:20px 0 40px;padding:0}
 .question li {margin:20px 0;padding:0}
 label.checked {color:red}
 article.question li {color:#666}
 article.question li b {color:#333}
-#sl_login_form {margin-top:50px}
 
 /* 답변 선택지 */
 #question form.question > h3 {margin:1.5rem 0 0;line-height:1.5}
@@ -185,7 +160,6 @@ article.question li b {color:#333}
 .panel-body ul {padding:0 6%;list-style:none}
 
 /* user edit */
-header #top_menu .user-avatar {width:28px;height:28px;object-fit:cover;margin-right:6px;vertical-align:middle}
 #sl_user_edit .card {border-radius:12px}
 
 /* question category */
@@ -208,30 +182,17 @@ header #top_menu .user-avatar {width:28px;height:28px;object-fit:cover;margin-ri
 
 
 @media all and (max-width: 768px) {
-  #top_menu {display:none}
-  #mobile_menu {display:block;position:absolute;top:5px;right:10px;}
 
-  header {height:30px;border-bottom:0;margin:0}
-  header h1 {padding:0;font-size:20px;text-align:left}
-  header h1 a {display:block;margin:4px 0 0 15px;background:none;text-indent:0;font-weight:bold}
-  header h1 a:hover {text-decoration:none}
-  header h1 a:active {color:red}
-  #main {max-width:none;padding:3%;border-radius:5px;background:#fff;}
+  #main {max-width:none;padding:3% max(3%, 12px);}
   .sub_main {padding-top:10px}
-  .site-footer {margin:3px 0 0}
   #question_count {padding:15px 0;font-size:16px}
 }
 
 @media all and (min-width: 769px) and (max-width: 1024px) {
-  header {height:5rem;border-bottom:1px solid var(--bs-border-color)}
-  header h1 {font-size:24px}
-  header h1 a {display:block;margin:8px 0 0;}
   #question_count {padding:15px 0;font-size:20px}
 }
 
 @media all and (min-width: 1025px) {
-  header {height:6rem;border-bottom:1px solid var(--bs-border-color)}
-  header h1 a {display:block;margin:17px 0 0}
   #question_count {padding:30px 0}
 }
 
@@ -269,9 +230,8 @@ header #top_menu .user-avatar {width:28px;height:28px;object-fit:cover;margin-ri
     color: var(--bs-body-color);
     background-color: var(--bs-body-bg);
   }
-  header h1 a,header h1 a:visited  {color: var(--bs-body-color)}
-  .page-header h1, .page-header h2 {color: var(--bs-body-color)}
-  header,.jumbotron,.media,.card-body,aside article,#faqList dt a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th {background-color:var(--bs-secondary-bg)}
+  .page-header h2 {color: var(--bs-body-color)}
+  .jumbotron,.media,.card-body,aside article,#faqList dt a.title,.modal-body, .modal-footer,.sl_content_header,.thead-default th {background-color:var(--bs-secondary-bg)}
 
   // 본문: 어두운 바탕 + 밝은 글자 (대비 4.5:1 이상)
   a:not(.btn):not(.list-group-item):not(.dropdown-item):not(.site-footer a) {
@@ -327,10 +287,8 @@ header #top_menu .user-avatar {width:28px;height:28px;object-fit:cover;margin-ri
   .red {color: #b80068 !important}
   .btn-outline-secondary {--bs-btn-color: #4b5563; --bs-btn-border-color: #6b7280}
 
-  // header/footer: 같은 중립 회색으로 바탕과 구분
+  // 머리말: 중립 회색으로 바탕과 구분
   body > header {background-color: #e7ebf0; border-bottom-color: #cbd2db}
-  .site-footer {background-color: #e7ebf0; color: #4b5563; border-top-color: #cbd2db}
-  .site-footer address a {color: #1d4ed8}
   .footer-theme-toggle, .footer-lang-toggle {background-color: #f8f9fb; border-color: #d3d9e0; color: #374151}
   .footer-theme-toggle:hover, .footer-lang-toggle:hover {background-color: #eef1f5}
   .theme-icon-moon {color: #374151}

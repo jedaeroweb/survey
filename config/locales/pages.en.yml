@@ -1,0 +1,37 @@
+en:
+  pages:
+    close: "Close"
+    select_all: "Select all"
+    signup_complete: "Log in to take a survey."
+    exclusive:
+      "true": "Yes"
+      "false": "No"
+    survey:
+      list: "Surveys"
+      progress: "Your progress so far"
+      complete: "Thank you for your time"
+      all_answered: "Thank you. You have answered all %{total} questions"
+      answered_html: "You have answered %{answered} of %{total} questions"
+    admin_user:
+      answers: "Questions and answers"
+    export:
+      id: "Participant ID"
+      basic: "Basic information"
+      background: "Background"
+      age: "Age"
+      none: "None"
+  label_only: "Exclusive answer"
+  no_exists_privilege: "No role"
+  label_sample_id: "Participant ID"
+  activerecord:
+    attributes:
+      answer:
+        only: "Exclusive answer"
+    errors:
+      models:
+        users_question:
+          attributes:
+            base:
+              no_answer: "Select at least one answer."
+            user_id:
+              already_answered: "has already answered this question."

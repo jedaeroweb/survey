@@ -115,6 +115,8 @@ module ApplicationHelper
   end
 
   def sexToString(sex,trans=true)
+    return (trans ? t(:no_insert_data) : '') if sex.nil?
+
     if sex
       if trans
         return t(:male)
@@ -163,7 +165,7 @@ module ApplicationHelper
   end
 
   def link_to_home
-    link_to('홈',root_path,:title=>'홈으로')
+    link_to(t('support.menu.home'),root_path)
   end
 
   def actionNameChange(action_name)

@@ -17,11 +17,15 @@ class Users::OmniauthCallbacksController < ApplicationController
       # 이메일만 같다고 자동으로 연결하면 계정을 빼앗길 수 있으므로 직접 로그인한 뒤 연결하게 한다.
       redirect_to new_user_session_path, alert: t('auth.oauth.email_taken')
     else
-      # 생년월일 등 필수 정보가 더 필요하므로 가입 화면에서 마저 입력받는다.
-      session[:pending_oauth] = { 'provider' => auth.provider.to_s, 'uid' => auth.uid.to_s,
-                                  'name' => auth.info.name.to_s.first(60), 'email' => auth.info.email.to_s.first(60) }
-      redirect_to new_user_registration_path(oauth: 1), notice: t('auth.oauth.complete_profile')
+      start_new_session_for User.create_from_oauth!(auth)
+      redirect_to after_authentication_url, notice: t('auth.registrations.signed_up')
     end
+  end
+
+  # 키를 설정하지 않은 서비스
+  def passthru
+    provider = t("auth.oauth.providers.#{params[:provider]}")
+    redirect_to new_user_session_path, alert: t('auth.oauth.not_configured', provider: provider), status: :see_other
   end
 
   def failure

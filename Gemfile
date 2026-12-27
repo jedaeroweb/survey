@@ -105,5 +105,6 @@ group :production do
   gem 'mysql2'
   gem "redis", "~> 5.0" # Redis client for Ruby
   gem "redis-actionpack", "~> 5.3" # Redis session store for ActionPack
-  gem 'dotenv-rails'
 end
+
+gem 'dotenv-rails', groups: [:development, :production]

@@ -1,0 +1,32 @@
+<section>
+  <h2><%= t('pages.survey.list') %></h2>
+  <% @surveys.each do |survey| %>
+  <article>
+    <article class="users media shadow-sm rounded p-3">
+      <div class="media-left">
+        <% if survey.survey_pictures_count.zero? %>
+          <div class="media-object mr-3">
+            <span class="material-icons">person</span>
+          </div>
+        <% else %>
+          <%= link_to image_tag(survey.survey_picture.photo.small_thumb.url, :alt => survey.title), survey.survey_picture.photo.large_thumb.url, :class => 'simple_image media-object mr-3', :title => survey.title, :itemprop => "image" %>
+        <% end %>
+      </div>
+      <div class="media-body">
+        <h3 itemprop="name" class="media-heading"><%= link_to survey.title, survey_path(survey) %></h3>
+        <% if survey.survey_contents_count %>
+          <p>
+            <%=survey.survey_content.content %>
+          </p>
+          <% end %>
+        <div class="vote">
+          <% liked = user_signed_in? && current_user.voted_up_on?(survey) %>
+          <%= button_to like_survey_path(survey), method: :put, 'aria-label': t(:like), 'aria-pressed': liked,
+                        class: "btn btn-sm d-inline-flex align-items-center gap-1 #{liked ? 'btn-primary already-vote' : 'btn-outline-primary'}" do %>
+            <span class="material-icons" aria-hidden="true">thumb_up</span><span class="text"><%= survey.cached_votes_up %></span>
+          <% end %>
+        </div>
+      </div>
+    </article>
+  <% end %>
+</section>

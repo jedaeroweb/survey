@@ -3,9 +3,7 @@ class Admin::UsersController < Admin::AdminController
   include Admin::SearchDate
 
   before_action :set_user, only: [:show, :edit, :update, :destroy]
-  def initialize(*params)
-    super(*params)
-
+  def set_titles
     @category=t(:menu_user)
     @sub_menu=t(:submenu_user)
     @controller_name=t('activerecord.models.user')

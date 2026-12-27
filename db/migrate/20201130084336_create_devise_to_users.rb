@@ -4,12 +4,13 @@ class CreateDeviseToUsers < ActiveRecord::Migration[6.0]
       t.references :branch, null: false
 
       ## Database authenticatable
-      t.string :email, :null => false , :limit=>60
+      # SNS 로 바로 가입한 회원은 이메일, 비밀번호, 응답자 정보가 없을 수 있다
+      t.string :email, :limit=>60
       t.string :name, :null => false, :limit=>100
-      t.date  :birthday, :null=>false
+      t.date  :birthday
 
-      t.string :encrypted_password, :null => false, :limit=>60
-      t.boolean :sex, :null=>false, :default=>true
+      t.string :encrypted_password, :limit=>60
+      t.boolean :sex
       t.boolean :enable, :null => false, :default => true
 
       t.integer :users_questions_count, :null=>false, :default=>0

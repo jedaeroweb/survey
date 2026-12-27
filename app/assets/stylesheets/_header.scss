@@ -1,0 +1,65 @@
+// 머리말. 크기는 cafe 와 같다
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--support-border);
+  background: color-mix(in srgb, var(--support-surface) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+
+  // 전역 링크 색보다 앞서도록 구체적으로 적는다
+  a:not(.btn):not(.list-group-item):not(.dropdown-item):not(.site-footer a) {
+    &, &:visited, &:hover, &:active { color: var(--bs-body-color); text-decoration: none; }
+  }
+}
+.site-header__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 4rem;
+}
+.site-header__title {
+  grid-column: 2;
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  text-align: center;
+}
+.site-header__side { display: flex; grid-column: 3; align-items: center; justify-content: flex-end; min-width: 0; }
+.site-header__user,
+.site-header__logout {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  min-height: 2.5rem;
+  padding: 0 .6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &:hover { background: var(--support-surface-2); }
+  .material-icons { font-size: 1.375rem; }
+}
+.site-header__avatar {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: rgba(var(--bs-primary-rgb), .14);
+  color: var(--bs-primary-text-emphasis);
+  font-weight: 800;
+  object-fit: cover;
+}
+.site-header__name { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; }
+
+// 좁은 화면에서는 사진(첫 글자)과 아이콘만 보인다. 글자는 화면 낭독기를 위해 남긴다
+@media (max-width: 767px) {
+  .site-header__user, .site-header__logout { padding: 0 .3rem; }
+  .site-header__name, .site-header__logout-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

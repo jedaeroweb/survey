@@ -9,13 +9,13 @@
 					<%=t(:no_insert_data)%>
 					<% end %></dd>
       <dt><%=t(:label_birthday) %></dt>
-      <dd><%=@user.birthday %></dd>
+      <dd><%=@user.birthday || t(:no_insert_data) %></dd>
       <dt><%=t(:label_job) %></dt>
       <dd><%=@user.job %></dd>
       <dt><%=t(:label_education) %></dt>
-      <dd><%=@user.education.title %></dd>
+      <dd><%=@user.education&.title || t(:no_insert_data) %></dd>
       <dt><%=t(:label_live_type) %></dt>
-      <dd><%=@user.live_type.title %></dd>
+      <dd><%=@user.live_type&.title || t(:no_insert_data) %></dd>
       <dt><%=t(:label_family) %></dt>
       <dd><% unless @user.users_families.empty? %>
 					<% @user.users_families.each do |users_family| %>
@@ -34,7 +34,7 @@
   </div>
 </div>
 <% unless @user.users_questions.count.zero? %>
-	<h3 class="mt-4">질문,응답 현황</h3>
+	<h3 class="mt-4"><%= t('pages.admin_user.answers') %></h3>
 	<div class="table-card">
 	<table class="table table-hover text-wrap">
 		<colgroup>

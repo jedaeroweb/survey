@@ -35,7 +35,7 @@
 				<td><%=link_to answer.id,admin_answer_path(answer) %></td>
 				<td><%= answer.question.title %></td>
 				<td><%= link_to answer.title,admin_answer_path(answer) %></td>
-				<td><%= answer.only %></td>				
+				<td><%= t("pages.exclusive.#{answer.only}") %></td>				
 				<td><%= answer.sub_questions_count %></td>
 				<td><%= render 'admin/shared/enable_switch', record: answer %></td>
 				<td><%= answer.created_at.to_date %></td>

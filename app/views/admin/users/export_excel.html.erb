@@ -1,21 +1,21 @@
 <table border="1" style="width:6000px">
   <thead>
     <tr>
-      <th rowspan="2">참여자 관리번호</th>
-      <th colspan="3">참여자 기초정보</th>
-      <th colspan="4">참여자 배경</th>
+      <th rowspan="2"><%= t('pages.export.id') %></th>
+      <th colspan="3"><%= t('pages.export.basic') %></th>
+      <th colspan="4"><%= t('pages.export.background') %></th>
       <% @questions.each do |question| %>
       <th colspan="<%=question.answers_count %>"><%=question.title %></th>
       <% end %>
     </tr>
     <tr>
-      <th>생년월일</th>
-      <th>나이</th>
-      <th>성별</th>
-      <th>동거형태</th>
-      <th>직업</th>
-      <th>교육정도</th>
-      <th>가족관계</th>
+      <th><%= t(:label_birthday) %></th>
+      <th><%= t('pages.export.age') %></th>
+      <th><%= t(:label_sex) %></th>
+      <th><%= t(:label_live_type) %></th>
+      <th><%= t(:label_job) %></th>
+      <th><%= t(:label_education) %></th>
+      <th><%= t(:label_family) %></th>
       <% @questions.each do |questions| %>
       <% questions.answers.each do |answer| %>
       <th><%=answer.title %></th>
@@ -29,14 +29,14 @@
     <tr>
       <td><%=user.id %></td>
       <td><%=user.birthday %></td>
-      <td><%=Time.current.year.to_i-user.birthday.strftime("%Y").to_i %></td>
+      <td><%=Time.current.year-user.birthday.year if user.birthday %></td>
       <td><%=sexToString(user.sex) %></td>
-      <td><%=user.live_type.title %></td>
+      <td><%=user.live_type&.title %></td>
       <td><%=user.job %></td>
-      <td><%=user.education.title %></td>
+      <td><%=user.education&.title %></td>
       <td>
         <% if user.users_families_count.zero? %>
-없음
+<%= t('pages.export.none') %>
         <% else %>
         <% user.users_families.each do |users_family| %>
         <%=users_family.family.family_category.title %><%=users_family.family.member %>

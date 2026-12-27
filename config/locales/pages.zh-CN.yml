@@ -1,0 +1,37 @@
+zh-CN:
+  pages:
+    close: "关闭"
+    select_all: "全选"
+    signup_complete: "登录后即可参与问卷。"
+    exclusive:
+      "true": "是"
+      "false": "否"
+    survey:
+      list: "问卷列表"
+      progress: "目前的作答情况"
+      complete: "辛苦了，感谢您的参与"
+      all_answered: "谢谢！您已回答全部 %{total} 道题"
+      answered_html: "共 %{total} 道题，已回答 %{answered} 道"
+    admin_user:
+      answers: "问题与回答情况"
+    export:
+      id: "参与者编号"
+      basic: "参与者基本信息"
+      background: "参与者背景"
+      age: "年龄"
+      none: "无"
+  label_only: "单独选择"
+  no_exists_privilege: "无权限"
+  label_sample_id: "编号"
+  activerecord:
+    attributes:
+      answer:
+        only: "单独选择"
+    errors:
+      models:
+        users_question:
+          attributes:
+            base:
+              no_answer: "请至少选择一个回答。"
+            user_id:
+              already_answered: "已经回答过此问题。"

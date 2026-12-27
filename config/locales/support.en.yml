@@ -1,0 +1,201 @@
+# DEMO=true 일 때의 안내 화면(intro), 자주 묻는 질문(faq), 사용 설명서(manual)와 검색용 문구
+en:
+  demo:
+    unavailable: The demo is not available right now.
+    protected: The demo account cannot be changed or deleted.
+  support:
+    menu:
+      label: Guide menu
+      home: Home
+      manual: Manual
+      faq: FAQ
+    help_title: Didn't find your answer?
+    help_text: Leave a question or suggestion on GitHub.
+    contact: Ask on GitHub
+  intro:
+    badge: No fees, open source
+    title: Free survey software you run on your own server
+    lead: Follow-up questions appear based on each answer, and respondents take one question at a time. Responses stay on your server, not with an outside service.
+    try: Try without signing up
+    source: Get it free on GitHub
+    note: Respondents only need a browser on a computer, tablet or phone.
+    survey_image: Survey screen showing follow-up questions after an answer is chosen
+    admin_image: Admin screen with counts of users, questions and answers
+    features_title: What you get for free
+    features:
+      followup:
+        title: Conditional follow-up questions
+        body: Show extra questions only to people who choose a certain answer.
+      answers:
+        title: Flexible answers
+        body: Single choice, multiple choice, picture choices and free-text input.
+      progress:
+        title: Progress and editing
+        body: Respondents see how many questions they have answered and can change earlier answers.
+      profiles:
+        title: Respondent profiles
+        body: Keep age, sex, education, occupation, living arrangement and family alongside the answers.
+      admin:
+        title: Admin panel and roles
+        body: Manage questions, answers and users, and give each operator one of six roles.
+      languages:
+        title: Five languages
+        body: Switch menus and messages between Korean, English, Japanese, Chinese and Spanish.
+    admin_title: Try the admin screen too
+    admin_body: A demo account is already filled in, so just press the login button. Look around questions, answers, users and operators.
+    admin_try: Try the admin screen
+    start_title: Two ways to start
+    signup_title: Sign up and take a survey
+    signup_body: With your own account you can answer the survey and come back to your answers later.
+    install_title: Install it on your server
+    install_body: The full source code is public, so you can install it and adapt it to your own survey.
+    install_link: See how to install
+  faq:
+    title: Frequently asked questions
+    lead: What people usually ask before they start.
+    categories:
+      start:
+        name: Price and getting started
+        items:
+        - q: Is it really free?
+          a: Yes. There is no fee for the software and the source code is public. If you host it yourself, you may pay for a server and domain.
+        - q: Can I try it before signing up?
+          a: Yes. On the home page, 'Try without signing up' lets you answer the survey and 'Try the admin screen' opens the admin side. Demo accounts are shared, so do not enter real personal information.
+        - q: Why did my demo answers disappear?
+          a: When someone else presses 'Try without signing up', the demo account's answers are cleared and the survey starts over. Sign up to keep your answers.
+        - q: How do I create my own survey?
+          a: Install the software on your own server. Signing up on this site creates an account for answering surveys.
+      usage:
+        name: Taking a survey
+        items:
+        - q: Can I answer without logging in?
+          a: No. You need an account so your answers can be saved and continued later.
+        - q: Do I lose my answers if I stop halfway?
+          a: No. Each question is saved when you submit it. Log in again and continue with the remaining questions.
+        - q: Can I change an answer I already submitted?
+          a: Yes. Open the question category in the survey and press 'Edit' on the answered question.
+        - q: Does it work on phones and tablets?
+          a: Yes. The layout adapts to the screen, so any device with a browser works.
+      manage:
+        name: Running and installing
+        items:
+        - q: What can I add on the admin screen?
+          a: Question categories, questions, answers, sub-questions and sub-answers. Surveys themselves, picture answers and free-text answers cannot be created there yet, so add them through db/seeds.rb or the Rails console.
+        - q: Can I see the results as charts?
+          a: There are no charts. The admin screen lists who chose which answer.
+        - q: Can I give operators limited permissions?
+          a: Yes. Choose a role when you add an operator. There is also a read-only role.
+        - q: What do I need to install it myself?
+          a: A server that can run Ruby on Rails. See the install step in the manual and the README on GitHub.
+        - q: May I modify the software?
+          a: Yes. It is under the MIT license, so you can modify and use it freely, including commercially.
+  manual:
+    title: Manual
+    lead: From taking a survey to adding questions and installing the software.
+    toc: Contents
+    steps:
+      signup:
+        title: Sign up
+        lead: You need an account to answer a survey.
+        items:
+        - title: Enter your details
+          text: On 'Sign up', enter your email, name and password. Birthday, sex, education, living arrangement and occupation are optional. With a social login you can start right away without this step.
+        - title: Log in
+          text: When you are done, enter your email and password on 'Sign in'.
+      answer:
+        title: Answer a survey
+        lead: After logging in you see the surveys you can take.
+        items:
+        - title: Choose a survey and category
+          text: Press a survey title to see its question categories and how many you have answered, then press a category.
+        - title: Choose an answer
+          text: Press 'Answer' and make your choice. If follow-up questions or a text field appear, fill them in too.
+        - title: Go to the next question
+          text: Press 'Next question' to save and move on to a question you have not answered yet.
+      review:
+        title: Review and change answers
+        lead: Every question is saved separately, so you can come back at any time.
+        items:
+        - title: Review
+          text: Open a question category to see answered and remaining questions.
+        - title: Change
+          text: Press 'Edit' on an answered question, choose again and press 'Edit' to save.
+      admin:
+        title: Open the admin screen
+        lead: Only members registered as operators can open it.
+        items:
+        - title: Address
+          text: Add /admin to the site address. It uses the same account as the member login.
+        - title: Menus
+          text: Choose Users, Surveys or User answers on the left, then a detailed menu in the tabs at the top.
+      questions:
+        title: Add questions and answers
+        lead: In the 'Surveys' menu on the admin screen, add categories, questions and answers in that order.
+        items:
+        - title: Question category
+          text: In 'Question categories', press 'New', choose the survey and enter a category title.
+        - title: Question
+          text: In 'Questions', choose a category and enter the question. Turn on 'Multiple answers' to allow more than one choice.
+        - title: Answers
+          text: In 'Answers', choose the question and add its choices one by one.
+      followups:
+        title: Create follow-up questions
+        lead: These appear only when a certain answer is chosen.
+        items:
+        - title: Sub-question
+          text: In 'Sub-questions', choose the answer it follows and enter the question.
+        - title: Sub-answers
+          text: In 'Sub-answers', add the choices for the sub-question.
+      results:
+        title: Check responses
+        lead: See submitted answers on the admin screen.
+        items:
+        - title: All responses
+          text: The 'User answers' menu lists each user, question and chosen answer.
+        - title: Responses by user
+          text: In 'Users', press a name to see the user's profile together with their answers.
+      operators:
+        title: Set operator permissions
+        lead: Add the people you work with in 'Users > Operators' on the admin screen.
+        items:
+        - title: Add an operator
+          text: Press 'New', enter the email of an existing member and choose a role.
+        - title: Remove permission
+          text: Deleting an operator from the list removes only the permission. The member account is kept.
+      install:
+        title: Install on your own server
+        lead: If you have development experience, you can run it yourself. You need Ruby 3.2 or later, Node.js with Yarn, SQLite and ImageMagick.
+        items:
+        - title: Install and run
+          text: Run the commands below and open http://localhost:3000. A sample survey is included.
+        - title: Before going live
+          text: Delete the sample accounts or change their passwords, and turn off DEMO.
+  seo:
+    # DEMO 가 아닐 때: 설문에 참여할 사람을 위한 문구. 제목 뒤에는 service_name 이 붙는다
+    site:
+      home:
+        title: Take Online Surveys
+        description: Take part in our current surveys. Each answer is saved as you go, so you can continue later or change it at any time.
+      login:
+        title: Log In
+        description: Log in to take a survey or continue from where you left off.
+      signup:
+        title: Sign Up
+        description: Sign up with your email or a social account and take part in online surveys.
+    # DEMO=true 일 때: 이 프로그램을 소개하는 문구
+    demo:
+      home:
+        title: Free Open-Source Survey Software - Try the Live Demo
+        description: Free, self-hosted survey software with conditional follow-up questions, picture answers, respondent profiles and an admin panel. Try it without signing up.
+      login:
+        title: Demo Login - Free Survey Software
+        description: Log in with a demo account and try free, open-source survey software, including the survey screen and the admin screen.
+      signup:
+        title: Sign Up - Free Survey Software
+        description: Create an account and take a survey. Each answer is saved as you go and can be changed later.
+      faq:
+        title: Free Survey Software FAQ
+        description: Answers about free use, taking a survey, changing answers, adding questions and self-hosting for this open-source survey software.
+      manual:
+        title: Free Survey Software Manual
+        description: How to sign up, take a survey, add questions and follow-ups, check responses, set operator roles and install this open-source survey software.

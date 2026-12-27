@@ -2,9 +2,7 @@ class Admin::SubAnswersController < Admin::AdminController
     include AdminEnableToggle
     before_action :set_sub_answer, only: [:show, :edit, :update, :destroy]
 
-    def initialize(*params)
-        super(*params)
-
+    def set_titles
         @category = t(:menu_question)
         @sub_menu = t(:submenu_sub_answer)
         @controller_name = t('activerecord.models.sub_answer')

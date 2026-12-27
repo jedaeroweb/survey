@@ -1,18 +1,5 @@
 <%= form_for [:admin,@users_sub_answer] do |f| %>
-<% if @users_sub_answer.errors.any? %>
-<div id="error_explanation" class="alert alert-danger">
-	<a href="#" class="close" data-dismiss="alert">&times;</a>
-	<h2><%= pluralize(@users_sub_answer.errors.count, "error") %>
-		prohibited this sponsor from being saved:</h2>
-	<ul>
-		<% @users_sub_answer.errors.full_messages.each do |msg| %>
-		<li>
-			<%= msg %>
-		</li>
-		<% end %>
-	</ul>
-</div>
-<% end %>
+<%= render 'admin/shared/error_messages', record: @users_sub_answer %>
 <div class="form-group">
 	<%= f.label :users_sub_question_id %>
 	<%= f.select :users_sub_question_id,options_from_collection_for_select(User.where(:enable=>true).all, 'id', 'name',@users_sub_answer.user_sub_question_id),{},{:class=>"form-control"} %>
